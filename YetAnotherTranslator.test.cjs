@@ -8,7 +8,7 @@ const path = require("node:path");
 
 function load(BdApi, environment = {}) {
     const sandbox = {module: {exports: {}}, require, __dirname, URL, AbortController, TextDecoder, setTimeout, clearTimeout, BdApi, ...environment};
-    vm.runInNewContext(fs.readFileSync(`${__dirname}/YetAnotherTranslator.plugin.js`, "utf8").replace("const {AutoTranslator, MessageButtons}", "const {AutoTranslator, MessageButtons, visible}") +
+    vm.runInNewContext(fs.readFileSync(`${__dirname}/YetAnotherTranslator.plugin.js`, "utf8") +
         "\nmodule.exports.testing = {DEFAULTS, validateSettings, TranslationClient, AutoTranslator, areaTopicFor, GlossaryStore, DebugLogger, ImageTranslator, rememberProviderSettings, switchProviderSettings, discordImageUrl, imageIdentity, imageMime, inspectImage, imageDimensions, IMAGE_MAX_BYTES, OutgoingTranslator, referenceContext, orderedReferences, renderMessageEmoji, I18n, t, languageLabel, UI_MESSAGES, uiError, errorForUi, uiText, outgoingMessageText, hasOutgoingText, visible, messageLinks, messageMentions, validateOutgoingReferences, LANGUAGES, bindSettingsFooter, renderTranslatedMessage};", sandbox);
     return sandbox.module.exports;
 }
@@ -1632,7 +1632,7 @@ test("glossary loading also supports BetterDiscord filesystem bridges without pr
 });
 
 test("area auto switches are ID-scoped, independent for forums/threads and migrate legacy global state once", () => {
-    const plugin=new Plugin();let stored={...DEFAULTS,autoTranslate:true};delete stored.autoTranslateAreas;let writes=0,current="101";
+    const plugin=new Plugin();let stored={...DEFAULTS,autoTranslate:true};delete stored.areas;let writes=0,current="101";
     plugin.api={Data:{load:()=>stored,save:(key,value)=>{stored=value;writes++;}}};plugin.currentChannelId=()=>current;
     plugin.channelStore={getChannel:id=>({id,name:"same name",parent_id:id==="102"?"101":null})};
     plugin.loadSettings();assert.equal(writes,1);assert.equal(plugin.isAreaAutoEnabled("101"),true);assert.equal(plugin.isAreaAutoEnabled("102"),false);assert.equal(plugin.settings.autoTranslate,false);
@@ -1698,16 +1698,16 @@ test("forum bindings inherit by ID, individual thread overrides and disabled thr
         "102": {id: "102", name: "same-name channel", type: 0}};
     const LocalPlugin = load({Webpack: {getStore: () => ({getChannel: id => channels[id]})}});
     const plugin = new LocalPlugin();
-    plugin.settings.customAreas = {"100": {name: "old forum name", enabled: true, glossaryPath: "parent.json"}};
+    plugin.settings.areas = {"100": {name: "old forum name", glossaryEnabled: true, glossaryPath: "parent.json"}};
     assert.equal(plugin.areaBinding("101").glossaryPath, "parent.json");
     assert.equal(plugin.areaBinding("102"), null);
     channels["100"].name = "renamed forum";
     assert.equal(plugin.areaBinding("101").glossaryPath, "parent.json");
-    plugin.settings.customAreas["101"] = {name: "thread", enabled: true, glossaryPath: "thread.json"};
+    plugin.settings.areas["101"] = {name: "thread", glossaryEnabled: true, glossaryPath: "thread.json"};
     assert.equal(plugin.areaBinding("101").glossaryPath, "thread.json");
-    plugin.settings.customAreas["101"].enabled = false;
+    plugin.settings.areas["101"].glossaryEnabled = false;
     assert.equal(plugin.areaBinding("101"), null);
-    delete plugin.settings.customAreas["101"];
+    delete plugin.settings.areas["101"];
     assert.equal(plugin.areaBinding("101").glossaryPath, "parent.json");
 });
 
@@ -1721,17 +1721,17 @@ test("area context menu registers a channel and settings show its editable gloss
     host.plugin.patchAreaMenu(menu, {channel});
     assert.equal(menu.props.children.length, 1);
     const item = find(menu, node => node.props?.id === "yet-another-translator-custom-area");
-    assert.equal(item.props.label, "打开自定义翻译");
+    assert.equal(item.props.label, "启用此版面术语表");
     item.props.action();
-    assert.equal(host.plugin.settings.customAreas[channel.id].enabled, true);
-    assert.equal(path.basename(host.plugin.settings.customAreas[channel.id].glossaryPath), "wuthering-waves.json");
+    assert.equal(host.plugin.settings.areas[channel.id].glossaryEnabled, true);
+    assert.equal(path.basename(host.plugin.settings.areas[channel.id].glossaryPath), "wuthering-waves.json");
     const tree = host.render(host.plugin.getSettingsPanel());
     const input = find(tree, node => node.props?.name === "glossary-10001");
     const value = path.join(__dirname, "my-custom-terms.json");
     input.props.onInput({currentTarget: {value}});
     const updated = host.render(host.plugin.getSettingsPanel());
     find(updated, node => node.type === "button" && node.props.children[0] === "保存并关闭").props.onClick();
-    assert.equal(host.plugin.settings.customAreas[channel.id].glossaryPath, value);
+    assert.equal(host.plugin.settings.areas[channel.id].glossaryPath, value);
 });
 
 test("changing a glossary path invalidates only the affected area and inherited threads", async () => {
@@ -1850,6 +1850,31 @@ test("G12 glossary economy setting saves with the draft and cancels without chan
     find(tree,node=>node.type==="button"&&node.props.children[0]==="保存并关闭").props.onClick();assert.equal(host.plugin.settings.glossaryEconomy,true);
 });
 
+test("December glossaries resolve Endfield, Wuthering Waves and Silver Palace names and skills", async () => {
+    const store = new GlossaryStore(), host = settingsHost();
+    host.plugin.getSettingsPanel();
+    for (const name of ["Silver Palace", "silver-palace", "白银之城", "白銀之城"]) {
+        assert.equal(path.basename(host.plugin.defaultGlossaryPath(name)), "silver-palace.json");
+    }
+    for (const [file, pairs] of [
+        ["arknights-endfield", [["Si", "祀"], ["Mimino", "米米诺"], ["Argent Flow", "明河"], ["Kay", "小刻"], ["Star of Tomorrow", "明日之星"]]],
+        ["wuthering-waves", [["Lily", "莉莉"], ["Dream Blend", "幻梦调和"], ["Lullaby", "安魂"], ["Lucielle", "露希尔"]]],
+        ["silver-palace", [["Munin", "雾宁"], ["Hugin", "海基"], ["Raven Slayer", "厄鸦杀手"], ["Gleamdrift Key", "流光之钥"], ["The Doppelganger Mystery", "镜中你我之谜"]]]
+    ]) {
+        const location = path.join(__dirname, "glossaries", file + ".json");
+        const result = await store.select(location, pairs.map(([en]) => en).join(", "), {});
+        for (const [en, zh] of pairs) assert.ok(result.entries.some(term => term.en === en && term.zh === zh), en);
+        if (file === "silver-palace") {
+            // Both detectives share this skill. Only a single named owner resolves it.
+            assert.equal(result.entries.find(term => term.en === "Raven Slayer").character, undefined);
+            for (const owner of ["Munin", "Hugin"]) {
+                const one = await store.select(location, owner + "'s Raven Slayer", {});
+                assert.equal(one.entries.find(term => term.en === "Raven Slayer").character, owner);
+            }
+        }
+    }
+});
+
 test("bundled glossaries contain current character, skill and resource names and validate", async () => {
     const store = new GlossaryStore();
     const ww = await store.load(path.join(__dirname, "glossaries", "wuthering-waves.json"));
@@ -1937,8 +1962,9 @@ test("reference sorting uses exact snowflake order, deduplicates and keeps speak
 });
 
 test("outgoing references prefer chronologically latest loaded messages over the old scrolled DOM", () => {
+    const now = Date.now();
     const messages = Array.from({length: 9}, (_, index) => ({id: String(index + 1), channel_id: "101", content: `message ${index + 1}`,
-        timestamp: new Date(1000 * (index + 1)), author: {id: String(index % 2)}})).reverse();
+        timestamp: new Date(now - 1000 * (9 - index)), author: {id: String(index % 2)}})).reverse();
     const LocalPlugin = load({Webpack: {getStore: name => name === "MessageStore" ? {getMessages: () => ({toArray: () => messages})} : null}});
     const context = new LocalPlugin().outgoingContext("101");
     assert.deepEqual(Array.from(context.before, item => item.text), ["message 4", "message 5", "message 6", "message 7", "message 8", "message 9"]);
@@ -2466,9 +2492,13 @@ test("permanent switch persists incoming target, resets overrides and refreshes 
         assert.equal(request.context.glossary.entries[0].en, "Rover");
     }
     for (const entry of chat.auto.entries.values()) {assert.equal(entry.targetLanguage, undefined); assert.equal(entry.sourceHidden, true);}
-    // Selecting the same default still resets a subsequently chosen single target.
+    // Reselecting the same language preserves overrides until the explicit reset.
     chat.auto.refresh("1", "channel", "English"); await new Promise(setImmediate);
-    plugin.setAutomaticTargetLanguage("日本語"); assert.equal(chat.auto.history.size, 0);
+    const current = chat.auto, count = requests.length;
+    plugin.setAutomaticTargetLanguage("日本語");
+    assert.equal(chat.auto, current);
+    assert.equal(chat.auto.history.get("channel").get("message-content-1").targetLanguage, "English");
+    assert.equal(requests.length, count);
     plugin.setAutomaticTargetLanguage("unsupported"); assert.equal(saved.targetLanguage, "日本語");
 });
 
@@ -2825,7 +2855,7 @@ test("renamed namespace migrates legacy settings once without overwriting existi
     }
     const Renamed=load(Api),plugin=new Renamed();plugin.getSettingsPanel();
     assert.equal(writes.length,1);assert.equal(plugin.settings.apiKey,"PRIVATE_TEST_KEY");assert.equal(plugin.settings.providerProfiles.local.apiKey,"LOCAL_TEST_KEY");
-    assert.equal(plugin.settings.customAreas["101"].glossaryPath,"C:/User Terms/game.json");assert.equal(plugin.settings.autoTranslateAreas["101"].enabled,true);
+    assert.equal(plugin.settings.areas["101"].glossaryPath,"C:/User Terms/game.json");assert.equal(plugin.settings.areas["101"].autoTranslate,true);
     const reopened=new Renamed();reopened.getSettingsPanel();assert.equal(calls.length,1);assert.equal(writes.length,1);assert.equal(reopened.settings.model,"remembered-model");
     data.set("settings",{});new Renamed().getSettingsPanel();assert.equal(calls.length,1);assert.equal(writes.length,1);
 });
@@ -3279,7 +3309,7 @@ test("A22 load repairs malformed non-sensitive settings without overwriting serv
     assert.equal(host.plugin.settings.timeoutSeconds,DEFAULTS.timeoutSeconds);assert.equal(host.plugin.settings.maxTokens,DEFAULTS.maxTokens);
     assert.equal(host.plugin.settings.contextTokens,DEFAULTS.contextTokens);assert.equal(host.plugin.settings.baseUrl,saved.baseUrl);
     assert.equal(host.plugin.settings.apiKey,"keep-key");assert.equal(host.plugin.settings.model,"my-model");
-    assert.equal(host.plugin.settings.customAreas["101"].glossaryPath,"/my/terms.json");assert.equal(host.plugin.settings.customAreas.bad,undefined);
+    assert.equal(host.plugin.settings.areas["101"].glossaryPath,"/my/terms.json");assert.equal(host.plugin.settings.areas.bad,undefined);
     assert.equal(host.writes.length,0);assert.equal(saved.timeoutSeconds,"bad");assert.equal(host.plugin.settingsLoadWarning,true);assert.equal(host.plugin.settingsLoadError,null);
 });
 
@@ -3544,4 +3574,1074 @@ test("original visibility only changes automatic areas and normalizes boolean va
         assert.equal(entry.sourceHidden, false); assert.ok(entry.output); assert.equal(chat.calls.length, requests);
     }
     chat.auto.stop();
+});
+
+test("deferred React commits compensate once, restore browser anchoring and yield to user scrolls", async () => {
+    for (const interrupt of [true, false]) {
+        const c = scrollingChat(), first = c.add(1);
+        c.add(2);
+        let committed = false, notify, disconnected = false;
+        const container = {hasChildNodes: () => committed};
+        c.auto.env.MutationObserver = class {
+            constructor(fn) {notify = fn;}
+            observe(node) {assert.equal(node, container);}
+            disconnect() {disconnected = true;}
+        };
+        const attach = first.insertAdjacentElement;
+        first.insertAdjacentElement = (where, node) => {
+            attach(where, node);
+            node.querySelector = () => container;
+        };
+        c.rows[0].extra = () => committed ? 50 : 0;
+        c.auto.scan(); await new Promise(setImmediate); c.frame();
+        assert.equal(c.scroller.style.overflowAnchor, "none");
+        if (interrupt) c.scroll(350);
+        committed = true;
+        if (!disconnected) notify();
+        assert.equal(disconnected, true);
+        assert.equal(c.scroller.style.overflowAnchor, "auto");
+        assert.equal(c.scroller.scrollTop, interrupt ? 350 : 450);
+        c.auto.stop(); assert.equal(c.timers.size, 0);
+    }
+});
+
+test("a recycled reading anchor or native compensation cannot cause a second scroll", async () => {
+    for (const recycle of [true, false]) {
+        const c = scrollingChat(), first = c.add(1);
+        c.add(2);
+        const attach = first.insertAdjacentElement;
+        first.insertAdjacentElement = (where, node) => {
+            attach(where, node);
+            if (recycle) c.rows[1].id = "chat-messages-other-77";
+            else c.scroller.scrollTop += 50;
+        };
+        c.auto.scan(); await new Promise(setImmediate); c.frame();
+        assert.equal(c.writes(), recycle ? 0 : 1); c.auto.stop();
+    }
+});
+
+test("requests send local speaker aliases and relative times, and shrink standalone contexts", async () => {
+    const f = recordingClient(), channelId = "112233445566778899";
+    const rows = ["first", "second", "last", "ok", "later", "end"].map((text, i) => ({
+        id: "12345678901234567" + i, channelId, text, speaker: "99887766554433221" + (i % 2),
+        sentAt: new Date(Date.UTC(2026, 1, 1, 1, i)).toISOString()
+    }));
+    const make = reply => ({...Plugin.testing.referenceContext(rows[3], rows, reply), detectLanguage: true});
+    const extract = request => JSON.parse(request.messages.find(m => m.content.startsWith("REFERENCE DATA")).content.split("\n")[1]);
+    await f.client.translate("ok", f.settings, undefined, make());
+    const short = extract(f.requests[0]);
+    assert.equal(short.target.speaker, "A"); assert.deepEqual(short.before, [["B", -60, "last"]]);
+    assert.equal(short.after, undefined);
+    await f.client.translate("What about her?", f.settings, undefined, make(rows[0]));
+    const full = extract(f.requests[1]);
+    assert.equal(full.before.length, 2); assert.equal(full.after.length, 2);
+    assert.equal(full.reply.text, "first"); assert.equal(full.reply.speaker, full.after[0][0]);
+    assert.equal(full.after[1][0], full.target.speaker); assert.equal(full.reply.seconds, -180);
+    const payload = JSON.stringify(f.requests);
+    for (const key of [channelId, rows[3].id, rows[3].speaker, "sentAt", "2026-02-01", "truncated"]) assert.ok(!payload.includes(key), key);
+    assert.equal(payload.split("first").length - 1, 1);
+    assert.ok(f.requests[0].messages[0].content.length < 650);
+    await f.client.translate("Standalone statement.", f.settings, undefined, make());
+    assert.equal(extract(f.requests[2]).before.length, 2);
+    assert.equal(extract(f.requests[2]).after, undefined);
+});
+
+test("nearby terminology is rechecked against retained excerpts including aliases", async () => {
+    const f = recordingClient();
+    const glossary = {entries: [{en: "Iuno", zh: "尤诺"}, {en: "Sword", zh: "剑", aliases: ["blade"]}], priorities: ["nearby", "nearby"]};
+    const context = {before: [{text: "a".repeat(200) + " Iuno " + "b".repeat(200) + " blade"}], glossary};
+    await f.client.translate("ok", f.settings, undefined, context);
+    const payload = JSON.stringify(f.requests[0]);
+    assert.ok(!payload.includes("Iuno")); assert.ok(payload.includes("Sword"));
+    assert.ok(payload.includes("blade"));
+});
+
+test("pure punctuation and code skip inference while code with captions and numbers remain eligible", async () => {
+    const f = recordingClient();
+    for (const value of ["...", "？！", "…", "`console.log(1)`", "```js\ncall()\n```"]) {
+        assert.equal(await f.client.translate(value, f.settings), value);
+        const out = outgoingFixture({source: value});
+        await out.outgoing.submit("101",[out.payload, out.extra],out.original,out.editor);
+        assert.equal(out.requests.length, 0); assert.equal(out.sent[0][0].value, value);
+    }
+    assert.equal(f.requests.length, 0);
+    for (const value of ["123", "try `run()`", "`a` and `b`"]) await f.client.translate(value, f.settings);
+    assert.equal(f.requests.length, 3);
+});
+
+test("automatic same-language skip preserves native text, manual translation and ambiguous inputs", async () => {
+    const c = chatEnvironment(), node = c.message("1", "收到，谢谢！");
+    c.document.nodes = [node]; await c.drain();
+    assert.equal(c.calls.length, 0); assert.equal(c.auto.isShown(node), false);
+    assert.equal(node.classList.contains("lt-original-hidden"), false);
+    c.auto.toggle(node); await c.drain(); assert.deepEqual(c.calls, ["收到，谢谢！"]);
+    for (const text of ["收到，谢谢 Iuno", "收到，謝謝！", "天空", "收到，ありがとう"]) {
+        node.innerText = text; await c.drain(); assert.equal(c.calls.at(-1), text);
+    }
+    node.innerText = "收到，谢谢！";
+    c.auto.getGlossary = async () => ({entries: [{en: "term", zh: "收到"}]});
+    await c.drain(); assert.equal(c.calls.at(-1), node.innerText);
+});
+
+test("image captions are budgeted once, and longer English prose fits the default input budget", async () => {
+    const f = recordingClient(), text = "The quick brown fox jumps over the lazy dog. ".repeat(90);
+    await f.client.translate(text, f.settings, undefined, {detectLanguage: true});
+    assert.equal(f.requests[0].messages.at(-1).content, text);
+    const caption = "图".repeat(1000);
+    f.client.imageTask = (_, settings, signal, messages) => messages;
+    const messages = f.client.translateImage(imageFixture(), f.settings, null, {target: {text: caption}, areaTopic: {imageCaption: caption}});
+    assert.equal(JSON.stringify(messages).split(caption).length, 2);
+    assert.equal(messages.at(-1).content[1].type, "image_url");
+});
+
+function scrollingChat(gap = 600) {
+    const chat = chatEnvironment(), {auto, document, message} = chat;
+    const timers = new Map(), frames = new Map(), listeners = new Map();
+    let seq = 0, position = 400, writes = 0;
+    const rows = [];
+    const bounds = (top, height) => ({top, bottom: top + height, left: 0, right: 400});
+    const scroller = {
+        isConnected: true, clientHeight: 400, style: {overflowAnchor: "auto"},
+        get scrollHeight() {return 800 + gap + rows.reduce((sum, row) => sum + row.extra(), 0);},
+        get scrollTop() {return position;}, set scrollTop(value) {writes++; position = value;},
+        getBoundingClientRect: () => bounds(0, 400), getAttribute: () => null,
+        contains(node) {return rows.some(row => row === node || row.node === node);},
+        addEventListener(type, fn) {listeners.set(type, fn);},
+        removeEventListener(type, fn) {if (listeners.get(type) === fn) listeners.delete(type);}
+    };
+    Object.assign(auto.env, {
+        setTimeout(fn, delay) {timers.set(++seq, {fn, delay}); return seq;},
+        clearTimeout(id) {timers.delete(id);},
+        requestAnimationFrame(fn) {frames.set(++seq, fn); return seq;},
+        cancelAnimationFrame(id) {frames.delete(id);},
+        getComputedStyle(node) {return {overflowY: node === scroller ? "auto" : "visible", overflowX: "visible"};}
+    });
+    function add(id, text = "message " + id) {
+        const node = message(String(id), text), row = node.closest('[id^="chat-messages-"]'), index = rows.length;
+        Object.assign(row, {node, parentElement: scroller, isConnected: true, getAttribute: () => null,
+            extra: () => row.output?.isConnected ? 50 : 0,
+            getBoundingClientRect() {
+                return bounds(400 - position + 80 * index + rows.slice(0, index).reduce((n, r) => n + r.extra(), 0), 80 + this.extra());
+            }});
+        node.parentElement = row;
+        node.getBoundingClientRect = () => row.getBoundingClientRect();
+        node.insertAdjacentElement = (_, output) => {
+            row.output = output; output.parentElement = row; output.isConnected = true;
+            output.getBoundingClientRect = node.getBoundingClientRect;
+        };
+        rows.push(row); document.nodes.push(node);
+        return node;
+    }
+    const scroll = top => {position = top; listeners.get("scroll")?.();};
+    const frame = () => {for (const [id, fn] of [...frames]) {frames.delete(id); fn();}};
+    const settle = () => {for (const [id, task] of [...timers]) {timers.delete(id); task.fn();}};
+    return {...chat, rows, add, scroller, frame, frames, scroll, settle, timers, listeners, writes: () => writes};
+}
+
+test("history batches cached translations around the same reading row in both display modes", () => {
+    for (const showOriginal of [true, false]) {
+        const c = scrollingChat();
+        c.auto.settings.autoTranslateShowOriginal = showOriginal;
+        for (const id of [1, 2, 3]) {
+            const node = c.add(id);
+            c.auto.remember({...c.auto.snapshot(node), state: "done", result: "cached " + id});
+        }
+        const before = c.rows[1].getBoundingClientRect().top;
+        c.auto.scan(); c.auto.scan();
+        assert.equal(c.frames.size, 1); assert.equal(c.writes(), 0);
+        c.frame();
+        assert.equal(c.writes(), 1); assert.equal(c.rows[1].getBoundingClientRect().top, before);
+        assert.equal(c.calls.length, 0);
+        assert.ok(c.rows.every(row => row.output.isConnected));
+        c.scroll(c.scroller.scrollTop); // Browser scroll event from the compensation itself.
+        assert.equal(c.timers.size, 0);
+        c.auto.stop(); assert.equal(c.listeners.size, 0);
+    }
+});
+
+test("history waits for 350 ms of quiet, caches in-flight results and drops stale frame writes", async () => {
+    const c = scrollingChat(), first = c.add(1);
+    c.auto.scan(); await new Promise(setImmediate);
+    c.scroll(410); c.scroll(420); c.add(2);
+    c.frame(); c.auto.scan(); await new Promise(setImmediate);
+    assert.equal(c.auto.entries.get(first).state, "done");
+    assert.equal(c.rows[0].output, undefined); assert.deepEqual(c.calls, ["message 1"]);
+    assert.equal(c.timers.size, 1); assert.equal([...c.timers.values()][0].delay, 350);
+    c.settle(); await new Promise(setImmediate);
+    assert.deepEqual(c.calls, ["message 1", "message 2"]);
+    first.innerText = "edited"; c.frame();
+    assert.equal(c.rows[0].output, undefined); assert.ok(c.rows[1].output.isConnected);
+    c.scroll(430); c.auto.stop();
+    assert.equal(c.timers.size, 0); assert.equal(c.frames.size, 0);
+});
+
+test("scrolling during glossary lookup defers automatic work; manual requests still run", async () => {
+    const c = scrollingChat(), node = c.add(1);
+    c.auto.scan(); c.scroll(410); await new Promise(setImmediate);
+    assert.equal(c.calls.length, 0);
+    c.auto.toggle(node); await new Promise(setImmediate); c.frame();
+    assert.deepEqual(c.calls, ["message 1"]); assert.ok(c.rows[0].output.isConnected);
+    assert.equal(c.writes(), 0); c.auto.stop();
+});
+
+test("live chat follows only a pinned bottom and resumes immediately when returning from history", async () => {
+    for (const gap of [0, 40]) {
+        const c = scrollingChat(gap);
+        c.add(1); c.auto.scan(); await new Promise(setImmediate); c.frame();
+        assert.equal(c.writes(), gap === 0 ? 1 : 0);
+        if (!gap) assert.equal(c.scroller.scrollTop, c.scroller.scrollHeight - c.scroller.clientHeight);
+        c.scroll(190); assert.equal(c.timers.size, 1);
+        c.scroll(c.scroller.scrollHeight - 500); assert.equal(c.timers.size, 1);
+        c.add(2); c.scroll(c.scroller.scrollHeight - 400);
+        await new Promise(setImmediate); c.frame();
+        assert.equal(c.timers.size, 0); assert.deepEqual(c.calls, ["message 1", "message 2"]);
+        assert.equal(c.scroller.scrollTop, c.scroller.scrollHeight - c.scroller.clientHeight);
+        c.auto.stop();
+    }
+});
+
+test("a result arriving during scroll is retained offscreen until its row is visible again", async () => {
+    const c = scrollingChat(), node = c.add(1);
+    let resolve;
+    c.client.translate = text => new Promise(done => {c.calls.push(text); resolve = done;});
+    c.auto.scan(); await new Promise(setImmediate);
+    c.scroll(120); resolve("translated"); await new Promise(setImmediate);
+    assert.equal(c.frames.size, 0); assert.equal(c.auto.entries.get(node).state, "done");
+    c.scroll(600); c.settle(); c.frame(); assert.equal(c.rows[0].output, undefined);
+    c.scroll(400); c.auto.scan(); c.settle(); c.frame();
+    assert.ok(c.rows[0].output.isConnected); assert.equal(c.calls.length, 1);
+    c.auto.stop();
+});
+
+test("v0.11 merges both legacy maps once, including disabled, custom-only and automatic-only records", () => {
+    const legacy = {
+        model: "fixture", apiKey: "fixture-key", providerProfiles: {online: {model: "second"}},
+        autoTranslateAreas: {"101": {name: "same", enabled: true}, "102": {name: "same", enabled: false}},
+        customAreas: {"101": {name: "same", enabled: false, glossaryPath: "/disabled.json"},
+            "103": {name: "other", enabled: true, glossaryPath: "/other.json"}}
+    };
+    const original = structuredClone(legacy);
+    const host = settingsHost(legacy), plugin = host.plugin;
+    const tree = host.render(plugin.getSettingsPanel());
+    assert.equal(host.writes.length, 0);
+    assert.deepEqual(legacy, original);
+    assert.deepEqual(Object.keys(plugin.settings.areas), ["101", "102", "103"]);
+    for (const id of ["101", "102", "103"]) assert.ok(find(tree, node => node.props?.name === "glossary-" + id));
+    assert.equal(plugin.settings.areas["101"].glossaryEnabled, false);
+    assert.equal(plugin.settings.areas["102"].glossaryEnabled, null);
+    assert.equal(plugin.isAreaAutoEnabled("103"), false);
+    plugin.setAutoTranslation(false, "101");
+    const saved = host.writes.at(-1).value;
+    assert.equal(saved.areas["101"].glossaryPath, "/disabled.json");
+    assert.equal(saved.areas["103"].glossaryPath, "/other.json");
+    assert.equal(saved.providerProfiles.online.model, "second");
+    assert.equal(saved.apiKey, legacy.apiKey);
+    assert.equal("customAreas" in saved || "autoTranslateAreas" in saved, false);
+    const reopened = settingsHost(saved);
+    reopened.plugin.getSettingsPanel();
+    assert.equal(reopened.writes.length, 0);
+    assert.deepEqual(structuredClone(reopened.plugin.settings), structuredClone(saved));
+});
+
+test("v0.11 editing auto before first save does not replace a concurrent glossary shortcut for the same ID", () => {
+    const host = settingsHost(), plugin = host.plugin;
+    plugin.currentChannelId = () => "109";
+    const panel = plugin.getSettingsPanel();
+    const tree = host.render(panel);
+    find(tree, node => node.props?.name === "autoTranslateCurrentArea").props.onInput({currentTarget: {checked: true}});
+    plugin.setCustomArea({id: "109", name: "Silver Palace"});
+    find(host.render(panel), node => node.type === "button" && node.props.children[0] === "保存并关闭").props.onClick();
+    assert.equal(plugin.isAreaAutoEnabled("109"), true);
+    assert.equal(plugin.areaBinding("109").name, "Silver Palace");
+    assert.equal(path.basename(plugin.areaBinding("109").glossaryPath), "silver-palace.json");
+});
+
+test("v0.11 thread auto, inherited glossary, explicit disable, reset and removal are independent", () => {
+    const host = settingsHost({customAreas: {"100": {name: "parent", enabled: true, glossaryPath: "/parent.json"}}});
+    const plugin = host.plugin;
+    plugin.channelStore = {getChannel: id => id === "101" ? {parent_id: "100"} : {}};
+    const panel = plugin.getSettingsPanel();
+    plugin.setAutoTranslation(true, "101");
+    assert.equal(plugin.areaBinding("101").id, "100");
+    const render = () => host.render(panel);
+    const button = label => find(render(), node => node.type === "button" && node.props.children[0] === label).props.onClick();
+    const field = name => find(render(), node => node.props?.name === name).props;
+    assert.equal(field("glossary-101").value, "/parent.json");
+    field("glossaryEnabled-101").onChange({target: {checked: false}});
+    button("保存并关闭");
+    assert.equal(plugin.areaBinding("101"), null);
+    assert.equal(plugin.isAreaAutoEnabled("101"), true);
+    button("恢复继承");
+    button("保存并关闭");
+    assert.equal(plugin.areaBinding("101").id, "100");
+    assert.equal(plugin.isAreaAutoEnabled("101"), true);
+    const row = find(render(), node => node.props?.["data-lt-area-id"] === "101");
+    find(row, node => node.type === "button" && node.props.children[0] === "移除版区配置").props.onClick();
+    button("保存并关闭");
+    assert.equal(plugin.settings.areas["101"], undefined);
+    assert.equal(plugin.isAreaAutoEnabled("101"), false);
+    assert.equal(plugin.areaBinding("101").id, "100");
+});
+
+test("v0.11 failed area persistence cannot activate the queue, update badges or notify other editors", () => {
+    const host = settingsHost(), plugin = host.plugin;
+    plugin.getSettingsPanel();
+    let effects = 0;
+    plugin.settingsStore.subscribe(() => effects++);
+    plugin.autoTranslator = {syncAutoTranslation: () => effects++};
+    plugin.scanAreaTags = () => effects++;
+    plugin.api.Data.save = () => {throw Error("write failed");};
+    assert.throws(() => plugin.setAutoTranslation(true, "101"), /write failed/);
+    assert.equal(effects, 0);
+    assert.equal(plugin.isAreaAutoEnabled("101"), false);
+});
+
+test("v0.11 glossary changes cancel only affected sends and images and leave overrides intact", () => {
+    const host = settingsHost({customAreas: {
+        "100": {enabled: true, glossaryPath: "/parent.json"},
+        "102": {enabled: true, glossaryPath: "/own.json"}
+    }});
+    const plugin = host.plugin;
+    plugin.getSettingsPanel();
+    plugin.channelStore = {getChannel: id => ["101", "102"].includes(id) ? {parent_id: "100"} : {}};
+    const outgoing = plugin.outgoingTranslator = new Plugin.testing.OutgoingTranslator(plugin, {});
+    outgoing.scan = () => {};
+    const images = plugin.imageTranslator = new Plugin.testing.ImageTranslator(plugin, {});
+    for (const id of ["100", "101", "102", "200"]) {
+        outgoing.pending.set(id, {controller: new AbortController()});
+        images.entries.set(id, {channelId: id, controller: new AbortController()});
+    }
+    plugin.setAutoTranslation(true, "101");
+    assert.equal(images.entries.size, 4);
+    assert.equal([...outgoing.pending.values()].some(job => job.controller.signal.aborted), false);
+    plugin.setCustomArea({id: "100", name: "Parent"});
+    for (const [id, job] of outgoing.pending) {
+        assert.equal(job.controller.signal.aborted, ["100", "101"].includes(id));
+        assert.equal(images.entries.has(id), ["102", "200"].includes(id));
+    }
+});
+
+test("v0.11 malformed area records are isolated without rewriting a valid neighbor", () => {
+    const host = settingsHost({areas: {"222": {name: "Keep", autoTranslate: true}, "bad": {}, "333": []}});
+    host.plugin.getSettingsPanel();
+    assert.equal(host.plugin.settingsLoadWarning, true);
+    assert.deepEqual(Object.keys(host.plugin.settings.areas), ["222"]);
+    assert.equal(host.plugin.isAreaAutoEnabled("222"), true);
+    assert.equal(host.writes.length, 0);
+    assert.throws(() => validateSettings({...DEFAULTS, areas: {"333": []}}));
+});
+
+test("v0.11.1 blocks foreign references before lookup, glossary selection and transport", async () => {
+    const plugin = new Plugin(), calls = [];
+    const secret = {id: "13", channel_id: "202", content: "private Verina", author: {id: "private ID"}};
+    let target = {id: "12", channel_id: "101", content: "who?", messageReference: {messageId: "13", channelId: "202"}};
+    plugin.readMessage = (channel, id) => {
+        calls.push([channel, id]);
+        return id === "12" ? target : secret;
+    };
+    const reply = plugin.readReply("101", "12");
+    assert.equal(reply.missing, true);
+    assert.deepEqual(calls, [["101", "12"]]);
+    target = {...target, messageReference: {message_id: "13"}, referenced_message: {message: secret}};
+    assert.equal(plugin.readReply("101", "12").missing, true);
+    assert.equal(calls.length, 2);
+    delete target.referenced_message;
+    assert.equal(plugin.readReply("101", "12").missing, true, "foreign store response is rejected");
+    assert.equal(calls.some(([channel]) => channel === "202"), false);
+
+    const context = Plugin.testing.referenceContext({id: "12", channelId: "101"}, [target, secret],
+        {id: "13", channelId: "202", text: secret.content, speaker: "private ID"});
+    assert.equal(context.reply.missing, true);
+    const glossary = await plugin.glossaryStore.select(path.join(__dirname, "glossaries", "wuthering-waves.json"), "hello", context);
+    assert.equal(glossary.entries.length, 0);
+    const f = recordingClient();
+    await f.client.translate("who?", f.settings, undefined, {...context, glossary});
+    assert.doesNotMatch(JSON.stringify(f.requests), /Verina|private ID/);
+});
+
+test("v0.11.1 pending foreign replies cannot supply outgoing context or trigger a foreign read", () => {
+    const Local = load({Webpack: {getStore: name => name === "PendingReplyStore" ? {
+        getPendingReply: () => ({message: {id: "77", channelId: "202", content: "foreign"}})
+    } : null}});
+    const plugin = new Local();
+    plugin.readMessage = () => assert.fail("must not read a foreign reply");
+    const context = plugin.outgoingContext("101");
+    assert.equal(context.reply.missing, true);
+    assert.equal(context.reply.text, undefined);
+});
+
+test("v0.11.1 nearby windows use message time in both directions and keep explicit same-channel quotes", () => {
+    const base = Date.UTC(2023, 1, 1);
+    const make = (id, minutes) => ({id, text: id, channelId: "101", sentAt: new Date(base + minutes * 60000).toISOString()});
+    const target = make("target", 0), quote = make("explicit", -10 * 1440);
+    const records = [quote, make("stale", -31), make("edge", -30), target, make("recent", 3), make("future", 31)];
+    const incoming = Plugin.testing.referenceContext(target, records, quote);
+    assert.deepEqual(Array.from(incoming.before, r => r.text), ["edge"]);
+    assert.deepEqual(Array.from(incoming.after, r => r.text), ["recent"]);
+    assert.equal(incoming.reply.text, "explicit");
+    const draft = Plugin.testing.referenceContext({channelId: "101", sentAt: target.sentAt},
+        records.slice(0, 3), quote, true);
+    assert.deepEqual(Array.from(draft.before, r => r.text), ["edge"]);
+    assert.equal(draft.reply.text, "explicit");
+    assert.equal(draft.after.length, 0);
+});
+
+test("v0.11.1 first glossary activation suggests a game file on migrated auto-only rows in both entry points", async () => {
+    for (const [name, file] of [["鸣潮", "wuthering-waves.json"], ["终末地", "arknights-endfield.json"], ["白银之城", "silver-palace.json"]]) {
+        for (const menu of [false, true]) {
+            const host = settingsHost({autoTranslateAreas: {"101": {name, enabled: true}}});
+            const plugin = host.plugin, panel = plugin.getSettingsPanel();
+            if (menu) plugin.setCustomArea({id: "101", name});
+            else {
+                find(host.render(panel), node => node.props?.name === "glossaryEnabled-101").props.onChange({target: {checked: true}});
+                assert.equal(host.writes.length, 0);
+                find(host.render(panel), node => node.type === "button" && node.props.children[0] === "保存并关闭").props.onClick();
+            }
+            assert.equal(path.basename(plugin.areaBinding("101").glossaryPath), file);
+            assert.equal(plugin.isAreaAutoEnabled("101"), true);
+            if (name === "鸣潮" && menu) {
+                const glossary = await plugin.getGlossary("101", "Verina", {});
+                const f = recordingClient();
+                await f.client.translate("Verina", f.settings, undefined, {glossary});
+                assert.match(JSON.stringify(f.requests), /维里奈/);
+            }
+        }
+    }
+});
+
+test("v0.11.1 clearing an inactive suggested path survives save and first activation", () => {
+    const host = settingsHost({areas: {
+        "101": {name: "Wuthering Waves", autoTranslate: true, glossaryEnabled: null, glossaryPath: "/wuthering-waves.json"}
+    }});
+    const panel = host.plugin.getSettingsPanel();
+    find(host.render(panel), node => node.props?.name === "glossary-101").props.onInput({currentTarget: {value: ""}});
+    find(host.render(panel), node => node.type === "button" && node.props.children[0] === "保存并关闭").props.onClick();
+    const next = settingsHost(host.writes.at(-1).value).plugin;
+    next.getSettingsPanel();
+    next.setCustomArea({id: "101", name: "Wuthering Waves"});
+    assert.equal(next.areaBinding("101").glossaryPath, "");
+    assert.equal(next.isAreaAutoEnabled("101"), true);
+});
+
+test("v0.11.1 off/on restores inherited path after reload while preserving dormant and explicit local paths", () => {
+    const channels = {getChannel: id => id === "101" ? {parent_id: "100"} : {}};
+    const host = settingsHost({areas: {
+        "100": {name: "Forum", glossaryEnabled: true, glossaryPath: "/forum.json"},
+        "101": {name: "Wuthering Waves", autoTranslate: true, glossaryEnabled: null, glossaryPath: "/dormant.json"},
+        "102": {name: "Wuthering Waves", glossaryEnabled: false, glossaryPath: "/custom.json"},
+        "103": {name: "Wuthering Waves", glossaryEnabled: false, glossaryPath: ""}
+    }});
+    const p = host.plugin;
+    p.getSettingsPanel(); p.channelStore = channels;
+    p.setCustomArea({id: "101"});
+    assert.equal(p.areaBinding("101"), null);
+    const next = settingsHost(host.writes.at(-1).value).plugin;
+    next.getSettingsPanel(); next.channelStore = channels;
+    next.setCustomArea({id: "101"});
+    assert.equal(next.areaBinding("101").glossaryPath, "/forum.json");
+    assert.equal(next.settings.areas["101"].glossaryPath, "/dormant.json");
+    assert.equal(next.isAreaAutoEnabled("101"), true);
+    next.setCustomArea({id: "102"});
+    assert.equal(next.areaBinding("102").glossaryPath, "/custom.json");
+    next.setCustomArea({id: "103"});
+    assert.equal(next.settings.areas["103"].glossaryPath, "");
+});
+
+test("v0.11.1 invalid provider permits only a scoped off switch and preserves the unrepaired file", () => {
+    for (const legacy of [true, false]) {
+        const key = legacy ? "autoTranslateAreas" : "areas", flag = legacy ? "enabled" : "autoTranslate";
+        const stored = {providerMode: "online", baseUrl: "http://example.invalid", apiKey: "fixture", timeoutSeconds: "bad",
+            [key]: {"101": {name: "Alpha", [flag]: true}, "202": {name: "Beta", [flag]: true}, broken: []}};
+        const host = settingsHost(stored), plugin = host.plugin;
+        const panel = plugin.getSettingsPanel();
+        assert.ok(plugin.settingsLoadError);
+        assert.equal(host.writes.length, 0);
+        plugin.active = true;
+        plugin.autoAreaMenuItem("101", "Renamed").action();
+        assert.equal(plugin.isAreaAutoEnabled("101"), false);
+        assert.equal(plugin.isAreaAutoEnabled("202"), true);
+        const expected = structuredClone(stored);
+        expected[key]["101"][flag] = false;
+        assert.deepEqual(structuredClone(host.writes.at(-1).value), expected);
+        assert.ok(plugin.settingsLoadError);
+        assert.ok(plugin.settingsLoadWarning);
+        const toggle = find(host.render(panel), node => node.props?.name === "autoTranslate-202");
+        toggle.props.onChange({target: {checked: false}});
+        find(host.render(panel), node => node.type === "button" && node.props.children[0] === "保存并关闭").props.onClick();
+        expected[key]["202"][flag] = false;
+        assert.deepEqual(structuredClone(host.writes.at(-1).value), expected);
+        let error;
+        plugin.api.UI.showToast = (_, options) => {error = options.type;};
+        plugin.autoAreaMenuItem("101").action();
+        assert.equal(error, "error");
+        assert.equal(plugin.isAreaAutoEnabled("101"), false);
+        assert.equal(host.writes.length, 2);
+    }
+});
+
+test("v0.11.1 incoming language changes and explicit resets leave in-flight outgoing work intact", async () => {
+    for (const action of ["same", "new", "panel", "reset"]) {
+        const f = outgoingFixture();
+        f.plugin.api.Data = {save() {}};
+        f.plugin.outgoingTranslator = f.outgoing;
+        f.plugin.restartAutoTranslation = () => {};
+        let finish, signal;
+        f.plugin.client.translate = (text, settings, s) => new Promise(resolve => {finish = resolve; signal = s;});
+        const pending = f.outgoing.submit("101", [f.payload], f.original, f.editor);
+        await new Promise(setImmediate);
+        if (action === "panel") f.plugin.saveSettings({...f.plugin.settings, targetLanguage: "日本語"});
+        else if (action === "reset") f.plugin.saveSettings(f.plugin.settings, {resetTargets: true});
+        else f.plugin.setAutomaticTargetLanguage(action === "new" ? "日本語" : DEFAULTS.targetLanguage, "202");
+        assert.equal(signal.aborted, false, action);
+        finish("I want the signature weapon");
+        assert.equal((await pending).shouldClear, true, action);
+        assert.equal(f.sent.length, 1);
+    }
+});
+
+test("v0.11.1 reselecting incoming language can enable one area without clearing caches or rebuilding", () => {
+    const host = settingsHost(), plugin = host.plugin, panel = plugin.getSettingsPanel();
+    plugin.active = true;
+    plugin.client.cache.set("kept", {});
+    let sync = 0;
+    plugin.autoTranslator = {syncAutoTranslation: () => sync++};
+    plugin.restartAutoTranslation = () => assert.fail("unexpected queue restart");
+    plugin.imageTranslator = {clear: () => assert.fail("unexpected image reset")};
+    plugin.setAutomaticTargetLanguage(plugin.settings.targetLanguage, "101");
+    assert.equal(plugin.isAreaAutoEnabled("101"), true);
+    assert.equal(sync, 1);
+    plugin.setAutomaticTargetLanguage(plugin.settings.targetLanguage, "101");
+    assert.equal(sync, 1);
+    assert.equal(host.writes.length, 1);
+    const language = value => find(host.render(panel), n => n.props?.name === "targetLanguage").props.onChange({target: {value}});
+    language("日本語"); language(DEFAULTS.targetLanguage);
+    find(host.render(panel), n => n.type === "button" && n.props.children[0] === "保存并关闭").props.onClick();
+    assert.equal(host.writes.length, 2);
+    assert.ok(plugin.client.cache.has("kept"));
+});
+
+test("v0.11.1 common words cannot trigger character guesses but explicit aliases still work", async t => {
+    const store = new GlossaryStore();
+    for (const file of ["wuthering-waves", "arknights-endfield", "silver-palace"]) {
+        const glossary = await store.select(path.join(__dirname, "glossaries", file + ".json"), "Can and man now time end war");
+        assert.equal(glossary.entries.some(term => term.possibleMatch), false, file);
+    }
+    const fixture = glossaryFixture(t, [{en: "Cantarella", zh: "坎特蕾拉", category: "character", aliases: ["Can"]}]);
+    const matched = await store.select(fixture.file, "Can");
+    assert.equal(matched.entries[0].zh, "坎特蕾拉");
+    assert.equal(matched.priorities[0], "direct");
+});
+
+test("v0.11.1 tentative names keep the short statement window and economy skips unrelated glossary payloads", async () => {
+    const store = new GlossaryStore();
+    const context = {before: ["oldest", "recent", "Verina"].map(text => ({text})), after: [{text: "later"}]};
+    const fixtures = [["wuthering-waves", "I can help tomorrow.", false], ["arknights-endfield", "Pog looks strong today.", true]];
+    for (const [file, text, possible] of fixtures) {
+        const glossary = await store.select(path.join(__dirname, "glossaries", file + ".json"), text, context);
+        const f = recordingClient();
+        await f.client.translate(text, {...f.settings, glossaryEconomy: true}, null, {...context, glossary});
+        assert.equal(f.requests.length, 1);
+        const messages = f.requests[0].messages;
+        const reference = JSON.parse(messages.find(m => m.content.startsWith("REFERENCE DATA")).content.split("\n")[1]);
+        assert.deepEqual(reference.before.map(r => r[2]), ["recent", "Verina"]);
+        assert.equal(reference.after, undefined);
+        assert.equal(messages.some(m => m.content.includes("possibleMatch")), possible);
+        if (!possible) assert.equal(messages.some(m => m.content.startsWith("LOCAL TERMINOLOGY")), false);
+    }
+});
+
+test("v0.11.1 nearby-only matches never force inference for clearly native text", async () => {
+    const c = chatEnvironment();
+    c.auto.settings.glossaryEconomy = true;
+    c.auto.getGlossary = async () => ({entries: [{en: "Verina", zh: "维里奈"}], priorities: ["nearby"]});
+    const node = c.message("1", "谢谢");
+    c.document.nodes = [node];
+    await c.drain();
+    assert.equal(c.auto.entries.get(node).state, "native");
+    assert.equal(c.calls.length, 0);
+    c.auto.toggle(node); await c.drain();
+    assert.deepEqual(c.calls, ["谢谢"]);
+    c.auto.getGlossary = async () => ({entries: [{en: "Verina", zh: "维里奈"}], priorities: ["direct"]});
+    c.document.nodes = [c.message("2", "谢谢维里奈")]; await c.drain();
+    assert.deepEqual(c.calls, ["谢谢", "谢谢维里奈"]);
+});
+
+test("v0.11.2 resolves consistent quote identities and rejects conflicting metadata before lookup", async () => {
+    const p = new Plugin(), reads = [];
+    const original = {id: "31", content: "private Verina"};
+    let target = {id: "50", channel_id: "101"}, stored;
+    p.readMessage = (channelId, id) => {
+        assert.equal(channelId, "101");
+        if (id === "50") return target;
+        reads.push(id);
+        return stored;
+    };
+    for (const input of [
+        {messageReference: {messageId: "31"}, message_reference: {message_id: "31", channel_id: "202"}, referencedMessage: original},
+        {messageReference: {messageId: "31", message_id: "32"}, referenced_message: original},
+        {messageReference: {messageId: "31", channelId: "101"}, referencedMessage: {...original, id: "32"}},
+        {referencedMessage: {message: original}, referenced_message: {message: {...original, channel_id: "202"}}},
+        {referencedMessage: {channel: {id: "202"}, message: original}}
+    ]) {
+        target = {id: "50", channel_id: "101", ...input};
+        const reply = p.readReply("101", "50");
+        assert.equal(reply.missing, true);
+        assert.equal(reply.text, undefined);
+    }
+    assert.deepEqual(reads, []);
+    target = {id: "50", channel_id: "101", messageReference: {messageId: "31"}, referencedMessage: original};
+    const unverified = p.readReply("101", "50");
+    assert.equal(unverified.missing, true);
+    const context = Plugin.testing.referenceContext(target, [target, original], unverified);
+    const file = path.join(__dirname, "glossaries", "wuthering-waves.json");
+    const glossary = await p.glossaryStore.select(file, "yes", context);
+    assert.equal(glossary.entries.length, 0);
+    const f = recordingClient();
+    await f.client.translate("yes", f.settings, undefined, {...context, glossary});
+    assert.doesNotMatch(JSON.stringify(f.requests), /private|Verina/);
+    stored = {id: "31", content: "stored original", channelId: "101"};
+    assert.equal(p.readReply("101", "50").text, stored.content);
+    stored = null;
+    target.message_reference = {channel_id: "101", message_id: "31"};
+    assert.equal(p.readReply("101", "50").text, original.content);
+});
+
+test("v0.11.2 a conflicting stored quote blocks inline fallback, a store miss permits a verified preview", () => {
+    const target = {id: "50", channel_id: "101", messageReference: {channelId: "101", messageId: "31"},
+        referencedMessage: {id: "31", content: "inline"}};
+    let record;
+    const Local = load({Webpack: {getStore: () => ({getMessage: (_, id) => id === "50" ? target : record})}});
+    const p = new Local();
+    for (record of [{id: "31", channel: {id: "202"}}, {id: "31", channel_id: "202"}, {id: "32", channel_id: "101"}]) {
+        assert.equal(p.readReply("101", "50").missing, true);
+    }
+    record = null;
+    assert.equal(p.readReply("101", "50").text, "inline");
+});
+
+test("v0.11.2 a pending quote validates the envelope, inner message and both reply metadata formats", () => {
+    const message = {id: "31", content: "foreign text"};
+    let pending, reads = 0;
+    const Local = load({Webpack: {getStore: name => ({
+        PendingReplyStore: {getPendingReply: () => pending},
+        MessageStore: {getMessage: () => {reads++; return null;}}
+    })[name]}});
+    const plugin = new Local();
+    for (pending of [
+        {channelId: "202", message},
+        {channel_id: "101", message: {...message, channelId: "202"}},
+        {channel_id: "101", message, messageReference: {messageId: "34"}},
+        {channel_id: "101", message, message_reference: {channel_id: "202"}}
+    ]) {
+        const context = plugin.outgoingContext("101");
+        assert.equal(context.reply.missing, true);
+        assert.equal(context.reply.text, undefined);
+    }
+    assert.equal(reads, 0);
+    pending = {channelId: "101", message: {...message, content: "valid", messageReference: {messageId: "1", channelId: "202"}}};
+    assert.equal(plugin.outgoingContext("101").reply.text, "valid", "do not follow a quote's own parent");
+});
+
+test("v0.11.2 missing replies keep their marker without expanding a short answer or enabling nearby terms", async () => {
+    const rows = ["old", "older", "Verina", "yes", "later", "last"].map((text, id) =>
+        ({id: String(id), text, channelId: "101", sentAt: new Date(1700000000000 + 1000 * id).toISOString()}));
+    for (const reply of [{id: "42", missing: true}, {id: "42", channelId: "202", text: "private"}, {id: "42", text: "unverified"}]) {
+        const context = Plugin.testing.referenceContext(rows[3], rows, reply);
+        context.glossary = {entries: [{en: "Verina", zh: "维里奈"}], priorities: ["nearby"]};
+        const f = recordingClient();
+        await f.client.translate("yes", {...f.settings, glossaryEconomy: true}, undefined, context);
+        const messages = f.requests[0].messages;
+        const data = JSON.parse(messages.find(m => m.content.startsWith("REFERENCE DATA")).content.split("\n")[1]);
+        assert.equal(data.reply.missing, true);
+        assert.equal(data.reply.text, undefined);
+        assert.equal(data.before.length, 1);
+        assert.equal(data.after, undefined);
+        assert.equal(messages.some(m => m.content.includes("LOCAL TERMINOLOGY")), false);
+        await f.client.translate("What about her?", f.settings, undefined, context);
+        const full = JSON.parse(f.requests[1].messages[1].content.split("\n")[1]);
+        assert.equal(full.before.length, 3);
+        assert.equal(full.after.length, 2);
+    }
+});
+
+test("v0.11.2 outgoing cache survives incoming changes and explicit resets, still respects context and provider", async () => {
+    const f = outgoingFixture(), rec = recordingClient(["I want the signature weapon"]);
+    f.plugin.api.Data = {save() {}};
+    f.plugin.client = rec.client;
+    f.plugin.settings.model = "test-model";
+    const send = () => f.outgoing.submit("101", [f.payload], f.original, f.editor);
+    await send();
+    assert.equal(rec.requests.length, 1);
+    await rec.client.translate("incoming", rec.settings);
+    assert.equal(rec.client.cache.size, 2);
+    f.plugin.setAutomaticTargetLanguage("日本語", "101");
+    assert.equal(rec.client.cache.size, 1);
+    await send();
+    f.plugin.saveSettings({...f.plugin.settings, targetLanguage: "简体中文"});
+    await send();
+    f.plugin.saveSettings(f.plugin.settings, {resetTargets: true});
+    await send();
+    assert.equal(f.sent.length, 4);
+    assert.equal(rec.requests.length, 2);
+    assert.equal(rec.client.stats.cacheHits, 3);
+    f.plugin.outgoingContext = () => ({reply: {text: "another reply", id: "43"}});
+    f.plugin.getGlossary = async () => null;
+    await send();
+    assert.equal(rec.requests.length, 3);
+    f.plugin.saveSettings({...f.plugin.settings, model: "changed-model"});
+    assert.equal(rec.client.cache.size, 0);
+    await send();
+    assert.equal(rec.requests.length, 4);
+    assert.equal(rec.requests[3].model, "changed-model");
+});
+
+test("v0.11.2 unavailable recommended glossary warns once, continues translating and recovers after install", async t => {
+    const folder = fs.mkdtempSync(path.join(os.tmpdir(), "yat-recommended-"));
+    const dir = path.join(folder, "YetAnotherTranslator-glossaries");
+    fs.mkdirSync(dir);
+    const file = path.join(dir, "wuthering-waves.json");
+    t.after(() => {if (fs.existsSync(file)) fs.unlinkSync(file); fs.rmdirSync(dir); fs.rmdirSync(folder);});
+    const Local = load({Plugins: {folder}});
+    const plugin = new Local(), notices = [];
+    plugin.active = true;
+    plugin.api = {
+        Data: {load: () => ({autoTranslateAreas: {"101": {name: "鸣潮", enabled: true}}}), save() {}},
+        UI: {showToast: (message, options) => notices.push(options.type)}
+    };
+    plugin.loadSettings();
+    await plugin.setCustomArea({id: "101", name: "鸣潮"});
+    assert.deepEqual(notices, ["warning"]);
+    assert.equal(plugin.areaBinding("101").glossaryPath, file);
+    const c = chatEnvironment();
+    c.auto.getGlossary = (_, text, context) => plugin.getGlossary("101", text, context);
+    c.document.nodes = [c.message("1", "Who is Verina?"), c.message("2", "Who is Jiyan?")];
+    await c.drain();
+    assert.equal(c.calls.length, 2);
+    assert.equal(c.auto.cooldown, 0);
+    assert.deepEqual(notices, ["warning"]);
+    fs.writeFileSync(file, "broken");
+    assert.equal(await plugin.getGlossary("101", "Who is Verina?", {}), null);
+    await assert.rejects(plugin.glossaryStore.load(file), /JSON/);
+    fs.writeFileSync(file, JSON.stringify({version: 1, entries: [{en: "Verina", zh: "维里奈"}]}));
+    const terms = await plugin.getGlossary("101", "Who is Verina?", {});
+    assert.equal(terms.entries[0].zh, "维里奈");
+    fs.unlinkSync(file);
+    assert.equal(await plugin.getGlossary("101", "Who is Verina?", {}), null);
+    assert.deepEqual(notices, ["warning", "warning"]);
+    const explicit = path.join(folder, "wuthering-waves.json");
+    plugin.saveSettings({...plugin.settings, areas: {"101": {glossaryEnabled: true, glossaryPath: explicit}}});
+    await assert.rejects(plugin.getGlossary("101", "hello", {}), /无法读取/);
+    assert.equal(plugin.areaBinding("101").glossaryPath, explicit);
+});
+
+test("v0.11.2 panel activation checks the recommendation, canceled edits and stale warnings stay silent", async () => {
+    const host = settingsHost({autoTranslateAreas: {"101": {name: "鸣潮", enabled: true}}});
+    const p = host.plugin, panel = p.getSettingsPanel(), notices = [];
+    p.api.UI.showToast = (text, options) => notices.push(options.type);
+    let fail;
+    p.glossaryStore.load = () => new Promise((resolve, reject) => {fail = reject;});
+    const click = label => find(host.render(panel), n => n.type === "button" && n.props.children[0] === label).props.onClick();
+    const enable = () => find(host.render(panel), n => n.props?.name === "glossaryEnabled-101").props.onChange({target: {checked: true}});
+    enable();
+    click("取消");
+    assert.equal(fail, undefined);
+    assert.equal(host.writes.length, 0);
+    enable();
+    click("保存并关闭");
+    assert.equal(typeof fail, "function");
+    p.setCustomArea({id: "101", name: "鸣潮"});
+    notices.length = 0;
+    fail(new Error("missing"));
+    await new Promise(setImmediate);
+    assert.deepEqual(notices, []);
+    // Reset this lightweight form fixture to the latest saved menu state.
+    click("取消");
+    fail = undefined;
+    enable();
+    click("保存并关闭");
+    assert.equal(typeof fail, "function");
+    fail(new Error("missing"));
+    await new Promise(setImmediate);
+    assert.deepEqual(notices, ["warning"]);
+});
+
+test("v0.11.2 thread resumes inheritance when parent is re-enabled later, across menu and reload", () => {
+    for (const local of ["", "/dormant.json"]) {
+        const channels = {getChannel: id => id === "101" ? {parent_id: "100"} : {}};
+        const host = settingsHost({areas: {
+            "100": {name: "Parent", glossaryEnabled: true, glossaryPath: "/parent.json"},
+            "101": {name: "Thread", autoTranslate: true, glossaryEnabled: null, glossaryPath: local}
+        }});
+        const p = host.plugin;
+        p.getSettingsPanel(); p.channelStore = channels;
+        p.setCustomArea({id: "101"});
+        p.setCustomArea({id: "100"});
+        const next = settingsHost(host.writes.at(-1).value).plugin;
+        next.getSettingsPanel(); next.channelStore = channels;
+        next.setCustomArea({id: "101"});
+        assert.equal(next.areaBinding("101"), null);
+        assert.equal(next.settings.areas["101"].glossaryEnabled, null);
+        assert.equal(next.settings.areas["101"].glossaryPath, local);
+        next.setCustomArea({id: "100"});
+        assert.equal(next.areaBinding("101").glossaryPath, "/parent.json");
+        assert.equal(next.isAreaAutoEnabled("101"), true);
+    }
+});
+
+test("v0.11.2 ordinary words and stale neighboring names no longer generate spurious glossary blocks", async () => {
+    const store = new GlossaryStore();
+    for (const [name, text] of [
+        ["wuthering-waves", "I came home late."], ["wuthering-waves", "Got a new car."],
+        ["arknights-endfield", "Good Night!"], ["arknights-endfield", "This is the way home."],
+        ["silver-palace", "I bent a cord."]
+    ]) {
+        const file = path.join(__dirname, "glossaries", name + ".json");
+        const target = {id: "11", channelId: "1", text, sentAt: "2026-12-12T12:00:00Z"};
+        const stale = {...target, id: "10", text: "I pulled Camellya.", sentAt: "2026-12-12T11:00:00Z"};
+        const ctx = Plugin.testing.referenceContext(target, [stale, target]);
+        ctx.glossary = await store.select(file, text, ctx);
+        assert.equal(ctx.glossary.entries.length, 0, text);
+        for (const glossaryEconomy of [true, false]) {
+            const f = recordingClient();
+            await f.client.translate(text, {...f.settings, glossaryEconomy}, undefined, ctx);
+            assert.doesNotMatch(JSON.stringify(f.requests), /LOCAL TERMINOLOGY|Camellya/);
+            assert.equal(f.requests[0].messages.at(-1).content, text);
+        }
+    }
+});
+
+test("v0.11.2 preserve short character cues, explicit aliases and proper names in both glossary modes", async t => {
+    const store = new GlossaryStore();
+    const file = path.join(__dirname, "glossaries", "arknights-endfield.json");
+    for (const [text, expected] of [["is pog good?", "Pogranichnik"], ["pog is my main", "Pogranichnik"],
+        ["Night's weapon", "Nightingale"], ["I pulled Home", "Homebound"]]) {
+        const terms = await store.select(file, text);
+        assert.ok(terms.entries.some(e => e.en === expected && e.possibleMatch), text);
+        for (const glossaryEconomy of [true, false]) {
+            const f = recordingClient();
+            await f.client.translate(text, {...f.settings, glossaryEconomy}, undefined, {glossary: terms});
+            assert.ok(JSON.stringify(f.requests).includes(expected));
+        }
+    }
+    const fixture = glossaryFixture(t, [{en: "Camellya", zh: "椿", category: "character", aliases: ["came"]}]);
+    for (const text of ["came", "Camellya", "椿"]) {
+        const terms = await store.select(fixture.file, text);
+        assert.deepEqual(Array.from(terms.priorities), ["direct"]);
+    }
+});
+
+test("v0.11.2 tentative glossary candidates alone cannot force a native translation, manual requests still work", async () => {
+    const chat = chatEnvironment();
+    chat.auto.settings.targetLanguage = "English";
+    chat.auto.getGlossary = async () => ({entries: [{en: "Homebound", zh: "归家", possibleMatch: {text: "home"}}], priorities: ["possible"]});
+    const node = chat.message("1", "This is the way home.");
+    chat.document.nodes = [node];
+    await chat.drain();
+    assert.equal(chat.auto.entries.get(node).state, "native");
+    assert.equal(chat.calls.length, 0);
+    chat.auto.toggle(node);
+    await chat.drain();
+    assert.equal(chat.calls.length, 1);
+});
+
+const reviewedGlossary = game => path.join(__dirname, "glossaries", game + ".json");
+
+test("v0.11.3 recall gameplay shorthand in questions and mixed scripts without guessing ordinary team phrases", async () => {
+    const store = new GlossaryStore();
+    for (const [game, name, texts] of [
+        ["arknights-endfield", "Pogranichnik", ["any tips for pog?", "does pog scale with attack?", "just unlocked pog today!", "谁能教教我pog怎么玩？"]],
+        ["wuthering-waves", "Verina", ["how do i play ver?", "先抽ver还是jiyan？"]],
+        ["wuthering-waves", "Camellya", ["any tips for camell?"]]
+    ]) for (const text of texts) {
+        const g = await store.select(reviewedGlossary(game), text);
+        assert.ok(g.entries.some(e => e.en === name && e.possibleMatch), text);
+    }
+    for (const text of ["Good night team!", "Our home team won.", "any tips for home?", "I said pog in chat.", "我在看pog视频", "pog_123"]) {
+        const g = await store.select(reviewedGlossary("arknights-endfield"), text);
+        assert.equal(g.entries.some(e => e.possibleMatch), false, text);
+    }
+});
+
+test("v0.11.3 suppress ordinary homonyms while keeping standalone names and gameplay cues", async () => {
+    const store = new GlossaryStore();
+    for (const [game, negatives, positives] of [
+        ["arknights-endfield", ["我现在有空了。", "我们今年去爬山吧。", "我已经收到信息了。", "May I ask a question?",
+            "Could you send the key?", "I think I have a spot for you.", "This is the key to your room."],
+            [["空", "Sora"], ["想抽年和山", "Nian"], ["想抽年和山", "Mountain"], ["山的技能怎么样", "Mountain"], ["May is my main", "May"], ["Key", "Key"]]],
+        ["wuthering-waves", ["我现在很开心。", "小心点，我们走吧。", "好心人，谢谢你！", "Your signature looks nice.", "Milk and rice for breakfast."],
+            [["抽椿值得吗？", "Camellya"], ["心的专武", "Hsin"], ["I want her signature.", "signature weapon"], ["买米", "Rice"]]],
+        ["silver-palace", ["这个是石头吗？", "我已经收到宝石了。", "I paid by card."], [["石", "Stone"], ["需要多少石？", "Stone"]]]
+    ]) {
+        const file = reviewedGlossary(game);
+        for (const text of negatives) assert.equal((await store.select(file, text)).entries.length, 0, text);
+        for (const [text, en] of positives) assert.ok((await store.select(file, text)).entries.some(e => e.en === en), text);
+        const chat = chatEnvironment();
+        chat.auto.getGlossary = (_, text, context) => store.select(file, text, context);
+        chat.document.nodes = negatives.filter(text => /\p{Script=Han}/u.test(text)).map((text, i) => chat.message(String(i+1), text));
+        await chat.drain();
+        assert.equal(chat.calls.length, 0);
+    }
+});
+
+test("v0.11.3 match readable prose, never a code span or URL destination, without changing the request text", async () => {
+    const store = new GlossaryStore(), file = reviewedGlossary("wuthering-waves");
+    const context = {before: [{text: "`Verina`"}], reply: {text: "Check example.org/Verina"}};
+    for (const text of ["Check https://example.org/Verina now.", "See Verina.com for details.", "Use `Verina` as an identifier.", "```js\nVerina\n``` ok", "See [docs](https://example.org/Verina)"]) {
+        const glossary = await store.select(file, text, context);
+        assert.equal(glossary.entries.length, 0);
+        const f = recordingClient();
+        await f.client.translate(text, f.settings, undefined, {...context, glossary});
+        assert.equal(f.requests[0].messages.at(-1).content, text);
+    }
+    const g = await store.select(file, "[Verina](https://example.org/Jiyan) and `sig`");
+    assert.deepEqual(Array.from(g.entries, e => e.en), ["Verina"]);
+    for (const [text, en] of [["Finchaser 3.0", "Finchaser 3.0"], ["逐鳞3.0", "Finchaser 3.0"],
+        ["协议ε·70.41κ", "Protocol ε: 70.41K"], ["Industry 0.1", "Industry 0.1"]]) {
+        const result = await store.select(reviewedGlossary("arknights-endfield"), text);
+        assert.ok(result.entries.some(e => e.en === en), text);
+    }
+});
+
+test("v0.11.3 recover candidate after context pruning and avoid duplicate names in a retained exchange", async () => {
+    const store = new GlossaryStore(), client = new TranslationClient(), file = reviewedGlossary("wuthering-waves");
+    for (const glossaryEconomy of [false, true]) {
+        for (const ctx of [{after: [{text: "Verina is great."}]}, {before: [{text: "Maybe Verina?"}, {text: "fine"}, {text: "ok"}]},
+            {before: [{text: "Maybe Verina?"}]}]) {
+            const text = "ver is my main", g = await store.select(file, text, ctx);
+            const selected = client.budget(text, {...DEFAULTS, glossaryEconomy}, ctx, null, g);
+            assert.equal(selected.glossary.entries.length, 1);
+            assert.equal(selected.glossary.entries[0].en, "Verina");
+            if (ctx.before?.length !== 1) assert.ok(selected.glossary.entries[0].possibleMatch);
+            assert.equal(selected.context.after.length, 0);
+        }
+    }
+    const ak = reviewedGlossary("arknights-endfield");
+    const ctx = {after: [{text: "Yes, Pogranichnik is great."}]}, text = "Pog looks strong today.";
+    const selected = client.budget(text, DEFAULTS, ctx, null, await store.select(ak, text, ctx));
+    assert.equal(selected.glossary.entries.length, 1);
+    assert.equal(selected.glossary.entries[0].possibleMatch.text, "pog");
+    assert.equal((await store.select(ak, "Pogranichnik")).entries.length, 1);
+    assert.equal((await store.select(ak, "Nightmare")).entries.filter(t => t.en === "Nightmare").length, 2);
+});
+
+test("v0.11.3 short responses keep a compact window unless there is evidence to expand it", () => {
+    const c = new TranslationClient(), rows = ["first", "second", "third"].map(text => ({text}));
+    const ctx = {before: rows, after: rows.slice(0,2)};
+    for (const text of ["Yeah!", "sure", "lol."]) {
+        const short = c.budget(text, DEFAULTS, {...ctx, reply: {missing: true}}, null, null).context;
+        assert.equal(short.before.length, 1); assert.equal(short.after.length, 0); assert.ok(short.reply.missing);
+        const full = c.budget(text, DEFAULTS, {...ctx, reply: {text: "who?"}}, null, null).context;
+        assert.equal(full.after.length, 2);
+    }
+    for (const text of ["yeah?", "lol which one?", "sure about that?"]) assert.equal(c.budget(text, DEFAULTS, ctx, null, null).context.after.length, 2);
+});
+
+test("v0.11.3 skip a burst promptly, stop at the first generation and respect disabled or stale rows", async () => {
+    const c = chatEnvironment();
+    c.document.nodes = Array.from({length: 8}, (_, i) => c.message(String(i+1), "谢谢" + i));
+    c.document.nodes.push(c.message("9", "Is she good?"), c.message("10", "Next one"));
+    c.auto.scan();
+    await new Promise(setImmediate);
+    assert.deepEqual(c.calls, ["Is she good?"]);
+    for (const change of ["stop", "stale", "hidden", "pause"]) {
+        const h = chatEnvironment();
+        h.document.nodes = [h.message("1", "谢谢"), h.message("2", "Do not send")];
+        h.auto.scan();
+        if (change === "stop") h.auto.stop();
+        if (change === "stale") h.document.nodes[1].innerText = "edited";
+        if (change === "hidden") h.document.hidden = true;
+        if (change === "pause") h.auto.entries.get(h.document.nodes[1]).viewport = {paused: true};
+        await new Promise(setImmediate);
+        assert.deepEqual(h.calls, [], change);
+    }
+});
+
+test("v0.11.3 validate quote wrappers without following the quoted message's own reply", () => {
+    const p = new Plugin(), message = {id: "31", content: "inner", messageReference: {channelId: "202", messageId: "99"}};
+    let wrapper, reads = 0;
+    p.readMessage = (channel, id) => {
+        if (id === "50") return {id, channelId: channel, messageReference: {channelId: channel, messageId: "31"}, referencedMessage: wrapper};
+        reads++; return null;
+    };
+    for (wrapper of [{id: "32", message}, {message, messageReference: {channelId: "202", messageId: "31"}},
+        {message, message_reference: {channel_id: "101", message_id: "19"}}]) assert.equal(p.readReply("101", "50").missing, true);
+    assert.equal(reads, 0);
+    wrapper = {message, id: "31", channelId: "101"};
+    assert.equal(p.readReply("101", "50").text, "inner");
+});
+
+test("v0.11.3 waiting threads ignore repeated menu enables, unrelated settings preserve file warnings", () => {
+    const p = settingsHost({areas: {
+        100: {name: "Forum", glossaryEnabled: false, glossaryPath: "/shared.json"},
+        101: {name: "Thread", glossaryEnabled: false, resumeInheritance: true, glossaryPath: "/old.json"}
+    }}).plugin;
+    p.getSettingsPanel(); p.channelStore = {getChannel: id => id === "101" ? {parent_id: "100"} : {}};
+    p.glossaryStore.warned.add("/missing.json");
+    for (let n = 0; n < 3; n++) p.setCustomArea({id: "101"});
+    assert.equal(p.areaBinding("101"), null);
+    p.setCustomArea({id: "100"});
+    assert.equal(p.areaBinding("101").glossaryPath, "/shared.json");
+    assert.equal(p.settings.areas["101"].glossaryPath, "/old.json");
+    assert.ok(p.glossaryStore.warned.has("/missing.json"));
+});
+
+test("v0.11.3 a short burst yields to the event loop and cancels deferred scans on stop", async () => {
+    const c = chatEnvironment(), queued = new Map();
+    let id = 0;
+    c.auto.env.setTimeout = (callback, ms) => {
+        assert.equal(ms, 0);
+        queued.set(++id, callback);
+        return id;
+    };
+    c.auto.env.clearTimeout = handle => queued.delete(handle);
+    c.document.nodes = Array.from({length: 40}, (_, n) => c.message(String(n+1), "谢谢" + n));
+    c.document.nodes.push(c.message("41", "One last message"));
+    c.auto.scan();
+    await new Promise(setImmediate);
+    assert.equal(queued.size, 1);
+    assert.ok([...c.auto.entries.values()].filter(x => x.state === "native").length <= 12);
+    assert.equal(c.calls.length, 0);
+    queued.values().next().value();
+    await new Promise(setImmediate);
+    assert.equal(c.calls.length, 0);
+    c.auto.stop();
+    assert.equal(queued.has(id), false);
+});
+
+test("v0.11.3 waiting survives reload, automatic-only siblings can still opt into local glossaries", () => {
+    const host = settingsHost({areas: {
+        100: {name: "Forum", glossaryEnabled: false, glossaryPath: "/shared.json"},
+        101: {name: "Thread", glossaryEnabled: false, resumeInheritance: true, glossaryPath: "/old.json"},
+        102: {name: "Second", autoTranslate: true, glossaryPath: "/local.json"}
+    }});
+    const channels = {getChannel: id => id === "100" ? {} : {parent_id: "100"}};
+    host.plugin.getSettingsPanel(); host.plugin.channelStore = channels;
+    host.plugin.setCustomArea({id: "101"});
+    const next = settingsHost(host.writes.at(-1).value).plugin;
+    next.getSettingsPanel(); next.channelStore = channels;
+    next.setCustomArea({id: "101"});
+    assert.equal(next.areaBinding("101"), null);
+    next.setCustomArea({id: "102"});
+    assert.equal(next.areaBinding("102").glossaryPath, "/local.json");
+    next.setCustomArea({id: "100"});
+    assert.equal(next.areaBinding("101").glossaryPath, "/shared.json");
+    assert.equal(next.areaBinding("102").glossaryPath, "/local.json");
+});
+
+test("v0.11.3 same pair coalescing preserves cross-game, category and translation conflicts", async t => {
+    const entries = [
+        {game: "one", en: "Alpha", zh: "甲", category: "resource"},
+        {game: "one", en: "Alpha", zh: "甲", category: "character"},
+        {game: "two", en: "Alpha", zh: "甲", category: "resource"},
+        {game: "one", en: "Alpha", zh: "乙", category: "resource"},
+        {game: "one", en: "Alpha", zh: "甲", category: "skill", character: "Beta"}
+    ];
+    const g = await new GlossaryStore().select(glossaryFixture(t, entries).file, "Alpha");
+    assert.equal(g.entries.length, 4);
+    assert.ok(g.entries.some(e => e.game === "two"));
+    assert.ok(g.entries.some(e => e.zh === "乙"));
+    assert.ok(g.entries.some(e => e.character === "Beta"));
+    const code = "The Second Coming of Solaris in-game redemption code.";
+    const ww = await new GlossaryStore().select(reviewedGlossary("wuthering-waves"), code);
+    assert.deepEqual(Array.from(ww.entries.filter(e => e.en === code), e => e.zh), ["《第二索拉》游戏礼包码"]);
 });

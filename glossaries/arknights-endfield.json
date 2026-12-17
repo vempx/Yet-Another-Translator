@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Arknights + Endfield（明日方舟＋终末地）",
-  "updatedAt": "2026-10-13",
+  "updatedAt": "2026-12-17",
   "areaNames": [
     "Arknights + AK Endfield",
     "AK+Endfield",
@@ -47,6 +47,48 @@
       "url": "https://endfield-assets.fffdan.com/table/CharTypeTable/all",
       "capturedAt": "2026-10-13",
       "sha256": "d5356dce9ac41754587bafe74696627f97b9f940dae97d8ba76ff9c19829e5c1"
+    },
+    {
+      "url": "https://endfield-assets.fffdan.com/table/CharGrowthTable/all",
+      "capturedAt": "2026-12-17",
+      "sha256": "bbef51c139ca1fae48b331f8b9ea492a457341f854eca8980358eb1d66cbe603",
+      "enSha256": "4879e092b265f1b4491b612669ab8892f583834a90412ab30d733c9b934fd7d6",
+      "cnSha256": "b16b8337b3505a84cbf3617ea1f4f77c7e4bce0df954951a727bb5a74d4a561a"
+    },
+    {
+      "url": "https://endfield-assets.fffdan.com/table/ItemTable/all",
+      "capturedAt": "2026-12-17",
+      "sha256": "2c9970ab18e83f7fd8249d7a47928d8c6fa8f24e71a09ccd19e0dcd01c9b5f6f",
+      "enSha256": "dca4cf45ea943b053d827faecb91148ec800f568ec6ee5a76d55b70cfcd98929",
+      "cnSha256": "147491580d34f786622e0c103069277d6a57ceeb1d86bf81e243fe54ace44844"
+    },
+    {
+      "url": "https://endfield-assets.fffdan.com/table/SpaceshipSkillTable/all",
+      "capturedAt": "2026-12-17",
+      "sha256": "6d8b83bfc9a5e69f1e7d62f32c90c765ecb61e7623754907eeaf168970aa1f62",
+      "enSha256": "09d9f1a6fd4ec98906b8c8573bbde9321957be061aad5d6ec579989dc5eb6fa9",
+      "cnSha256": "94b682cdd8ef1ff3322c65c0ede6479bc4f6ca175435c5f3fa4f9527e191b800"
+    },
+    {
+      "url": "https://endfield-assets.fffdan.com/table/GeneralAbilityTable/all",
+      "capturedAt": "2026-12-17",
+      "sha256": "09371c5737b7ba52958f6cd74e88fbf432f52cc3e501dca6e99ad4b57792575c",
+      "enSha256": "98561d38786bccc99902e809f0e962b70c66912b33b25a4c37e188dd0e7b85d9",
+      "cnSha256": "7e3733b73320c93fc6aff7dc2dc79578426dd653e21987ed7f1ea54c4a9c4024"
+    },
+    {
+      "url": "https://endfield-assets.fffdan.com/table/CharProfessionTable/all",
+      "capturedAt": "2026-12-17",
+      "sha256": "48df369ca00656c890e155d9e469b6e4598ee8bfdef741d0fd3f3a7bd0f75435",
+      "enSha256": "f8598528d4cf3312d89f42b339e9439fc1f3732d49e0464ecf8002d326246469",
+      "cnSha256": "47fa9ece37d60bbfd593b368407f3ce45b87bf832b1269359f3575d8495fa1ac"
+    },
+    {
+      "url": "https://endfield-assets.fffdan.com/table/CharTypeTable/all",
+      "capturedAt": "2026-12-17",
+      "sha256": "d5356dce9ac41754587bafe74696627f97b9f940dae97d8ba76ff9c19829e5c1",
+      "enSha256": "2ecb84f48f874de7563e62c2d2ef972940214c503865f78cca3d71b53b71bfa6",
+      "cnSha256": "ba770d9ff55d0c4bba079209617048538ac8b805016793f9ab34af264e660edc"
     }
   ],
   "entries": [
@@ -18060,6 +18102,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "character",
+      "en": "Argent Flow",
+      "zh": "明河"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "character",
       "en": "Avywenna",
       "zh": "艾维文娜"
     },
@@ -18120,6 +18168,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "character",
+      "en": "Kay",
+      "zh": "小刻"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "character",
       "en": "Laevatain",
       "zh": "莱万汀"
     },
@@ -18150,6 +18204,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "character",
+      "en": "Mimino",
+      "zh": "米米诺"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "character",
       "en": "Perlica",
       "zh": "佩丽卡"
     },
@@ -18170,6 +18230,12 @@
       "category": "character",
       "en": "Rossi",
       "zh": "洛茜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "character",
+      "en": "Si",
+      "zh": "祀"
     },
     {
       "game": "Arknights: Endfield",
@@ -18219,6 +18285,27 @@
       "en": "\"Razorclaw\" Ambuscade",
       "zh": "“利爪”奇袭",
       "character": "Rossi"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "\"Really Heavy Bash\"",
+      "zh": "“很重地打”",
+      "character": "Kay"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "\"Really Kwik Smash\"",
+      "zh": "“很快地砸”",
+      "character": "Kay"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "\"Really Sweet Combi-Bonker!\"",
+      "zh": "“超甜蜜复合重锤！”",
+      "character": "Kay"
     },
     {
       "game": "Arknights: Endfield",
@@ -18309,6 +18396,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Artistic Urge",
+      "zh": "乘兴起笔",
+      "character": "Si"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Ascending Strike",
       "zh": "归穹宇",
       "character": "Chen Qianyu"
@@ -18333,6 +18427,18 @@
       "en": "Auger Angling",
       "zh": "凿孔底钓术",
       "character": "Alesh"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Axiom of Combat β",
+      "zh": "百兵一理·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Axiom of Combat γ",
+      "zh": "百兵一理·γ"
     },
     {
       "game": "Arknights: Endfield",
@@ -18428,6 +18534,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Bottomless Arsenal",
+      "zh": "无底武器库",
+      "character": "Kay"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Brand Ambassador α",
       "zh": "形象代言人·α"
     },
@@ -18450,6 +18563,13 @@
       "en": "Brr-Brr-Bomb β",
       "zh": "冰冰弹·β型",
       "character": "Yvonne"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Brushwork Realm",
+      "zh": "河山共影",
+      "character": "Si"
     },
     {
       "game": "Arknights: Endfield",
@@ -18582,6 +18702,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Concentrating Fusillade",
+      "zh": "逐次集中射击",
+      "character": "Mimino"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Constructive Sequence",
       "zh": "构成序列",
       "character": "Endministrator"
@@ -18592,6 +18719,20 @@
       "en": "Cooldown",
       "zh": "冷却",
       "character": "Xaihi"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Counter-Assault Tactic",
+      "zh": "抗敌突击战术",
+      "character": "Mimino"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "CQB Tactics",
+      "zh": "近身距离战术",
+      "character": "Mimino"
     },
     {
       "game": "Arknights: Endfield",
@@ -18634,6 +18775,13 @@
       "en": "Dance of Rime",
       "zh": "严霜之舞",
       "character": "Last Rite"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Darkness Cowed",
+      "zh": "镇影",
+      "character": "Argent Flow"
     },
     {
       "game": "Arknights: Endfield",
@@ -18685,6 +18833,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Direct LoS Firing",
+      "zh": "直接瞄准射击",
+      "character": "Mimino"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Distortion",
       "zh": "失真",
       "character": "Estella"
@@ -18702,6 +18857,13 @@
       "en": "Dolly Rush",
       "zh": "奔腾的多利",
       "character": "Ardelia"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Dust Resplendent",
+      "zh": "曜尘",
+      "character": "Argent Flow"
     },
     {
       "game": "Arknights: Endfield",
@@ -18768,6 +18930,13 @@
       "category": "skill",
       "en": "Experimental Arts Unit β",
       "zh": "实验性施术单元·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Expertise Honing",
+      "zh": "改良专精",
+      "character": "Mimino"
     },
     {
       "game": "Arknights: Endfield",
@@ -18966,6 +19135,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Fully Envisioned",
+      "zh": "成竹在胸",
+      "character": "Si"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Fungal Pigment Extraction β",
       "zh": "菌类颜料提取·β"
     },
@@ -18981,6 +19157,18 @@
       "en": "Gloompurge",
       "zh": "破晦",
       "character": "Arcane"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Glorious is the Laborer α",
+      "zh": "光荣的劳动者·α"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Glorious is the Laborer β",
+      "zh": "光荣的劳动者·β"
     },
     {
       "game": "Arknights: Endfield",
@@ -19028,6 +19216,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Have a Waffle!",
+      "zh": "来块蜜饼吧！",
+      "character": "Kay"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Heart of the Unmoving",
       "zh": "不动心",
       "character": "Lifeng"
@@ -19038,6 +19233,13 @@
       "en": "Heartstake Thorn",
       "zh": "锥心之棘",
       "character": "Camille"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Heavens Sundered",
+      "zh": "裂天",
+      "character": "Argent Flow"
     },
     {
       "game": "Arknights: Endfield",
@@ -19062,6 +19264,18 @@
       "category": "skill",
       "en": "Hone the Weapons γ",
       "zh": "先利其器·γ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Honey Waffle Break β",
+      "zh": "蜜饼小歇·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Honey Waffle Break γ",
+      "zh": "蜜饼小歇·γ"
     },
     {
       "game": "Arknights: Endfield",
@@ -19163,6 +19377,18 @@
       "en": "Inflamed for the Assault",
       "zh": "陷阵之志",
       "character": "Ember"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Ink Spirit Aide β",
+      "zh": "墨魉代劳·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Ink Spirit Aide γ",
+      "zh": "墨魉代劳·γ"
     },
     {
       "game": "Arknights: Endfield",
@@ -19427,6 +19653,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "No One Spoils the Fun",
+      "zh": "谁都不许扫兴",
+      "character": "Si"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Obliteration Protocol",
       "zh": "歼灭协议",
       "character": "Perlica"
@@ -19528,6 +19761,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Pre-Ops Mobilization",
+      "zh": "行动前动员",
+      "character": "Mimino"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Prey Checklist",
       "zh": "猎物清点",
       "character": "Typhoeus"
@@ -19564,6 +19804,13 @@
       "en": "Protocol ω: Strike",
       "zh": "协议ω·雷击",
       "character": "Perlica"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Proxy's Patronage",
+      "zh": "代理人的眷顾",
+      "character": "Si"
     },
     {
       "game": "Arknights: Endfield",
@@ -19932,6 +20179,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Springvolt Galore",
+      "zh": "霆曦宴夜",
+      "character": "Argent Flow"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "SQUAD! ON ME!",
       "zh": "小队，集结！",
       "character": "Akekuri"
@@ -19980,6 +20234,13 @@
       "en": "Starry Heart Throb",
       "zh": "怦然星动",
       "character": "Liino"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Stars Shifted",
+      "zh": "星移",
+      "character": "Argent Flow"
     },
     {
       "game": "Arknights: Endfield",
@@ -20172,9 +20433,33 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Tools of Momentum β",
+      "zh": "因势应物·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Tools of Momentum γ",
+      "zh": "因势应物·γ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Tremolo",
       "zh": "震音",
       "character": "Estella"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Truly Wild Smithing β",
+      "zh": "野路子铁匠·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Truly Wild Smithing γ",
+      "zh": "野路子铁匠·γ"
     },
     {
       "game": "Arknights: Endfield",
@@ -20219,6 +20504,13 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Unsoiled Brush",
+      "zh": "丹青不渝",
+      "character": "Si"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Veteran Angler",
       "zh": "钓鳞老手",
       "character": "Alesh"
@@ -20238,6 +20530,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Victory Through Unity β",
+      "zh": "团结的胜利·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Victory Through Unity γ",
+      "zh": "团结的胜利·γ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Vigil Services",
       "zh": "临终别礼",
       "character": "Last Rite"
@@ -20252,9 +20556,34 @@
     {
       "game": "Arknights: Endfield",
       "category": "skill",
+      "en": "Waffle",
+      "zh": "蜜饼"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Ware is the Geist β",
+      "zh": "点器为伥·β"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Ware is the Geist γ",
+      "zh": "点器为伥·γ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
       "en": "Weapon Honing",
       "zh": "厉兵",
       "character": "Arcane"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Wild Wacky-Whack",
+      "zh": "野性打击",
+      "character": "Kay"
     },
     {
       "game": "Arknights: Endfield",
@@ -20343,6 +20672,19 @@
     },
     {
       "game": "Arknights: Endfield",
+      "category": "skill",
+      "en": "Zenith of Voltmancy",
+      "zh": "掣电横天",
+      "character": "Argent Flow"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"A Day to Remember\"",
+      "zh": "“纪念日”"
+    },
+    {
+      "game": "Arknights: Endfield",
       "category": "resource",
       "en": "\"A Dialog of Swords\"",
       "zh": "“谈剑”"
@@ -20362,6 +20704,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"A Good Marriage Needs Good Kohl\"",
+      "zh": "“醉后方知好姻缘”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"A Seal Lifted\"",
       "zh": "“启封”"
     },
@@ -20370,6 +20718,12 @@
       "category": "resource",
       "en": "\"A Torch Extinguished\"",
       "zh": "“熄灭火炬”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"A View of the Southern Peak\"",
+      "zh": "“得见南山”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20392,6 +20746,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Art of Blanks\"",
+      "zh": "“留白”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Artful Realm of Six Cardinals\"",
       "zh": "“六方巧境”"
     },
@@ -20410,6 +20770,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Back to the Rustics\"",
+      "zh": "“归野”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Battle of the Four Emperors\"",
       "zh": "“四皇会战”"
     },
@@ -20422,6 +20788,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"BEST! ARENA OF TALOS-II!\"",
+      "zh": "“塔卫二第一竞技会”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Blade Hanging by a Thread\"",
       "zh": "“悬顶之剑”"
     },
@@ -20430,6 +20802,12 @@
       "category": "resource",
       "en": "\"Blitzcrash's Silent Passing\"",
       "zh": "“雷噪止息”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Brilliant Dabs and Strokes\"",
+      "zh": "“妙笔连珠”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20454,6 +20832,12 @@
       "category": "resource",
       "en": "\"Collapse of Her Pale Image\"",
       "zh": "“苍白的溃灭”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Come, Slither Out of the Pipes\"",
+      "zh": "“来吧，从管道出来”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20506,6 +20890,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Dataplate Counter\"",
+      "zh": "“演武与计算”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"DELTA Savior\"",
       "zh": "“Delta救星”"
     },
@@ -20514,6 +20904,12 @@
       "category": "resource",
       "en": "\"Delver of the Grottoes\"",
       "zh": "“平步险窟”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Despotic Brutality\"",
+      "zh": "“残暴者的凶行”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20530,8 +20926,26 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"E\" Products",
+      "zh": "“衡”特性产物"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Enter the Painted World\"",
+      "zh": "“入丹青”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Entropic Reduction\"",
       "zh": "“熵减”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Eukaryotic Prince\"",
+      "zh": "“真核之子”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20544,6 +20958,12 @@
       "category": "resource",
       "en": "\"Explorer of the Realm\"",
       "zh": "“奇境探索者”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Fade Beyond the Painting\"",
+      "zh": "“画外遗光”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20572,6 +20992,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Forge of Sweetness\"",
+      "zh": "“甜有蜜炉”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Fowlbeast Water Prancer Ⅱ\"",
       "zh": "“羽兽三抄水·其之二”"
     },
@@ -20590,6 +21016,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Fungal Bounciness\"",
+      "zh": "“蘑菇的弹性”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Gale Weaver\"",
       "zh": "“穿风以行”"
     },
@@ -20598,6 +21030,12 @@
       "category": "resource",
       "en": "\"Gently Down the Stream\"",
       "zh": "“轻舟已过”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Get Lucky Now\"",
+      "zh": "“即刻发达”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20632,6 +21070,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"I Dream of Honey Waffles\"",
+      "zh": "“蜜饼是我的祈愿”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Idol Pose\" Ad Stand",
       "zh": "“偶像的身姿”立牌"
     },
@@ -20644,14 +21088,38 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Indigo Cleansed\"",
+      "zh": "“洗尽浊蓝”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Inorganic Construct\"",
       "zh": "“无机造物”"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Insight of Rejuvenation\"",
+      "zh": "“便知万物新”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Interceptor of Thunder\"",
       "zh": "“截雷”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Involuntary Karma Recipient\"",
+      "zh": "“非自愿渡劫”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Joker's Warlord Power\"",
+      "zh": "“JOKER的军权”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20722,6 +21190,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Most Dashing Lung\"",
+      "zh": "“最帅气的龙”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Murmurs of the Deep Forest\"",
+      "zh": "“深林呓语”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"NO MORE KIDNAPPING!\"",
       "zh": "“禁止绑票！”"
     },
@@ -20734,8 +21214,32 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Our Lives Rebuilt\"",
+      "zh": "“重塑我们的生活”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Paint with Fresh Ink\"",
+      "zh": "“着新墨”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Painting Mender\"",
+      "zh": "“补画匠”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Palm Top Deliverer\"",
       "zh": "“掌中大救星”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Professional Safe House\"",
+      "zh": "“专业安全屋”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20760,6 +21264,18 @@
       "category": "resource",
       "en": "\"Re-Congregated Fragments\" Ⅱ",
       "zh": "“碎片的重聚”·Ⅱ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Re-Congregated Fragments\" Ⅳ",
+      "zh": "“碎片的重聚”·Ⅳ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Re-Congregated Fragments\" Ⅴ",
+      "zh": "“碎片的重聚”·Ⅴ"
     },
     {
       "game": "Arknights: Endfield",
@@ -20806,6 +21322,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"See Through the Self\"",
+      "zh": "“洞我执”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Shards of the Crushed Star\"",
       "zh": "“碾碎星辰的残片”"
     },
@@ -20818,8 +21340,26 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Shroom City\"",
+      "zh": "“蕈城”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Silencing the Drum\"",
       "zh": "“偃旗息鼓”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Snowshroom & Lotus\" Soup",
+      "zh": "“银耳莲子”羹"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "\"Spoon Swimmer\"",
+      "zh": "“勺里游”"
     },
     {
       "game": "Arknights: Endfield",
@@ -20956,14 +21496,44 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "\"Witchcraft 21\"",
+      "zh": "“巫术21”"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "\"Zenith of the Trials\"",
       "zh": "“演武巅峰”"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "4FT Qi Cultivation Scroll",
+      "zh": "四尺《养气图》"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "5FT Qi Cultivation Scroll",
+      "zh": "五尺《养气图》"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "6FT Qi Cultivation Scroll",
+      "zh": "六尺《养气图》"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "A Basket of Tangtang Certs",
       "zh": "一大筐汤汤券"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "A Morning on Simonch",
+      "zh": "塞梦珂的清晨"
     },
     {
       "game": "Arknights: Endfield",
@@ -21130,6 +21700,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Advanced Progression Selection Crate Ⅱ",
+      "zh": "高阶培养自选箱Ⅱ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Aerial Receptionists [pkg]",
       "zh": "飞天迎宾员货组"
     },
@@ -21232,6 +21808,24 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "AIC Fieldwork CQB Armor",
+      "zh": "集成实训刃装护甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "AIC Fieldwork CQB Gloves",
+      "zh": "集成实训刃装护手"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "AIC Fieldwork CQB Hacksaw",
+      "zh": "集成实训刃装短锯"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "AIC Fieldwork Ember",
       "zh": "集成实训火种石"
     },
@@ -21258,6 +21852,24 @@
       "category": "resource",
       "en": "AIC Fieldwork Machete",
       "zh": "集成实训排障刀"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "AIC Fieldwork Mecha-Armor",
+      "zh": "集成实训重械护甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "AIC Fieldwork Mecha-Gloves",
+      "zh": "集成实训重械护手"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "AIC Fieldwork Mecha-Slab",
+      "zh": "集成实训重械钢板"
     },
     {
       "game": "Arknights: Endfield",
@@ -21508,6 +22120,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "An Idle Moment Post-Training",
+      "zh": "训练后的慵懒"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "An Invite After an Operation",
+      "zh": "行动后的邀约"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "An Invite to the Melting Fire",
       "zh": "熔火之邀"
     },
@@ -21538,6 +22162,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Anchored to Wuling Ⅳ",
+      "zh": "锚定武陵奖章·Ⅳ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Anchored to Wuling Ⅴ",
+      "zh": "锚定武陵奖章·Ⅴ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Ancient Canal",
       "zh": "古渠"
     },
@@ -21552,6 +22188,12 @@
       "category": "resource",
       "en": "Andre's Brow Feathers",
       "zh": "安德烈的眉毛"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Angry Mushroom",
+      "zh": "愤怒的蘑菇"
     },
     {
       "game": "Arknights: Endfield",
@@ -21636,6 +22278,24 @@
       "category": "resource",
       "en": "Ardelia's Token",
       "zh": "艾尔黛拉的信物"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Arena Points",
+      "zh": "演武积分"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Argent Flow",
+      "zh": "明河"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Argent Flow's Token",
+      "zh": "明河的信物"
     },
     {
       "game": "Arknights: Endfield",
@@ -21730,6 +22390,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Arms OC: Casual Roamer",
+      "zh": "补充武库箱·恣游"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Arms OC: Cosmic Voice",
       "zh": "补充武库箱·星声"
     },
@@ -21766,6 +22432,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Arms OC: Floaty Traveler",
+      "zh": "补充武库箱·飘行"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Arms OC: Graffiti",
       "zh": "补充武库箱·绘涂"
     },
@@ -21778,8 +22450,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Arms OC: Moongleam",
+      "zh": "补充武库箱·月映"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Arms OC: Rising Mount",
       "zh": "补充武库箱·崇山"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Arms OC: Scarlet Claws",
+      "zh": "补充武库箱·赤獠"
     },
     {
       "game": "Arknights: Endfield",
@@ -21792,6 +22476,12 @@
       "category": "resource",
       "en": "Arms OC: Scarlet Pearl",
       "zh": "补充武库箱·绯珀"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Arms OC: Seal of Jade",
+      "zh": "补充武库箱·篆玉"
     },
     {
       "game": "Arknights: Endfield",
@@ -21826,6 +22516,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Arms OC: Tender Sprig",
+      "zh": "补充武库箱·细枝"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Arms OC: Thunderous Peal",
       "zh": "补充武库箱·雷鸣"
     },
@@ -21850,8 +22546,26 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Arsenal Defense Crate α: Omnipresence",
+      "zh": "武库防具箱α·万象"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Arsenal Defense Crate α: Rift Vigile",
       "zh": "武库防具箱α·临渊"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Arsenal Defense Crate α: Star River",
+      "zh": "武库防具箱α·天河"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Arsenal Defense Crate α: Wild Roamer",
+      "zh": "武库防具箱α·漫野"
     },
     {
       "game": "Arknights: Endfield",
@@ -21898,6 +22612,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "As We Can See",
+      "zh": "由此观"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Ashpin Remedy Upgrade",
       "zh": "灰针秘剂·升级"
     },
@@ -21912,6 +22632,12 @@
       "category": "resource",
       "en": "Aspiration",
       "zh": "心愿"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Aspiration for the Clouds",
+      "zh": "自有意气向云流"
     },
     {
       "game": "Arknights: Endfield",
@@ -22018,6 +22744,36 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Ballpea",
+      "zh": "球豆"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Ballpea Plot",
+      "zh": "球豆田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Ballpea Pod",
+      "zh": "球豆壳"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Ballpea Pod Powder",
+      "zh": "球豆壳粉末"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Ballpea Seeds",
+      "zh": "球豆种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Bamboo Splitter",
       "zh": "折筠"
     },
@@ -22096,6 +22852,24 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Beanpaste Tangyuan",
+      "zh": "豆沙汤圆"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bearer of Light",
+      "zh": "携光"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Beast Pen Repair Tools",
+      "zh": "修理兽棚的工具"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Beastly Rage",
       "zh": "蛮兽之怒"
     },
@@ -22128,6 +22902,30 @@
       "category": "resource",
       "en": "Belt Bridge",
       "zh": "物流桥"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Berry Fruity Toss",
+      "zh": "果味沙拉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Berry-Sweet Sip",
+      "zh": "莓果甜汤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bipolar Forge of Luminance",
+      "zh": "分影明晦炉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bipolar Forge of Luminance Template",
+      "zh": "分影明晦炉模板"
     },
     {
       "game": "Arknights: Endfield",
@@ -22360,8 +23158,38 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Bottled Canejuice",
+      "zh": "瓶装脆蔗汁"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bottled Duskberry Juice",
+      "zh": "瓶装霞莓饮"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bottled Milk",
+      "zh": "瓶装兽奶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bottled Milk [A]",
+      "zh": "瓶装优质兽奶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Boundary Lung",
       "zh": "界龙"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Boundary Lung Roll",
+      "zh": "界龙肉卷"
     },
     {
       "game": "Arknights: Endfield",
@@ -22374,6 +23202,18 @@
       "category": "resource",
       "en": "Bounties from the Aggeloi (Issue 15)",
       "zh": "天使的赠礼（第十五期）"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bowl of Tea",
+      "zh": "大碗碎茶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Branch From Ye Minghe",
+      "zh": "夜明河赠与的树枝"
     },
     {
       "game": "Arknights: Endfield",
@@ -22402,8 +23242,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Bright Lance of the Wilds",
+      "zh": "照野"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Broken Handyterm",
       "zh": "损坏的移动终端"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Brooding Mushroom",
+      "zh": "暗恼的蘑菇"
     },
     {
       "game": "Arknights: Endfield",
@@ -22474,14 +23326,44 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Bumper-Double",
+      "zh": "双效膨地啪"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bumper-Excel",
+      "zh": "优质膨地啪"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Bumper-Rich",
       "zh": "膨地啪"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Bumper-Speed",
+      "zh": "增速膨地啪"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bumper-Supreme",
+      "zh": "臻品膨地啪"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Bundle of Bamboo",
       "zh": "一捆竹子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Bundle of Herbs",
+      "zh": "一捆草药"
     },
     {
       "game": "Arknights: Endfield",
@@ -22498,6 +23380,48 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Cabbage",
+      "zh": "青菜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Cabbage [A]",
+      "zh": "优质青菜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Cabbage Plot",
+      "zh": "青菜田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Cabbage Plot [A]",
+      "zh": "优质青菜田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Cabbage Seeds",
+      "zh": "青菜种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Cabbage Seeds [A]",
+      "zh": "优质青菜种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Calamity's Raindew",
+      "zh": "降劫雨露"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Camille",
       "zh": "卡缪"
     },
@@ -22506,6 +23430,12 @@
       "category": "resource",
       "en": "Camille's Token",
       "zh": "卡缪的信物"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Camped Beneath the Clouds",
+      "zh": "宿云"
     },
     {
       "game": "Arknights: Endfield",
@@ -22552,6 +23482,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Carefree",
+      "zh": "自在"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Carly's Fairytale",
       "zh": "卡莉的童话集"
     },
@@ -22560,6 +23496,18 @@
       "category": "resource",
       "en": "Carly's Ink Painting Book",
       "zh": "卡莉的墨绘集"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Carly's Verdant Anthology",
+      "zh": "卡莉的芳菲集"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Carrot Payper",
+      "zh": "萝卜大钞"
     },
     {
       "game": "Arknights: Endfield",
@@ -22662,6 +23610,12 @@
       "category": "resource",
       "en": "Champion Runner",
       "zh": "冠军跑者"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Chaoshou & Numbing Sauce",
+      "zh": "老麻抄手"
     },
     {
       "game": "Arknights: Endfield",
@@ -22864,6 +23818,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "City of Shrooms and Honey",
+      "zh": "蜜境蘑城"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Clannibal",
       "zh": "同类相食"
     },
@@ -22954,8 +23914,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Clay Jar Meat",
+      "zh": "坛子肉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Clean Essence",
       "zh": "净态基质"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Clean Lucidolite Gas",
+      "zh": "清型辉铜气"
     },
     {
       "game": "Arknights: Endfield",
@@ -23050,6 +24022,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Colors After a Bite",
+      "zh": "食用后的色彩"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Combat Facilities Capacity",
       "zh": "据点作战设备容量"
     },
@@ -23092,8 +24070,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Competitive Measuring",
+      "zh": "好胜的丈量"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Complete Sync",
       "zh": "总相宜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Complexed Industry",
+      "zh": "聚合工业"
     },
     {
       "game": "Arknights: Endfield",
@@ -23218,6 +24208,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Contingency Respondent",
+      "zh": "危机响应"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Contingent Inscription",
       "zh": "危机刻录"
     },
@@ -23232,6 +24228,12 @@
       "category": "resource",
       "en": "Coolant Gel",
       "zh": "冷却脂"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Corn Juice",
+      "zh": "玉米汁"
     },
     {
       "game": "Arknights: Endfield",
@@ -23284,6 +24286,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Cream of Shroom",
+      "zh": "奶油蘑菇汤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Credits",
       "zh": "信用"
     },
@@ -23304,6 +24312,30 @@
       "category": "resource",
       "en": "Crimson Spearleaf Tuber",
       "zh": "红矛叶根茎"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Crown-Snatcher's Bright Star",
+      "zh": "摘冠者的耀星"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Crunchcane",
+      "zh": "脆蔗"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Crunchcane Cutting",
+      "zh": "脆蔗种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Crunchcane Plot",
+      "zh": "脆蔗田块"
     },
     {
       "game": "Arknights: Endfield",
@@ -23340,6 +24372,18 @@
       "category": "resource",
       "en": "Cryston Powder",
       "zh": "高晶粉末"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "CuPKG Heavy IC",
+      "zh": "铜封重装组件"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "CuPKG Luminarite Component",
+      "zh": "铜封明壤元件"
     },
     {
       "game": "Arknights: Endfield",
@@ -23416,6 +24460,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Cutesy Burger",
+      "zh": "可爱堡堡"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Cycling Crate-o-Surprise [L]",
       "zh": "大号循环惊喜箱"
     },
@@ -23448,6 +24498,12 @@
       "category": "resource",
       "en": "Daily Activity",
       "zh": "每日活跃度"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Dam Treader",
+      "zh": "水坝行者奖章"
     },
     {
       "game": "Arknights: Endfield",
@@ -23728,6 +24784,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Doodled Lung",
+      "zh": "龙的简约线条"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Double-Yummy Feed",
+      "zh": "双效饱食饲料"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Dreamcatcher",
       "zh": "捕梦网"
     },
@@ -23758,8 +24826,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Drifting Raft",
+      "zh": "浮舟"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Drowned in Depth",
       "zh": "沉沉掩水"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "E-Array Template",
+      "zh": "阵列·衡模板"
     },
     {
       "game": "Arknights: Endfield",
@@ -23794,6 +24874,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Echoing Loop",
+      "zh": "回音回环"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Echoing Remedy",
       "zh": "回响秘剂"
     },
@@ -23806,8 +24892,44 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Edified Jade Orb",
+      "zh": "敕律玉球"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Efficient Heavy Xiranite",
+      "zh": "高效重息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Efficient Lucidolite",
+      "zh": "高效辉铜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Efficient Xiranite",
       "zh": "高效息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Egg",
+      "zh": "禽蛋"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Egg [A]",
+      "zh": "优质禽蛋"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Eight Treasure Rice",
+      "zh": "八宝饭"
     },
     {
       "game": "Arknights: Endfield",
@@ -24010,6 +25132,30 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Equiragen",
+      "zh": "气态衡息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Equiranite",
+      "zh": "衡息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Equprium",
+      "zh": "衡铜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Equprium Gas",
+      "zh": "气态衡铜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Erikssohn Employee Roster HT",
       "zh": "埃里克松商贸员工信息终端"
     },
@@ -24064,6 +25210,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Eternal Xiranite Channeling Gloves",
+      "zh": "长息导能护手"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Eternal Xiranite Gloves",
       "zh": "长息护手"
     },
@@ -24088,6 +25240,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Eternal Xiranite HVY Gauntlets",
+      "zh": "长息重手甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Eternal Xiranite Light Armor",
       "zh": "长息轻护甲"
     },
@@ -24100,6 +25258,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Eternal Xiranite MOD Armor",
+      "zh": "长息改装护甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Eternal Xiranite Overalls",
+      "zh": "长息防护服"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Eternal Xiranite Power Core",
       "zh": "长息蓄电核"
     },
@@ -24108,6 +25278,12 @@
       "category": "resource",
       "en": "Eternal Xiranite Power Core T1",
       "zh": "长息蓄电核·壹型"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Eternal Xiranite Rangefinder",
+      "zh": "长息测距仪"
     },
     {
       "game": "Arknights: Endfield",
@@ -24216,6 +25392,12 @@
       "category": "resource",
       "en": "Expert Survivor",
       "zh": "生存专家"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "EYE AM SUPREME",
+      "zh": "魔眼之力"
     },
     {
       "game": "Arknights: Endfield",
@@ -24394,6 +25576,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Filter: Golden Sunset",
+      "zh": "滤镜·金色黄昏"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Filter: Hues of Hope",
       "zh": "滤镜·希望色彩"
     },
@@ -24448,8 +25636,50 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Filter: Wuling Impression",
+      "zh": "滤镜·武陵印象"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fin & Pickled Greens",
+      "zh": "酸菜鳞肉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fin Dumpling",
+      "zh": "鳞肉水饺"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fin Fillet",
+      "zh": "鳞肉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fin Fillet [A]",
+      "zh": "优质鳞肉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fin-Mato Soup",
+      "zh": "茄果鳞肉汤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Fin-n-Chips",
       "zh": "炸鳞薯条"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fin-Savory Shreds",
+      "zh": "鳞香肉丝"
     },
     {
       "game": "Arknights: Endfield",
@@ -24658,6 +25888,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Floating Message",
+      "zh": "飘游寄语"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Flour",
+      "zh": "面粉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Flow of Eons",
       "zh": "万古流"
     },
@@ -24786,6 +26028,42 @@
       "category": "resource",
       "en": "Forge Expansion IV",
       "zh": "洪炉扩容IV"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Forge Expansion V",
+      "zh": "洪炉扩容V"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Forge of Equilibrium",
+      "zh": "平衡炉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Forge of Equilibrium Template",
+      "zh": "平衡炉模板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Forge of Equilibrium: Heavy Xiranite",
+      "zh": "平衡炉重息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Forge of Luminance",
+      "zh": "明晦炉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Forge of Luminance Template",
+      "zh": "明晦炉模板"
     },
     {
       "game": "Arknights: Endfield",
@@ -25126,6 +26404,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Formula: Fungal King's Blood",
+      "zh": "菌王之血配方"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Formula: Garden Fried Rice",
       "zh": "锦素炒饭配方"
     },
@@ -25152,6 +26436,12 @@
       "category": "resource",
       "en": "Formula: Hazefyre Blossom",
       "zh": "雾火之花配方"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Formula: Herbal Tisane",
+      "zh": "草本清凉饮配方"
     },
     {
       "game": "Arknights: Endfield",
@@ -25266,6 +26556,12 @@
       "category": "resource",
       "en": "Formula: Mystery Soda",
       "zh": "神秘气泡饮料配方"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Formula: Numbing Crispy Pupae",
+      "zh": "酥麻炸虫蛹配方"
     },
     {
       "game": "Arknights: Endfield",
@@ -25456,6 +26752,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Formula: Usurper's Waffle",
+      "zh": "僭越的蜜饼配方"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Formula: Valley Graybread",
       "zh": "谷地灰面包配方"
     },
@@ -25636,6 +26938,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Frontiers Composite RHA",
+      "zh": "拓荒多层钢板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Frontiers Compressed Slab",
+      "zh": "拓荒压合板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Frontiers Extra O2 Tube",
       "zh": "拓荒增量供氧栓"
     },
@@ -25656,6 +26970,30 @@
       "category": "resource",
       "en": "Frontiers Fiber Gloves T1",
       "zh": "拓荒纤维手套·壹型"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Frontiers HVY Gauntlets",
+      "zh": "拓荒增重手甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Frontiers HVY Steel Plate",
+      "zh": "拓荒增重钢甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Frontiers LITE Armor",
+      "zh": "拓荒减重护甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Frontiers LITE Gloves",
+      "zh": "拓荒减重护手"
     },
     {
       "game": "Arknights: Endfield",
@@ -25698,6 +27036,24 @@
       "category": "resource",
       "en": "Fully Grasped",
       "zh": "掌握"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fungal King's Blood",
+      "zh": "菌王之血"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Fungal King's Dust",
+      "zh": "菌王之尘"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Furious Mushroom",
+      "zh": "暴怒的蘑菇"
     },
     {
       "game": "Arknights: Endfield",
@@ -25858,6 +27214,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Gentle Frost",
+      "zh": "柔软霜雪"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Gently Flows Qingbo 10×Permit",
       "zh": "清波静流十连凭证"
     },
@@ -26014,6 +27376,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Goldfloss Chiffon",
+      "zh": "金丝小贝"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Goods Delivery",
       "zh": "货物运送奖章"
     },
@@ -26110,6 +27478,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Ground Pepper",
+      "zh": "辣椒粉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Grove Nymphsprout",
       "zh": "竹林虫笋"
     },
@@ -26134,6 +27508,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Hand-Kneaded Noodle",
+      "zh": "手擀素面"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Handmade Star Candy",
       "zh": "手工星星糖"
     },
@@ -26148,6 +27528,12 @@
       "category": "resource",
       "en": "Hanging River O2 Tube",
       "zh": "悬河供氧栓"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Happy Gourmand",
+      "zh": "老饕悦服奖章"
     },
     {
       "game": "Arknights: Endfield",
@@ -26170,6 +27556,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Haymaker Poise",
+      "zh": "蓄拳势"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Haze-Soaked Ballista",
       "zh": "浸雾大弩"
     },
@@ -26184,6 +27576,12 @@
       "category": "resource",
       "en": "HC Valley Battery",
       "zh": "高容谷地电池"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "HC Wuling Battery",
+      "zh": "高容武陵电池"
     },
     {
       "game": "Arknights: Endfield",
@@ -26290,6 +27688,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Herbal Tisane",
+      "zh": "草本清凉饮"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Hetonite",
       "zh": "赫铜块"
     },
@@ -26352,6 +27756,18 @@
       "category": "resource",
       "en": "Home Longing",
       "zh": "望乡"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Homely Shrooms",
+      "zh": "蕈类住民"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Hot & Sour Soup",
+      "zh": "酸辣汤"
     },
     {
       "game": "Arknights: Endfield",
@@ -26518,6 +27934,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Idling With an Old Friend",
+      "zh": "老友的闲时"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Igneosite",
       "zh": "燎石"
     },
@@ -26542,6 +27964,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Immortal Galore of Fortune",
+      "zh": "福寿全"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Imposing Peak",
       "zh": "高山仰止"
     },
@@ -26550,6 +27978,12 @@
       "category": "resource",
       "en": "Improvised Performance",
       "zh": "即兴演出"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "In the Realm of Ink",
+      "zh": "驻墨间"
     },
     {
       "game": "Arknights: Endfield",
@@ -26592,6 +28026,18 @@
       "category": "resource",
       "en": "Injection Kit",
       "zh": "注射套组"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Ink Droplet",
+      "zh": "小墨团"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Ink Mountains",
+      "zh": "墨峦"
     },
     {
       "game": "Arknights: Endfield",
@@ -26658,6 +28104,12 @@
       "category": "resource",
       "en": "Jade Key",
       "zh": "玉键"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Jade Vessel",
+      "zh": "玉中身"
     },
     {
       "game": "Arknights: Endfield",
@@ -26794,6 +28246,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Kay",
+      "zh": "小刻"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Kay's Token",
+      "zh": "小刻的信物"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Keen Foresight",
       "zh": "前瞻目光"
     },
@@ -26856,6 +28320,24 @@
       "category": "resource",
       "en": "Kunst Vial Upgrade",
       "zh": "附术瓶·升级"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "L-Array Template",
+      "zh": "阵列·明模板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "L-Cuprium",
+      "zh": "明状赤铜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "L-Cuprium Part",
+      "zh": "明状赤铜零件"
     },
     {
       "game": "Arknights: Endfield",
@@ -27010,8 +28492,26 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Long Heritage",
+      "zh": "悠久传承"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Long Road",
       "zh": "长路"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Loquacious Shroom",
+      "zh": "健谈的蘑菇"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Lord of the Hamburgers",
+      "zh": "汉堡之王"
     },
     {
       "game": "Arknights: Endfield",
@@ -27040,6 +28540,42 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Lucidolite",
+      "zh": "辉铜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Lucidolite Energy Brick",
+      "zh": "辉铜能量块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Lucidolite Part",
+      "zh": "辉铜零件"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Luminarite",
+      "zh": "明状息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Lunar Calling",
+      "zh": "唤月"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Lung by the Lantern",
+      "zh": "挑灯看龙"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Lungclaw Ultra-E",
       "zh": "龙爪能量饮料"
     },
@@ -27048,6 +28584,12 @@
       "category": "resource",
       "en": "Lupine Scarlet",
       "zh": "狼之绯"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Luxurious Mushroom",
+      "zh": "华丽蘑菇"
     },
     {
       "game": "Arknights: Endfield",
@@ -27118,6 +28660,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Mala Xiang Guo",
+      "zh": "麻辣香锅"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Malformed Nodule [L]",
       "zh": "不成型的大结核"
     },
@@ -27132,6 +28680,12 @@
       "category": "resource",
       "en": "Malformed Nodule [S]",
       "zh": "不成型的小结核"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Mark and Fulfill",
+      "zh": "如意方圆"
     },
     {
       "game": "Arknights: Endfield",
@@ -27190,6 +28744,48 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Mato & Egg",
+      "zh": "番茄炒蛋"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Matoberry",
+      "zh": "茄果"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Matoberry Plot",
+      "zh": "茄果田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Matoberry Seeds",
+      "zh": "茄果种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Meat",
+      "zh": "肉块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Meat [A]",
+      "zh": "优质肉块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Meat Baozi",
+      "zh": "肉包子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Meat Stir-Fry",
       "zh": "辣炒肉丁"
     },
@@ -27204,6 +28800,12 @@
       "category": "resource",
       "en": "Meaty Buckflower Stew",
       "zh": "仿荤烩荞花"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Meaty Pilaf",
+      "zh": "手抓饭"
     },
     {
       "game": "Arknights: Endfield",
@@ -27228,6 +28830,18 @@
       "category": "resource",
       "en": "Medical Tower Template",
       "zh": "医疗塔模板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Melon & Meatball Soup",
+      "zh": "白瓜肉丸汤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Melon in Sauce",
+      "zh": "茄汁白瓜"
     },
     {
       "game": "Arknights: Endfield",
@@ -27384,6 +28998,30 @@
       "category": "resource",
       "en": "MI Security Toolkit",
       "zh": "M.I.警用工具组"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Milk",
+      "zh": "兽奶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Milk [A]",
+      "zh": "优质兽奶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Mimino",
+      "zh": "米米诺"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Mimino's Token",
+      "zh": "米米诺的信物"
     },
     {
       "game": "Arknights: Endfield",
@@ -27724,6 +29362,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Mound of Waffles",
+      "zh": "蜜饼山"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Mountain Bearer",
       "zh": "负山"
     },
@@ -27892,6 +29536,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Nuli Cake",
+      "zh": "怒骊糕"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Numbing Crispy Pupae",
+      "zh": "酥麻炸虫蛹"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Nymphsprout [pkg]",
       "zh": "冬虫夏笋货组"
     },
@@ -27934,6 +29590,30 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Ocellate Orchid Patch",
+      "zh": "千眼兰区块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Oilseed Bloom",
+      "zh": "籽油花"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Oilseed Bloom Plot",
+      "zh": "籽油花田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Oilseeds",
+      "zh": "籽油花种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Old Man John's Burger",
       "zh": "约翰老爹汉堡"
     },
@@ -27960,6 +29640,12 @@
       "category": "resource",
       "en": "Onboarding Essentials for Endfield Operators — Aggeloi",
       "zh": "终末地工业新干员必知——有关天使"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Onboarding Snapshot",
+      "zh": "入职快照"
     },
     {
       "game": "Arknights: Endfield",
@@ -28060,6 +29746,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Origo-Artificing Fluid Mk Ⅰ",
+      "zh": "起源锻造液·Ⅰ型"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Origocrust",
       "zh": "晶体外壳"
     },
@@ -28110,6 +29802,12 @@
       "category": "resource",
       "en": "Outpost Water Sample",
       "zh": "据点水源样本"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Outworldly Crate Master",
+      "zh": "异境储藏家奖章"
     },
     {
       "game": "Arknights: Endfield",
@@ -28198,6 +29896,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Pea-Topped Noodles",
+      "zh": "豌杂拌面"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Peacekeeper's Nocturne 10×Permit",
       "zh": "夜趋逐罪十连凭证"
     },
@@ -28210,6 +29914,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Pear Blossom Tea",
+      "zh": "梨花香茶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Pearl of the Pack 10×Permit",
       "zh": "狼群瑰宝十连凭证"
     },
@@ -28218,6 +29928,12 @@
       "category": "resource",
       "en": "Pearl of the Pack HH Permit",
       "zh": "狼群瑰宝寻访凭证"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pearly Fruit Punch",
+      "zh": "千果珍珠圆"
     },
     {
       "game": "Arknights: Endfield",
@@ -28290,6 +30006,42 @@
       "category": "resource",
       "en": "Piece of a Mini Stone Statue",
       "zh": "一截微型石像"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pine Soot Ink Stick",
+      "zh": "松烟墨条"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pingtuber",
+      "zh": "平薯"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pingtuber Cutting",
+      "zh": "平薯块茎"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pingtuber Leaf",
+      "zh": "平薯叶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pingtuber Leaf Powder",
+      "zh": "平薯叶粉末"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pingtuber Plot",
+      "zh": "平薯田块"
     },
     {
       "game": "Arknights: Endfield",
@@ -28402,6 +30154,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Potable Water",
+      "zh": "直饮水"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Potential Unleashed",
       "zh": "潜能解放奖章"
     },
@@ -28416,6 +30174,12 @@
       "category": "resource",
       "en": "Power Generation [S]",
       "zh": "小规模发电"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pre-Tide Lungjing",
+      "zh": "潮前龙井"
     },
     {
       "game": "Arknights: Endfield",
@@ -28720,6 +30484,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Pulser Labs Armor Slab",
+      "zh": "脉冲式护甲板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Pulser Labs Calibrator",
       "zh": "脉冲式校准器"
     },
@@ -28740,6 +30510,18 @@
       "category": "resource",
       "en": "Pulser Labs Invasion Core",
       "zh": "脉冲式侵入核"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pulser Labs Light Armor",
+      "zh": "脉冲式轻甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Pulser Labs Light Gauntlets",
+      "zh": "脉冲式轻护手"
     },
     {
       "game": "Arknights: Endfield",
@@ -28942,6 +30724,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Raid Comet",
+      "zh": "突击流星"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Rainbow",
       "zh": "彩虹"
     },
@@ -29032,6 +30820,282 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Rebuilding Supply Port",
+      "zh": "重建供应端口"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rebuilding Supply Port Template",
+      "zh": "重建供应端口模板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: \"Snowshroom & Lotus\" Soup",
+      "zh": "“银耳莲子”羹食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: \"Spoon Swimmer\"",
+      "zh": "“勺里游”食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Beanpaste Tangyuan",
+      "zh": "豆沙汤圆食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Berry Fruity Toss",
+      "zh": "果味沙拉食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Berry-Sweet Sip",
+      "zh": "莓果甜汤食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Boundary Lung Roll",
+      "zh": "界龙肉卷食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Chaoshou & Numbing Sauce",
+      "zh": "老麻抄手食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Clay Jar Meat",
+      "zh": "坛子肉食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Cream of Shroom",
+      "zh": "奶油蘑菇汤食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Eight Treasure Rice",
+      "zh": "八宝饭食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Fin & Pickled Greens",
+      "zh": "酸菜鳞肉食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Fin Dumpling",
+      "zh": "鳞肉水饺食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Fin-Mato Soup",
+      "zh": "茄果鳞肉汤食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Fin-Savory Shreds",
+      "zh": "鳞香肉丝食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Goldfloss Chiffon",
+      "zh": "金丝小贝食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Hand-Kneaded Noodle",
+      "zh": "手擀素面食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Hot & Sour Soup",
+      "zh": "酸辣汤食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Immortal Galore of Fortune",
+      "zh": "福寿全食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Mala Xiang Guo",
+      "zh": "麻辣香锅食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Mato & Egg",
+      "zh": "番茄炒蛋食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Meat Baozi",
+      "zh": "肉包子食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Meaty Pilaf",
+      "zh": "手抓饭食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Melon & Meatball Soup",
+      "zh": "白瓜肉丸汤食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Melon in Sauce",
+      "zh": "茄汁白瓜食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Pea-Topped Noodles",
+      "zh": "豌杂拌面食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Pearly Fruit Punch",
+      "zh": "千果珍珠圆食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Redbloom Cheesecake",
+      "zh": "红蕊奶酪蛋糕食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Roasted Kebab",
+      "zh": "烤肉串食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Roll of Fin-Supreme",
+      "zh": "至臻鳞肉卷食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Salted Cheese Crackers",
+      "zh": "咸酪脆饼食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Shredded Tuber & Pepper",
+      "zh": "红椒土豆丝食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Shroom Dumpling",
+      "zh": "菌菇蒸饺食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Skilleted Fin",
+      "zh": "香煎鳞肉食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Snow-Veiled Mooncake",
+      "zh": "雪纱蛋黄月饼食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Sourberry Pudding",
+      "zh": "酸莓布丁食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Steamed Flan",
+      "zh": "鲜奶炖蛋食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Sticky Rice Cake",
+      "zh": "糯米凉糕食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Sweet & Sour Fingot",
+      "zh": "糖醋宝鳞食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Sweetbeans on Snow",
+      "zh": "雪绵豆沙食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Tofu Bouquet Soup",
+      "zh": "簇锦豆腐羹食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Tonic Congee & Greens",
+      "zh": "青菜养生粥食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Tuber Fries",
+      "zh": "炸薯条食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: White Fin Broth",
+      "zh": "白鳞高汤食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Recipe: Yuanyuan Veggy Rice",
+      "zh": "缘缘菜饭食谱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Recording Device",
       "zh": "录音机"
     },
@@ -29052,6 +31116,12 @@
       "category": "resource",
       "en": "Red Bolete Mycelia",
       "zh": "中红柱状菌块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Redbloom Cheesecake",
+      "zh": "红蕊奶酪蛋糕"
     },
     {
       "game": "Arknights: Endfield",
@@ -29100,6 +31170,12 @@
       "category": "resource",
       "en": "Redeemer Tag T1",
       "zh": "纾难识别牌·壹型"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Redistribution Made Manifest",
+      "zh": "调度的具象"
     },
     {
       "game": "Arknights: Endfield",
@@ -29200,6 +31276,42 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Relishroom",
+      "zh": "多味菇"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Relishroom [A]",
+      "zh": "优质多味菇"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Relishroom Plot",
+      "zh": "多味菇田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Relishroom Plot [A]",
+      "zh": "优质多味菇田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Relishroom Spores",
+      "zh": "多味菇孢子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Relishroom Spores [A]",
+      "zh": "优质多味菇孢子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Replacement Part \"Kan\"",
       "zh": "替换件·坎"
     },
@@ -29278,6 +31390,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Retro-Metal Stage",
+      "zh": "复古舞台"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Return to Eternity",
       "zh": "永恒回归"
     },
@@ -29308,6 +31426,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Rift Trekker Gauntlets",
+      "zh": "涉渊手甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Rift Trekker Gloves",
       "zh": "涉渊护手"
     },
@@ -29326,8 +31450,68 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Rift Trekker HVY Gauntlets",
+      "zh": "涉渊重手甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker HVY Plate",
+      "zh": "涉渊重钢甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Rift Trekker Light Armor",
       "zh": "涉渊轻甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker LITE Armor",
+      "zh": "涉渊轻护甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker LITE Wraps",
+      "zh": "涉渊轻裹手"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker Overalls",
+      "zh": "涉渊防护服"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker Rock Pick",
+      "zh": "涉渊破岩锥"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker Silver Blade",
+      "zh": "涉渊白刃"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker Steel Armor",
+      "zh": "涉渊钢甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Rift Trekker Wraps",
+      "zh": "涉渊裹手"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Righteous Bearing",
+      "zh": "持正明心"
     },
     {
       "game": "Arknights: Endfield",
@@ -29350,14 +31534,38 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Roaming Wilderpaw HH Permit",
+      "zh": "漫野探奇寻访凭证"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Roasted Kebab",
+      "zh": "烤肉串"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Robotic Blossom",
       "zh": "机器人开出的花"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Rocking Nuli",
+      "zh": "摇摇怒骊"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Rod Casting Day",
       "zh": "挥竿日"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Roll of Fin-Supreme",
+      "zh": "至臻鳞肉卷"
     },
     {
       "game": "Arknights: Endfield",
@@ -29376,6 +31584,12 @@
       "category": "resource",
       "en": "Romano's Watch",
       "zh": "罗马诺的手表"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Romantic Mushroom",
+      "zh": "浪漫的蘑菇"
     },
     {
       "game": "Arknights: Endfield",
@@ -29490,6 +31704,12 @@
       "category": "resource",
       "en": "Rust Fragment",
       "zh": "锈铁残块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Salted Cheese Crackers",
+      "zh": "咸酪脆饼"
     },
     {
       "game": "Arknights: Endfield",
@@ -29650,6 +31870,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Secret Base",
+      "zh": "秘密基地"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Secret Hour",
       "zh": "秘密时间"
     },
@@ -29658,6 +31884,12 @@
       "category": "resource",
       "en": "Secret Stimulating Tisane",
       "zh": "秘方醒神茶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Seed Oil",
+      "zh": "菜籽油"
     },
     {
       "game": "Arknights: Endfield",
@@ -29676,6 +31908,12 @@
       "category": "resource",
       "en": "Seeker of Dark Lung",
       "zh": "探骊"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Seeker's Kohl",
+      "zh": "游人酒"
     },
     {
       "game": "Arknights: Endfield",
@@ -29824,6 +32062,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Shiny Mycelial Mass",
+      "zh": "异彩菌块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Shockingly Delish!",
       "zh": "震撼美味！"
     },
@@ -29832,6 +32076,12 @@
       "category": "resource",
       "en": "Show Time",
       "zh": "开演日"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Shredded Tuber & Pepper",
+      "zh": "红椒土豆丝"
     },
     {
       "game": "Arknights: Endfield",
@@ -29848,14 +32098,50 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Shroom Dumpling",
+      "zh": "菌菇蒸饺"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Shroom World Crate Master",
+      "zh": "蘑境储藏家奖章"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Shush Please",
+      "zh": "一键静音"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Shy Shy No Touchy",
       "zh": "含羞草"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Si",
+      "zh": "祀"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Si's Token",
+      "zh": "祀的信物"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Siegeknuckles Gauntlets",
       "zh": "破城者拳甲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Silverblade Medal",
+      "zh": "白刃的奖章"
     },
     {
       "game": "Arknights: Endfield",
@@ -29898,6 +32184,12 @@
       "category": "resource",
       "en": "Skill Up Selection Crate",
       "zh": "技能提升自选箱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Skilleted Fin",
+      "zh": "香煎鳞肉"
     },
     {
       "game": "Arknights: Endfield",
@@ -29950,6 +32242,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Snow-Veiled Mooncake",
+      "zh": "雪纱蛋黄月饼"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Snowpriestess's Notes",
       "zh": "雪祀的手稿"
     },
@@ -29970,6 +32268,18 @@
       "category": "resource",
       "en": "Snowy but Bright",
       "zh": "晴雪天气"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Snowy Forest",
+      "zh": "雪林"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Soaked Lottery Ticket",
+      "zh": "泡水的抽奖券"
     },
     {
       "game": "Arknights: Endfield",
@@ -30018,6 +32328,48 @@
       "category": "resource",
       "en": "Solid-Gas Transmuting Unit Template",
       "zh": "固气转化机模板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry",
+      "zh": "青叶莓"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry [A]",
+      "zh": "优质青叶莓"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry Plot",
+      "zh": "青叶莓田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry Plot [A]",
+      "zh": "优质青叶莓田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry Pudding",
+      "zh": "酸莓布丁"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry Seeds",
+      "zh": "青叶莓种子"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sourberry Seeds [A]",
+      "zh": "优质青叶莓种子"
     },
     {
       "game": "Arknights: Endfield",
@@ -30160,6 +32512,30 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Spice Mix 130",
+      "zh": "一百三十香"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Spicy Bait",
+      "zh": "辛辣饵料"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Spirit Money",
+      "zh": "烟火钱"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Spirit's Restoration HH Permit",
+      "zh": "万物有灵寻访凭证"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Splitter",
       "zh": "分流器"
     },
@@ -30226,6 +32602,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Star of Tomorrow",
+      "zh": "明日之星"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Starch",
+      "zh": "淀粉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Starseeker",
       "zh": "寻星旅者"
     },
@@ -30238,6 +32626,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Steamed Flan",
+      "zh": "鲜奶炖蛋"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Steel",
       "zh": "钢块"
     },
@@ -30246,6 +32640,12 @@
       "category": "resource",
       "en": "Steel Bottle",
       "zh": "钢质瓶"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Steel Honor Guard",
+      "zh": "铁誓仪仗"
     },
     {
       "game": "Arknights: Endfield",
@@ -30280,14 +32680,32 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Sticker: Aha...",
+      "zh": "贴纸·哦吼……"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Sticker: Alipay",
       "zh": "贴纸·支付宝"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Sticker: Clingy & Sweet",
+      "zh": "贴纸·黏腻与甜香"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Sticker: Contingency Contract",
       "zh": "贴纸·危机合约"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: Contingency Resolved",
+      "zh": "贴纸·除危记号"
     },
     {
       "game": "Arknights: Endfield",
@@ -30340,6 +32758,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Sticker: Great Wall",
+      "zh": "贴纸·长城"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Sticker: Happy Lemon",
       "zh": "贴纸·Happy Lemon"
     },
@@ -30364,6 +32788,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Sticker: Looking Around",
+      "zh": "贴纸·左右看看"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Sticker: Mark and Fulfill",
       "zh": "贴纸·如意方圆"
     },
@@ -30372,6 +32802,36 @@
       "category": "resource",
       "en": "Sticker: Memories",
       "zh": "贴纸·记忆"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: Minimalist Ink Spirit",
+      "zh": "贴纸·线形墨魉"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: OriGO-GO Stick",
+      "zh": "贴纸·源石支持"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: Pattern of the Echoes",
+      "zh": "贴纸·留声图样"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: PIZZA-LA",
+      "zh": "贴纸·PIZZA-LA"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: Pudding Hood",
+      "zh": "贴纸·布丁头套"
     },
     {
       "game": "Arknights: Endfield",
@@ -30390,6 +32850,18 @@
       "category": "resource",
       "en": "Sticker: Safety Helmet",
       "zh": "贴纸·工业安全帽"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: Scarred Crown of Metal",
+      "zh": "贴纸·铁痕的王冠"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticker: Solemn Gaze",
+      "zh": "贴纸·严肃凝视"
     },
     {
       "game": "Arknights: Endfield",
@@ -30448,6 +32920,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Sticker: Year 2 Birthday",
+      "zh": "贴纸·第二年的生日"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sticky Rice Cake",
+      "zh": "糯米凉糕"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Stolen EF Building Materials",
       "zh": "终末地失窃建材"
     },
@@ -30472,6 +32956,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Sturdy Planks",
+      "zh": "结实的木板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Sub-PAC",
       "zh": "次级核心"
     },
@@ -30480,6 +32970,12 @@
       "category": "resource",
       "en": "Suffering's End",
       "zh": "苦难的尽头"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sugar",
+      "zh": "砂糖"
     },
     {
       "game": "Arknights: Endfield",
@@ -30556,6 +33052,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Surprised?",
+      "zh": "惊喜？"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Surviving Mining",
       "zh": "矿业余生"
     },
@@ -30570,6 +33072,30 @@
       "category": "resource",
       "en": "Sweet & Snowy",
       "zh": "甘甜雪花"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sweet & Sour Fingot",
+      "zh": "糖醋宝鳞"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sweet Deal",
+      "zh": "甜美交易"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sweet Prayer",
+      "zh": "甜美祈愿"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Sweetbeans on Snow",
+      "zh": "雪绵豆沙"
     },
     {
       "game": "Arknights: Endfield",
@@ -30652,8 +33178,26 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "T-Array Template",
+      "zh": "阵列·晦模板"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "T-Creds",
       "zh": "折金票"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "T-Cuprium",
+      "zh": "晦状赤铜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "T-Cuprium Part",
+      "zh": "晦状赤铜零件"
     },
     {
       "game": "Arknights: Endfield",
@@ -30844,8 +33388,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "The Stars Are With Me HH Permit",
+      "zh": "星河共我寻访凭证"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "The Still Blossom",
       "zh": "凝华"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "The Unicity",
+      "zh": "《团结号》"
     },
     {
       "game": "Arknights: Endfield",
@@ -30870,6 +33426,12 @@
       "category": "resource",
       "en": "Thermite Cutter",
       "zh": "热熔切割器"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Thinking in Lost",
+      "zh": "失落思索"
     },
     {
       "game": "Arknights: Endfield",
@@ -30964,6 +33526,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Tofu Bouquet Soup",
+      "zh": "簇锦豆腐羹"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Tonic Congee & Greens",
+      "zh": "青菜养生粥"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Torn Safety Warning",
       "zh": "残破的安全警告"
     },
@@ -31048,6 +33622,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Tuber Fries",
+      "zh": "炸薯条"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Tubular Fragment",
       "zh": "软管残块"
     },
@@ -31072,6 +33652,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Turbid Lucidolite Gas",
+      "zh": "浊型辉铜气"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Turbidarite",
+      "zh": "晦状息壤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Twelve Questions",
       "zh": "十二问"
     },
@@ -31090,6 +33682,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Type 50 Yinglung Beacon",
+      "zh": "50式应龙信标"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Type 50 Yinglung Gloves",
       "zh": "50式应龙护手"
     },
@@ -31098,6 +33696,12 @@
       "category": "resource",
       "en": "Type 50 Yinglung Gloves T1",
       "zh": "50式应龙护手·壹型"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Type 50 Yinglung Hands PPE",
+      "zh": "50式应龙手套"
     },
     {
       "game": "Arknights: Endfield",
@@ -31152,6 +33756,12 @@
       "category": "resource",
       "en": "Type 50 Yinglung Radar T2",
       "zh": "50式应龙雷达·贰型"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Type 50 Yinglung Soft Armor",
+      "zh": "50式应龙软甲"
     },
     {
       "game": "Arknights: Endfield",
@@ -31240,8 +33850,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Untainted",
+      "zh": "不浊"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Urge to Share",
       "zh": "分享欲"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Usurper's Waffle",
+      "zh": "僭越的蜜饼"
     },
     {
       "game": "Arknights: Endfield",
@@ -31378,8 +34000,20 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Vintage Grapedew",
+      "zh": "陈酿葡萄露"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Vitrified Coin",
       "zh": "晶化硬币"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Vitrified Indigo",
+      "zh": "晶化硬币·浸蓝"
     },
     {
       "game": "Arknights: Endfield",
@@ -31410,6 +34044,24 @@
       "category": "resource",
       "en": "Warmth of Winter Sun",
       "zh": "冬日暖阳"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Warp Plasma-Coated Slide",
+      "zh": "跃迁浆体涂片"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Waste Treatment Unit",
+      "zh": "废料处理机"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Waste Treatment Unit Template",
+      "zh": "废料处理机模板"
     },
     {
       "game": "Arknights: Endfield",
@@ -31468,6 +34120,18 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Weapon Supply: Ink Scroll",
+      "zh": "武器补给·墨卷"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Weapon Supply: Shroom World",
+      "zh": "武器补给·蘑境"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Weapon Supply: Viridian Mont",
       "zh": "武器补给·苍山"
     },
@@ -31492,8 +34156,38 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Where We Go, When We Return",
+      "zh": "去处，归时"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "White Fin Broth",
+      "zh": "白鳞高汤"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "White Night Nova",
       "zh": "白夜新星"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Whitemelon",
+      "zh": "白瓜"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Whitemelon Plot",
+      "zh": "白瓜田块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Whitemelon Seeds",
+      "zh": "白瓜种子"
     },
     {
       "game": "Arknights: Endfield",
@@ -31516,14 +34210,32 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Wispy Stroke",
+      "zh": "飞白"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Witchcraft Mining Drill [pkg]",
       "zh": "巫术矿钻货组"
     },
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Witchgeld",
+      "zh": "巫术金块"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Wood",
       "zh": "原木"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Wooden Sword",
+      "zh": "木雕剑"
     },
     {
       "game": "Arknights: Endfield",
@@ -31542,6 +34254,12 @@
       "category": "resource",
       "en": "Woven Aggelos",
       "zh": "草编天使"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "WOW-FFLE: Fusion Event",
+      "zh": "风味蜜饼·联名款"
     },
     {
       "game": "Arknights: Endfield",
@@ -31636,6 +34354,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Wuling Factory Pioneer Ⅴ",
+      "zh": "武陵工业先驱奖章·Ⅴ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Wuling Flame-Boyance",
       "zh": "武陵乱炒"
     },
@@ -31662,6 +34386,12 @@
       "category": "resource",
       "en": "Wuling Investigator Ⅰ",
       "zh": "武陵调查者奖章·Ⅰ"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Wuling Multi-Line Engraving Kit",
+      "zh": "武陵多痕刻写箱"
     },
     {
       "game": "Arknights: Endfield",
@@ -32002,6 +34732,12 @@
     {
       "game": "Arknights: Endfield",
       "category": "resource",
+      "en": "Year 2 Birthday Cake",
+      "zh": "第二年的生日蛋糕"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
       "en": "Yinglung Dumbbells",
       "zh": "应龙哑铃"
     },
@@ -32016,6 +34752,24 @@
       "category": "resource",
       "en": "Youthful Dreams",
       "zh": "年轻的理想"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Yuanyuan Manor Jigsaw",
+      "zh": "缘缘庄拼图"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Yuanyuan Veggy Rice",
+      "zh": "缘缘菜饭"
+    },
+    {
+      "game": "Arknights: Endfield",
+      "category": "resource",
+      "en": "Yummy Feed",
+      "zh": "饱食饲料"
     },
     {
       "game": "Arknights: Endfield",
@@ -32216,5 +34970,8 @@
       ],
       "note": "常见简称；需要结合终末地语境。"
     }
+  ],
+  "coverageNotes": [
+    "本次仅更新终末地数据，明日方舟本体沿用原快照。中英名称按本地化 ID 配对，保留原有条目和简称。"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "name": "Wuthering Waves（鸣潮）",
-  "updatedAt": "2026-10-13",
+  "updatedAt": "2026-12-17",
   "areaNames": [
     "Wuthering Waves",
     "鸣潮",
@@ -13,6 +13,19 @@
       "url": "https://github.com/Arikatsu/WutheringWaves_Data/tree/9218d612ad815e398e064e577e42aaf878899968",
       "snapshot": "Global release 3.7 / resource 3.7.8",
       "commit": "9218d612ad815e398e064e577e42aaf878899968"
+    },
+    {
+      "url": "https://github.com/Arikatsu/WutheringWaves_Data/tree/a96f6c6e87717d528a340de37374d9fc5a5ba563",
+      "snapshot": "Global release 3.8",
+      "commit": "a96f6c6e87717d528a340de37374d9fc5a5ba563"
+    },
+    {
+      "url": "https://wutheringwaves.kurogames.com/en/main/news/detail/5930",
+      "description": "4.0 已公布名称，来自 2026-12-15 的维护预告。"
+    },
+    {
+      "url": "https://www.taptap.cn/moment/881850168310235697",
+      "description": "4.0 已公布名称，来自 2026-12-15 的维护预告。"
     }
   ],
   "entries": [
@@ -27,6 +40,13 @@
       "category": "character",
       "en": "Aemeath",
       "zh": "爱弥斯"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "character",
+      "en": "Anna",
+      "zh": "安娜",
+      "note": "4.0 官方预告。仅在鸣潮相关语境中使用。"
     },
     {
       "game": "Wuthering Waves",
@@ -181,8 +201,21 @@
     {
       "game": "Wuthering Waves",
       "category": "character",
+      "en": "Lily",
+      "zh": "莉莉"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "character",
       "en": "Lingyang",
       "zh": "凌阳"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "character",
+      "en": "Lucielle",
+      "zh": "露希尔",
+      "note": "4.0 官方预告。仅在鸣潮相关语境中使用。"
     },
     {
       "game": "Wuthering Waves",
@@ -706,6 +739,20 @@
     {
       "game": "Wuthering Waves",
       "category": "skill",
+      "en": "Blooming Dream",
+      "zh": "绮梦绽香",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
+      "en": "Blooming Fragrance",
+      "zh": "熏香绽放",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
       "en": "Blossom",
       "zh": "盛放",
       "character": "Verina"
@@ -1147,6 +1194,20 @@
     {
       "game": "Wuthering Waves",
       "category": "skill",
+      "en": "Dream Blend",
+      "zh": "幻梦调和",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
+      "en": "Dreamland of Flowers",
+      "zh": "花满梦土",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
       "en": "Dreamweaver's Banquet",
       "zh": "织梦的飨宴",
       "character": "Denia"
@@ -1437,6 +1498,13 @@
       "en": "Flower in the Mist",
       "zh": "雾里观花",
       "character": "Aalto"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
+      "en": "Flowers for You",
+      "zh": "献花予你",
+      "character": "Lily"
     },
     {
       "game": "Wuthering Waves",
@@ -1924,6 +1992,13 @@
     {
       "game": "Wuthering Waves",
       "category": "skill",
+      "en": "Into the Dream Cradle",
+      "zh": "坠于幻梦摇篮",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
       "en": "Iron Will",
       "zh": "千钧",
       "character": "Taoqi"
@@ -2123,6 +2198,13 @@
       "en": "Memory Palace",
       "zh": "记忆宫殿",
       "character": "Lucilla"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
+      "en": "Mend and Cleanse",
+      "zh": "梦愈净瑕",
+      "character": "Lily"
     },
     {
       "game": "Wuthering Waves",
@@ -3289,6 +3371,13 @@
     {
       "game": "Wuthering Waves",
       "category": "skill",
+      "en": "Skillful Cooking",
+      "zh": "巧手烹调",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
       "en": "Sky Over Water",
       "zh": "近水纳天光",
       "character": "Suisui"
@@ -4010,6 +4099,13 @@
     {
       "game": "Wuthering Waves",
       "category": "skill",
+      "en": "Tune Break: Pistols",
+      "zh": "谐度破坏·佩枪",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
       "en": "Tune Break: Rectifier",
       "zh": "谐度破坏·音感仪",
       "character": "Verina"
@@ -4535,6 +4631,13 @@
     {
       "game": "Wuthering Waves",
       "category": "skill",
+      "en": "Woven Scent",
+      "zh": "织梦的芬芳",
+      "character": "Lily"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "skill",
       "en": "Zapstring's Dance",
       "zh": "悬丝华刃舞",
       "character": "Yinlin"
@@ -4717,12 +4820,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "\"The Modunasha\"",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "\"The Real Me\"",
       "zh": "“真正的我”"
     },
@@ -4777,12 +4874,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "A beautiful necklace.",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "A Blazing Star's Soliloquy",
       "zh": "烁星的独白"
     },
@@ -4791,6 +4882,12 @@
       "category": "resource",
       "en": "A Bloom on the Plains",
       "zh": "远野上的绽放"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "A Bouquet for Tomorrow",
+      "zh": "予以明日的花束"
     },
     {
       "game": "Wuthering Waves",
@@ -4833,6 +4930,12 @@
       "category": "resource",
       "en": "A Dream Soaked in Mist",
       "zh": "雾浸的白昼梦"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "A Dream Spun from Night",
+      "zh": "夜色织成的梦"
     },
     {
       "game": "Wuthering Waves",
@@ -5299,18 +5402,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "An error happened. Please contact Customer Service",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "An error occurred. Please contact our Customer Service for assistance",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "An Inventory and A Parcel",
       "zh": "一份清单和包裹"
     },
@@ -5319,12 +5410,6 @@
       "category": "resource",
       "en": "An Unfinished Song",
       "zh": "未尽之歌"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "An Unfinished Song",
-      "zh": "未完成の歌"
     },
     {
       "game": "Wuthering Waves",
@@ -5863,6 +5948,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Beyond the Dreamfield",
+      "zh": "穿越梦野之旅"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Biological Sample",
       "zh": "生物样本"
     },
@@ -6235,24 +6326,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "Camellya's group photo 1",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Camellya's group photo 2",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Camellya's group photo 3",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Camellya's Waveband",
       "zh": "椿的回音频段"
     },
@@ -6373,6 +6446,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "CATCH UP! - Clear School Days",
+      "zh": "CATCH UP！学院晴空"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Catcher in the Tide",
       "zh": "黯潮的守望者"
     },
@@ -6453,6 +6532,12 @@
       "category": "resource",
       "en": "Changli's Waveband",
       "zh": "长离的回音频段"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Chaotic Fate",
+      "zh": "无序命运"
     },
     {
       "game": "Wuthering Waves",
@@ -6835,6 +6920,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Crispy Lilies",
+      "zh": "脆脆百合"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Crispy Squab",
       "zh": "脆皮烧鸽"
     },
@@ -6855,6 +6946,12 @@
       "category": "resource",
       "en": "Crude Voice Material",
       "zh": "粗制声料"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Cruel Facade",
+      "zh": "残酷表象"
     },
     {
       "game": "Wuthering Waves",
@@ -7315,6 +7412,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Echo of Destruction",
+      "zh": "毁灭回响"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Echoes of Destruction",
       "zh": "毁灭的回声"
     },
@@ -7443,6 +7546,12 @@
       "category": "resource",
       "en": "Envoy of Light",
       "zh": "启明信使"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Eroding Reason",
+      "zh": "渐毁理性"
     },
     {
       "game": "Wuthering Waves",
@@ -7621,12 +7730,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "fantastic-tasting rice",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Fantasy Weaver",
       "zh": "绮梦织者"
     },
@@ -7795,12 +7898,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "fire tagEcho blind box",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Firebound Angel",
       "zh": "浴火天使"
     },
@@ -7857,6 +7954,12 @@
       "category": "resource",
       "en": "Flaming Intellect",
       "zh": "灼热思维"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Flaming Sakura",
+      "zh": "灼樱"
     },
     {
       "game": "Wuthering Waves",
@@ -8401,6 +8504,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Gleaner's Ascension Supply VI",
+      "zh": "拾遗突破补给箱Ⅵ"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Gloom Slough",
       "zh": "隐火蜕"
     },
@@ -8839,6 +8948,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Hollow Splendor",
+      "zh": "虚无盛景"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Homebound Hour",
       "zh": "归港时分"
     },
@@ -8991,6 +9106,36 @@
       "category": "resource",
       "en": "If We Could Thread the Fate",
       "zh": "若能缀连命运之线"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Illusion Unending: Camellya",
+      "zh": "永恒虚像·【椿】"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Illusion Unending: Carlotta",
+      "zh": "永恒虚像·【珂莱塔】"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Illusion Unending: Changli",
+      "zh": "永恒虚像·【长离】"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Illusion Unending: Jinhsi",
+      "zh": "永恒虚像·【今汐】"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Illusion Unending: Xiangli Yao",
+      "zh": "永恒虚像·【相里要】"
     },
     {
       "game": "Wuthering Waves",
@@ -9319,12 +9464,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "Jiyan copy prop 1",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Jiyan's Waveband",
       "zh": "忌炎的回音频段"
     },
@@ -9343,20 +9482,14 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "JUST WITH YOU: After-School Hours with You",
+      "zh": "JUST WITH YOU ~与你一起的放学后~"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Keen Conservator",
       "zh": "慧眼览古物"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Key to the Petri Dish",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Key to the Rock Ruins",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -9679,6 +9812,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Lily's Waveband",
+      "zh": "莉莉的回音频段"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Lingering Summer Light",
       "zh": "不散的夏之灯"
     },
@@ -9883,12 +10022,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "Lord Echo Blind Box",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Lost at Sea",
       "zh": "泅溺幽海的迷离"
     },
@@ -9961,6 +10094,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Lullaby of the Dream Cradle",
+      "zh": "梦摇篮的安魂语"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Lumen Coin",
       "zh": "拓光币"
     },
@@ -9981,6 +10120,12 @@
       "category": "resource",
       "en": "Lunarum Bracelet",
       "zh": "月石手镯"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Lune Noire",
+      "zh": "月沉霜"
     },
     {
       "game": "Wuthering Waves",
@@ -10179,12 +10324,6 @@
       "category": "resource",
       "en": "Malleable Elite Class Echo VI",
       "zh": "可塑型的巨浪级声骸Ⅵ"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Mangosteen",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -10405,6 +10544,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Memories in Sepia",
+      "zh": "褪色的旧忆"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Memories of Autumn",
       "zh": "客途秋忆"
     },
@@ -10543,12 +10688,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "milk tagEcho blind box",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Milky Fish Soup",
       "zh": "清芬鱼汤"
     },
@@ -10605,12 +10744,6 @@
       "category": "resource",
       "en": "Modifier",
       "zh": "调频仪"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Modunasha",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -11569,6 +11702,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Petal of Tomorrow",
+      "zh": "明日的花瓣"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Petals for Rosebearer",
       "zh": "筹花人的花瓣"
     },
@@ -12015,12 +12154,6 @@
       "category": "resource",
       "en": "Platinum Core",
       "zh": "白金机心"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Please contact our Customer Service for assistance",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -12859,6 +12992,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Reverie Lily",
+      "zh": "绮梦百合"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Revival Elixir Combination",
       "zh": "组合装复苏剂"
     },
@@ -13231,14 +13370,14 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "Scattered Petals",
-      "zh": "散落的花瓣"
+      "en": "Scattered Memory",
+      "zh": "涣散记忆"
     },
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "scavenger hunt note",
-      "zh": "存在异常，如有疑问请联系官方客服"
+      "en": "Scattered Petals",
+      "zh": "散落的花瓣"
     },
     {
       "game": "Wuthering Waves",
@@ -13263,6 +13402,12 @@
       "category": "resource",
       "en": "Scholar Automaton III",
       "zh": "学术机偶·三"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "School Headlines",
+      "zh": "校刊头条"
     },
     {
       "game": "Wuthering Waves",
@@ -13315,6 +13460,18 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Selfie Expression: Cool",
+      "zh": "自拍表情·酷"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Selfie Pose: Salute",
+      "zh": "自拍动作·致敬"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Sentinel's Dagger",
       "zh": "岁时之角刃"
     },
@@ -13341,12 +13498,6 @@
       "category": "resource",
       "en": "Service Credit",
       "zh": "协联点数"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "settlement tagEcho blind box",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -13389,6 +13540,12 @@
       "category": "resource",
       "en": "Shaftpost Yard's Tuning Collection",
       "zh": "井栈的调谐珍藏"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Shattered Hope",
+      "zh": "残破希望"
     },
     {
       "game": "Wuthering Waves",
@@ -13933,6 +14090,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Spirit Lily",
+      "zh": "灵魂百合"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Spirit Pendant",
       "zh": "栖灵璧"
     },
@@ -14252,12 +14415,6 @@
       "game": "Wuthering Waves",
       "category": "resource",
       "en": "Sundial",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Sundial",
       "zh": "日晷"
     },
     {
@@ -14473,6 +14630,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "Tainted Realm",
+      "zh": "污浊之境"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "Talisman",
       "zh": "符咒"
     },
@@ -14553,12 +14716,6 @@
       "category": "resource",
       "en": "Thawing Fates",
       "zh": "往岁乘霄"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "Thawing Fates",
-      "zh": "過ぎし乗霄山の歳月"
     },
     {
       "game": "Wuthering Waves",
@@ -14647,6 +14804,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "The Echoes Shattering the Night",
+      "zh": "那踏碎夜幕的回声"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "The End of a World",
       "zh": "一个世界的毁灭"
     },
@@ -14691,12 +14854,6 @@
       "category": "resource",
       "en": "The Gaze that Pierces Through Time",
       "zh": "那亘古不息的凝视"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "The gem on the necklace.",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -14815,6 +14972,12 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
+      "en": "The Paean of the Azure Hunt",
+      "zh": "那射猎沧澜的咏赞"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
       "en": "The Present",
       "zh": "《此间烟火》"
     },
@@ -14857,12 +15020,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "The Second Coming of Solaris in-game redemption code.",
-      "zh": "折枝画的扇子（名称）"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "The Second Departure",
       "zh": "二次启程时呜鸣"
     },
@@ -14877,6 +15034,12 @@
       "category": "resource",
       "en": "The Shorekeeper's Waveband",
       "zh": "守岸人的回音频段"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "The Silence Adrift on the Waves",
+      "zh": "那逐浪浮沉的幽寂"
     },
     {
       "game": "Wuthering Waves",
@@ -15219,6 +15382,12 @@
       "category": "resource",
       "en": "Trails of Companion Stars",
       "zh": "「伴你同行的星轨」"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Train to Slumberland",
+      "zh": "开往梦乡的列车"
     },
     {
       "game": "Wuthering Waves",
@@ -16051,12 +16220,6 @@
     {
       "game": "Wuthering Waves",
       "category": "resource",
-      "en": "wind tagEcho blind box",
-      "zh": "存在异常，如有疑问请联系官方客服"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
       "en": "Wind-kissed Haven",
       "zh": "微风吹拂的村庄"
     },
@@ -16131,6 +16294,12 @@
       "category": "resource",
       "en": "With Ice and Jade",
       "zh": "冰凝玉砌"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "resource",
+      "en": "Withered Shell",
+      "zh": "枯朽外壳"
     },
     {
       "game": "Wuthering Waves",
@@ -16353,12 +16522,6 @@
       "category": "resource",
       "en": "Zoom Camera",
       "zh": "深感相机"
-    },
-    {
-      "game": "Wuthering Waves",
-      "category": "resource",
-      "en": "拐tagEcho blind box",
-      "zh": "存在异常，如有疑问请联系官方客服"
     },
     {
       "game": "Wuthering Waves",
@@ -16687,6 +16850,12 @@
     {
       "game": "Wuthering Waves",
       "category": "weapon",
+      "en": "Lullaby",
+      "zh": "安魂"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "weapon",
       "en": "Lumingloss",
       "zh": "飞景"
     },
@@ -16729,8 +16898,22 @@
     {
       "game": "Wuthering Waves",
       "category": "weapon",
+      "en": "Meow",
+      "zh": "喵呜",
+      "note": "4.0 官方预告。仅在鸣潮相关语境中使用。"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "weapon",
       "en": "Moongazer's Sigil",
       "zh": "万物持存的注释"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "weapon",
+      "en": "Nightmare's Desire",
+      "zh": "魇欲",
+      "note": "4.0 官方预告。仅在鸣潮相关语境中使用。"
     },
     {
       "game": "Wuthering Waves",
@@ -16743,6 +16926,13 @@
       "category": "weapon",
       "en": "Ocean's Gift",
       "zh": "大海的馈赠"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "weapon",
+      "en": "Old Fang",
+      "zh": "旧齿",
+      "note": "4.0 官方预告。仅在鸣潮相关语境中使用。"
     },
     {
       "game": "Wuthering Waves",
@@ -17233,6 +17423,13 @@
     {
       "game": "Wuthering Waves",
       "category": "term",
+      "en": "Sierra Buffalo",
+      "zh": "布法罗山脉",
+      "note": "4.0 官方预告。仅在鸣潮相关语境中使用。"
+    },
+    {
+      "game": "Wuthering Waves",
+      "category": "term",
       "en": "SOL3 Phase",
       "zh": "索拉等级"
     },
@@ -17330,5 +17527,9 @@
       ],
       "note": "通用聊天简称；请结合上下文判断。"
     }
+  ],
+  "coverageNotes": [
+    "3.8 正式版中英名称按同一 ID 增量合并，剔除客服报错和日文占位。4.0 仅收录已公布的两名角色、三件武器和布法罗山脉。",
+    "待复核：源快照将“折枝画的扇子（名称）”与 The Second Coming of Solaris in-game redemption code. 配对。暂时排除此配对，保留《第二索拉》游戏礼包码。"
   ]
 }

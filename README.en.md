@@ -22,7 +22,7 @@ An LLM-powered BetterDiscord plugin for automatic message translation, individua
 
 ### Install and configure an LLM
 
-1. Download the plugin ZIP from [Releases](https://github.com/vempx/Yet-Another-Translator/releases) and extract `YetAnotherTranslator.plugin.js`.
+1. Download the main plugin ZIP (for example `Yet-Another-Translator-v0.11.3.zip`) from [Releases](https://github.com/vempx/Yet-Another-Translator/releases) and extract `YetAnotherTranslator.plugin.js`. Files with `-glossary-` in their names are optional. See the [v0.11.3 release notes](docs/releases/v0.11.3.md).
 2. Open the plugins folder from BetterDiscord settings, place the file there, and enable it. When upgrading, retain your settings and glossaries, replace the old plugin, and keep only one copy.
 3. Select Local, Online or the dedicated DeepSeek service type, then enter the API base URL, model ID and required API key. Local uses a loopback address and supports the service root or `/v1`. Online preserves provider paths such as `https://openrouter.ai/api/v1`; full `/chat/completions` URLs are also accepted. Online endpoints must support Chat Completions over HTTPS.
 4. Test the connection using the current form without saving. Then choose Save and close in the modal footer to apply changes. Cancel or dismissing the window discards edits. Use context and output limits supported by your service.
@@ -31,12 +31,15 @@ An LLM-powered BetterDiscord plugin for automatic message translation, individua
 
 ### Translate messages
 
-- Right-click a sidebar area or a message within it to enable automatic translation for that area. Settings can also change the current area. State is saved by area ID; channels and forum threads are independent, without inheriting the parent forum's switch. Enabled areas have a sidebar icon. Disabling affects only that area; use the message context menu to view originals.
+- Right-click a sidebar area or message to change automatic translation immediately. In settings, select **Save and close** to update the sidebar badge and translation queue. Each channel and thread has an independent switch. Use the message context menu to view originals.
+- Since v0.11.0, the plugin reads both legacy maps and writes a single record per area on the next save. To roll back to v0.10.5, restore the previous plugin and its configuration together.
 - Use the message context menu to translate an individual message or translate it again. Manual translations retain the original when automatic translation is off.
 - The settings target language applies with Save and close. To remove per-message overrides, select the explicit apply-and-clear-overrides action before saving.
-- Click a source-language badge, then a language name to retranslate just that message. The circular arrows permanently change the shared default target and enable automatic translation for the message's area, preserving other areas' on/off states. Settings persist across plugin sessions.
+- Click a source-language badge, then a language name to retranslate just that message. The circular arrows save the incoming default and enable automatic translation in that area. Reselecting the default preserves caches and per-message overrides. Changing the incoming language or resetting overrides preserves active outgoing translations and their valid cached results.
 - On upgrade, an enabled legacy global switch migrates only to the currently identifiable area. Other areas remain off. If the current area cannot be identified, enable it using a context menu.
 - Show original during automatic translation is off by default. Enable it to keep the original above the translation. Saving updates existing translations without another model request.
+- While you scroll through history, new automatic requests and translation updates pause. After about 350 ms of inactivity, the plugin batches visible translations and tries to keep your reading position stable. Returning to the bottom resumes live following. Manual translation stays available.
+- Automatic translation leaves some messages in their original form when the language already matches the target with high confidence. You can still translate them manually. Common punctuation-only messages and code-only messages bypass the model.
 - Open the manual translator from the context menu to translate text you enter yourself.
 
 Local, generic online and DeepSeek services remember their own endpoint, model, API key, timeout and token limits, including DeepSeek thinking options. Switching restores each profile; Save and close persists all edits, while Cancel discards them. Existing settings are retained for the active service. Unconfigured services start with defaults; previously overwritten settings must be entered again.
@@ -44,6 +47,10 @@ Local, generic online and DeepSeek services remember their own endpoint, model, 
 The registration ID and configuration filename now use YetAnotherTranslator (YetAnotherTranslator.config.json). When the new namespace has no settings, existing legacy settings are imported once. Existing new settings are never overwritten, and glossary paths are preserved.
 
 Skip my own messages during automatic translation is enabled by default, using the current account ID. Your messages stay original and remain available as context and reply references for others. Manual translation is unaffected. Disable the option in settings and save to include your own messages.
+
+Incoming translations can use up to three earlier and two later messages loaded in the same channel, including messages outside the viewport. Live chat usually has no later messages yet. Drafts can use up to six earlier messages. Explicit replies are handled separately and deduplicated. Reference metadata uses temporary speaker labels and relative times, omitting message, channel and author IDs. Mentions, links and area names may still identify people or channels.
+
+Timestamped neighbors must be within 30 minutes of the target message or draft. Messages without timestamps still have a count limit. Explicit same-channel replies can be older. When the plugin detects a cross-channel, conflicting or unverifiable reply, it retains only an unavailable marker. Without a usable quote or direct glossary match, standalone replies such as `yes`, `ok`, `yeah`, `sure` and `lol` usually include just the previous message. Questions and explicit replies may use more context. Tight input budgets can further reduce quotes, neighbors and terminology.
 
 Settings are grouped into message translation, sending, model service, glossary, and debug/tools. Timeout and token limits are under Model service → Advanced parameters.
 
@@ -68,13 +75,25 @@ Before-send translation skips emoji-only, URL-only, filename-only and text-free 
 
 ### Use a glossary
 
-1. Right-click a channel, forum, or thread and enable custom translation.
-2. Enter the full path to a glossary JSON file under that area in the plugin settings.
-3. Check the glossary, then choose Save and close. Threads without their own configuration can inherit the parent forum's glossary.
+Glossaries are optional, separate ZIP files. Choose `glossary-arknights-endfield` (Arknights and Endfield combined), `glossary-wuthering-waves` or `glossary-silver-palace` in the filename. Back up any local edits first. Extract the contents directly into the **BetterDiscord plugins folder**. Each ZIP already contains the `YetAnotherTranslator-glossaries/` folder. You can also save a JSON file from the [glossary directory](glossaries/README.md).
+
+Threads can resume inheritance while a parent glossary is disabled. The thread will use the parent glossary once it is enabled again. If a suggested game glossary is missing or unreadable, the plugin warns you and continues translating without it. The next translation retries the file. Read failures at other custom paths still report an error and preserve your path.
+
+Exact names and explicit aliases take priority. Gameplay cues help identify lowercase and mixed-script abbreviations. Matching skips link destinations, code spans and some ordinary uses of ambiguous names. Some ambiguity remains. Tentative matches alone will not trigger automatic translation of text confidently identified as the target language. Selected terms and the glossary name go to the configured model, including online providers.
+
+1. Enabling automatic translation adds the area to **Areas and glossaries** in settings. To use only a glossary, right-click the area and choose **Enable glossary here**.
+2. Select **Use a custom glossary** and enter or confirm the full path to the glossary JSON file.
+3. Check the glossary, then choose **Save and close**. Threads inherit the parent glossary until you set an override or disable it. Choose **Restore inheritance** to use the parent glossary again.
+
+Turning automatic translation off keeps the glossary. Removing the area configuration disables automatic translation and removes the binding. The local file stays on disk.
 
 Use the supplied [glossaries](glossaries/README.md), or create your own using the [generation prompt](GLOSSARY_GENERATION_PROMPT.md). New translations read saved glossary changes; manually retranslate existing results to refresh them. Configuring a glossary does not enable automatic translation.
 
-The optional economical glossary mode is off by default. It reduces nearby-only terms for independent short messages, keeps matched aliases, merges duplicates and shortens notes while preserving game and character details. It may reduce supporting information; turn it off when needed. Request caches use the glossary content actually sent, so editing an unselected entry alone does not regenerate a translation. Changes to selected entries and explicit retranslation still take effect.
+Both modes merge some duplicates and filter out unmatched aliases. Economical glossary mode is off by default. Enabling it further reduces terms found only in nearby messages and shortens long notes. This can remove clues for interpreting abbreviations. Direct matches on ordinary words can still cost tokens. Request caches use the terminology actually sent, so editing an unselected entry alone does not regenerate a translation.
+
+The live queue can skip several visible messages in one pass. It yields to the interface and stops when it starts a translation. History scrolling and outgoing request priorities remain unchanged.
+
+See the [v0.11.2 audit (Chinese)](docs/AUDIT_v0.11.2.md) for regression tests, matching limitations and input token comparisons for live chat and history.
 
 ### Debug logs
 

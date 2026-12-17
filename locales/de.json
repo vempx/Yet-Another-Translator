@@ -72,7 +72,7 @@
   "outgoingFailed": "Übersetzung vor dem Senden fehlgeschlagen. Ihr Entwurf wurde beibehalten: {error}",
   "singleLanguage": "Nur diese Nachricht in {language} übersetzen",
   "permanentLanguage": "Automatische Übersetzung dauerhaft auf {language} umstellen",
-  "permanentLanguageHint": "Dauerhaft {language} als Standard verwenden, automatische Übersetzung hier aktivieren und Einzelvorgaben löschen. Andere Bereiche behalten ihren Schaltzustand.",
+  "permanentLanguageHint": "{language} als Standard für eingehende Nachrichten festlegen und hier automatisch übersetzen. Erneutes Auswählen der Standardsprache behält die Einstellungen einzelner Nachrichten bei.",
   "customAreaEnabled": "Benutzerdefinierte Übersetzung für {name} aktiviert. Setzen Sie einen Glossarpfad in den Plugin-Einstellungen.",
   "customAreaDisabled": "Benutzerdefinierte Übersetzung für {name} deaktiviert.",
   "关闭自定义翻译": "Benutzerdefinierte Übersetzung deaktivieren",
@@ -219,5 +219,13 @@
   "settingsRecovered": "Ungültige nicht vertrauliche Einstellungen wurden im Speicher korrigiert. Bitte prüfen und speichern. Endpunkt, Schlüssel und gespeicherte Konfiguration wurden nicht automatisch überschrieben.",
   "messageToggleTranslation": "Original/Übersetzung umschalten",
   "autoTranslateShowOriginal": "Original bei automatischer Übersetzung anzeigen",
-  "autoTranslateShowOriginalHelp": "Standardmäßig wird nur die Übersetzung angezeigt. Aktivieren, um das Original darüber zu behalten. Wird nach dem Speichern ohne erneute Übersetzung angewendet."
+  "autoTranslateShowOriginalHelp": "Standardmäßig wird nur die Übersetzung angezeigt. Aktivieren, um das Original darüber zu behalten. Wird nach dem Speichern ohne erneute Übersetzung angewendet.",
+  "areaManagement": "Bereiche und Glossare",
+  "areaManagementHelp": "Automatisch übersetzte Bereiche erscheinen hier. Beim Ausschalten bleibt das Glossar erhalten. Entfernen deaktiviert die Übersetzung und löst die Zuordnung. Zum Anwenden speichern und schließen.",
+  "areaAwaitingParent": "Derzeit ist kein Glossar verfügbar. Sobald im übergeordneten Bereich eines aktiviert wird, wird es übernommen.",
+  "glossaryUnavailable": "Die Übersetzung wird ohne das vorgeschlagene Glossar fortgesetzt. Bitte überprüfe die Datei {path}.",
+  "areaInherited": "Glossar von {name} wird verwendet.",
+  "areaInherit": "Vererbung wiederherstellen",
+  "areaGlossaryOn": "Glossar hier aktivieren",
+  "areaGlossaryOff": "Glossar hier deaktivieren"
 }

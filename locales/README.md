@@ -7,7 +7,8 @@
 修改后在项目根目录运行：
 
 ```powershell
-node scripts/bundle_locales.cjs
+node scripts/build_plugin.cjs
+node scripts/bundle_locales.cjs --check
 node --check YetAnotherTranslator.plugin.js
 node --test YetAnotherTranslator.test.cjs
 ```

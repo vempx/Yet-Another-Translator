@@ -1,0 +1,145 @@
+﻿场景,序号,消息,0.11.1 生成次数,0.11.1 前,0.11.1 后,0.11.1 回复,0.11.1 术语,0.11.1 离线输入 Token,0.11.2 生成次数,0.11.2 前,0.11.2 后,0.11.2 回复,0.11.2 术语,0.11.2 离线输入 Token
+live-plain,1,Anyone tried the new patch?,1,0,0,-,,172,1,0,0,-,,172
+live-plain,2,I added Verina to my team.,1,1,0,-,,222,1,1,0,-,,222
+live-plain,3,Is she good?,1,2,0,-,,233,1,2,0,-,,233
+live-plain,4,I can help tomorrow.,1,2,0,-,,232,1,2,0,-,,232
+live-plain,5,谢谢,0,0,0,-,,0,0,0,0,-,,0
+live-plain,6,Do you have Jiyan?,1,3,0,-,,240,1,3,0,-,,240
+live-plain,7,yes,1,2,0,yes,,246,1,2,0,yes,,246
+live-plain,8,ok,1,1,0,-,,211,1,1,0,-,,211
+live-plain,9,Let's try the new boss.,1,2,0,-,,225,1,2,0,-,,225
+live-plain,10,The maintenance starts tomorrow.,1,2,0,-,,228,1,2,0,-,,228
+live-plain,11,收到,0,0,0,-,,0,0,0,0,-,,0
+live-plain,12,!!!,0,0,0,-,,0,0,0,0,-,,0
+live-plain,13,I'm free now.,1,0,0,-,,171,1,0,0,-,,171
+live-plain,14,Can you join?,1,1,0,yes,,239,1,1,0,yes,,239
+live-plain,15,Let's meet in ten minutes.,1,2,0,-,,231,1,2,0,-,,231
+live-plain,16,Which server?,1,3,0,-,,241,1,3,0,-,,241
+live-plain,17,Asia,1,3,0,-,,237,1,3,0,-,,237
+live-plain,18,好的,0,0,0,-,,0,0,0,0,-,,0
+live-plain,19,Jiyan is ready.,1,2,0,-,,224,1,2,0,-,,224
+live-plain,20,Nice!,1,3,0,-,,232,1,3,0,-,,232
+live-plain,21,What about Cantarella?,1,3,0,-,,236,1,3,0,-,,236
+live-plain,22,I came home late.,1,2,0,-,,227,1,2,0,-,,227
+live-plain,23,I can play now.,1,2,0,-,,230,1,2,0,-,,230
+live-plain,24,Good night,1,1,0,-,,215,1,1,0,-,,215
+live-glossary,1,Anyone tried the new patch?,1,0,0,-,,172,1,0,0,-,,172
+live-glossary,2,I added Verina to my team.,1,1,0,-,Verina,303,1,1,0,-,Verina,303
+live-glossary,3,Is she good?,1,2,0,-,Verina,314,1,2,0,-,Verina,314
+live-glossary,4,I can help tomorrow.,1,2,0,-,Verina,313,1,2,0,-,Verina,313
+live-glossary,5,谢谢,0,0,0,-,,0,0,0,0,-,,0
+live-glossary,6,Do you have Jiyan?,1,3,0,-,Jiyan,321,1,3,0,-,Jiyan,321
+live-glossary,7,yes,1,2,0,yes,Jiyan,327,1,2,0,yes,Jiyan,327
+live-glossary,8,ok,1,1,0,-,,211,1,1,0,-,,211
+live-glossary,9,Let's try the new boss.,1,2,0,-,,225,1,2,0,-,,225
+live-glossary,10,The maintenance starts tomorrow.,1,2,0,-,,228,1,2,0,-,,228
+live-glossary,11,收到,0,0,0,-,,0,0,0,0,-,,0
+live-glossary,12,!!!,0,0,0,-,,0,0,0,0,-,,0
+live-glossary,13,I'm free now.,1,0,0,-,,171,1,0,0,-,,171
+live-glossary,14,Can you join?,1,1,0,yes,,239,1,1,0,yes,,239
+live-glossary,15,Let's meet in ten minutes.,1,2,0,-,,231,1,2,0,-,,231
+live-glossary,16,Which server?,1,3,0,-,,241,1,3,0,-,,241
+live-glossary,17,Asia,1,3,0,-,,237,1,3,0,-,,237
+live-glossary,18,好的,0,0,0,-,,0,0,0,0,-,,0
+live-glossary,19,Jiyan is ready.,1,3,0,-,Jiyan,315,1,3,0,-,Jiyan,315
+live-glossary,20,Nice!,1,3,0,-,Jiyan,313,1,3,0,-,Jiyan,313
+live-glossary,21,What about Cantarella?,1,3,0,-,Cantarella | Jiyan,342,1,3,0,-,Cantarella | Jiyan,342
+live-glossary,22,I came home late.,1,2,0,-,?Camellya | Cantarella,364,1,2,0,-,Cantarella,310
+live-glossary,23,I can play now.,1,2,0,-,Cantarella,313,1,2,0,-,Cantarella,313
+live-glossary,24,Good night,1,1,0,-,,215,1,1,0,-,,215
+live-economy,1,Anyone tried the new patch?,1,0,0,-,,172,1,0,0,-,,172
+live-economy,2,I added Verina to my team.,1,1,0,-,Verina,303,1,1,0,-,Verina,303
+live-economy,3,Is she good?,1,2,0,-,Verina,314,1,2,0,-,Verina,314
+live-economy,4,I can help tomorrow.,1,2,0,-,,232,1,2,0,-,,232
+live-economy,5,谢谢,0,0,0,-,,0,0,0,0,-,,0
+live-economy,6,Do you have Jiyan?,1,3,0,-,Jiyan,321,1,3,0,-,Jiyan,321
+live-economy,7,yes,1,2,0,yes,Jiyan,327,1,2,0,yes,Jiyan,327
+live-economy,8,ok,1,1,0,-,,211,1,1,0,-,,211
+live-economy,9,Let's try the new boss.,1,2,0,-,,225,1,2,0,-,,225
+live-economy,10,The maintenance starts tomorrow.,1,2,0,-,,228,1,2,0,-,,228
+live-economy,11,收到,0,0,0,-,,0,0,0,0,-,,0
+live-economy,12,!!!,0,0,0,-,,0,0,0,0,-,,0
+live-economy,13,I'm free now.,1,0,0,-,,171,1,0,0,-,,171
+live-economy,14,Can you join?,1,1,0,yes,,239,1,1,0,yes,,239
+live-economy,15,Let's meet in ten minutes.,1,2,0,-,,231,1,2,0,-,,231
+live-economy,16,Which server?,1,3,0,-,,241,1,3,0,-,,241
+live-economy,17,Asia,1,3,0,-,,237,1,3,0,-,,237
+live-economy,18,好的,0,0,0,-,,0,0,0,0,-,,0
+live-economy,19,Jiyan is ready.,1,3,0,-,Jiyan,315,1,3,0,-,Jiyan,315
+live-economy,20,Nice!,1,3,0,-,,232,1,3,0,-,,232
+live-economy,21,What about Cantarella?,1,3,0,-,Cantarella,319,1,3,0,-,Cantarella,319
+live-economy,22,I came home late.,1,2,0,-,?Camellya,338,1,2,0,-,,227
+live-economy,23,I can play now.,1,2,0,-,,230,1,2,0,-,,230
+live-economy,24,Good night,1,1,0,-,,215,1,1,0,-,,215
+history-plain,1,Anyone tried the new patch?,1,0,2,-,,231,1,0,2,-,,231
+history-plain,2,I added Verina to my team.,1,1,0,-,,222,1,1,0,-,,222
+history-plain,3,Is she good?,1,2,2,-,,255,1,2,2,-,,255
+history-plain,4,I can help tomorrow.,1,2,0,-,,232,1,2,0,-,,232
+history-plain,5,谢谢,0,0,0,-,,0,0,0,0,-,,0
+history-plain,6,Do you have Jiyan?,1,3,2,-,,257,1,3,2,-,,257
+history-plain,7,yes,1,2,2,yes,,268,1,2,2,yes,,268
+history-plain,8,ok,1,1,0,-,,211,1,1,0,-,,211
+history-plain,9,Let's try the new boss.,1,2,0,-,,225,1,2,0,-,,225
+history-plain,10,The maintenance starts tomorrow.,1,2,0,-,,228,1,2,0,-,,228
+history-plain,11,收到,0,0,0,-,,0,0,0,0,-,,0
+history-plain,12,!!!,0,0,0,-,,0,0,0,0,-,,0
+history-plain,13,I'm free now.,1,0,0,-,,171,1,0,0,-,,171
+history-plain,14,Can you join?,1,1,2,yes,,264,1,1,2,yes,,264
+history-plain,15,Let's meet in ten minutes.,1,2,0,-,,231,1,2,0,-,,231
+history-plain,16,Which server?,1,3,2,-,,259,1,3,2,-,,259
+history-plain,17,Asia,1,3,2,-,,259,1,3,2,-,,259
+history-plain,18,好的,0,0,0,-,,0,0,0,0,-,,0
+history-plain,19,Jiyan is ready.,1,2,0,-,,224,1,2,0,-,,224
+history-plain,20,Nice!,1,3,2,-,,257,1,3,2,-,,257
+history-plain,21,What about Cantarella?,1,3,2,-,,261,1,3,2,-,,261
+history-plain,22,I came home late.,1,2,0,-,,227,1,2,0,-,,227
+history-plain,23,I can play now.,1,2,0,-,,230,1,2,0,-,,230
+history-plain,24,Good night,1,1,0,-,,215,1,1,0,-,,215
+history-glossary,1,Anyone tried the new patch?,1,0,2,-,Verina,312,1,0,2,-,Verina,312
+history-glossary,2,I added Verina to my team.,1,1,2,-,Verina,327,1,1,2,-,Verina,327
+history-glossary,3,Is she good?,1,2,2,-,Verina,336,1,2,2,-,Verina,336
+history-glossary,4,I can help tomorrow.,1,2,0,-,Verina,313,1,2,0,-,Verina,313
+history-glossary,5,谢谢,0,0,0,-,,0,0,0,0,-,,0
+history-glossary,6,Do you have Jiyan?,1,3,2,-,Jiyan,338,1,3,2,-,Jiyan,338
+history-glossary,7,yes,1,2,2,yes,Jiyan,349,1,2,2,yes,Jiyan,349
+history-glossary,8,ok,1,1,0,-,,211,1,1,0,-,,211
+history-glossary,9,Let's try the new boss.,1,2,0,-,,225,1,2,0,-,,225
+history-glossary,10,The maintenance starts tomorrow.,1,2,0,-,,228,1,2,0,-,,228
+history-glossary,11,收到,0,0,0,-,,0,0,0,0,-,,0
+history-glossary,12,!!!,0,0,0,-,,0,0,0,0,-,,0
+history-glossary,13,I'm free now.,1,0,0,-,,171,1,0,0,-,,171
+history-glossary,14,Can you join?,1,1,2,yes,,264,1,1,2,yes,,264
+history-glossary,15,Let's meet in ten minutes.,1,2,0,-,,231,1,2,0,-,,231
+history-glossary,16,Which server?,1,3,2,-,,259,1,3,2,-,,259
+history-glossary,17,Asia,1,3,2,-,Jiyan,340,1,3,2,-,Jiyan,340
+history-glossary,18,好的,0,0,0,-,,0,0,0,0,-,,0
+history-glossary,19,Jiyan is ready.,1,3,2,-,Jiyan | Cantarella,361,1,3,2,-,Jiyan | Cantarella,361
+history-glossary,20,Nice!,1,3,2,-,Cantarella | Jiyan,363,1,3,2,-,Cantarella | Jiyan,363
+history-glossary,21,What about Cantarella?,1,3,2,-,Cantarella | Jiyan,367,1,3,2,-,Cantarella | Jiyan,367
+history-glossary,22,I came home late.,1,2,0,-,?Camellya | Cantarella,364,1,2,0,-,Cantarella,310
+history-glossary,23,I can play now.,1,2,0,-,Cantarella,313,1,2,0,-,Cantarella,313
+history-glossary,24,Good night,1,1,0,-,,215,1,1,0,-,,215
+history-economy,1,Anyone tried the new patch?,1,0,2,-,,231,1,0,2,-,,231
+history-economy,2,I added Verina to my team.,1,1,2,-,Verina,327,1,1,2,-,Verina,327
+history-economy,3,Is she good?,1,2,2,-,Verina,336,1,2,2,-,Verina,336
+history-economy,4,I can help tomorrow.,1,2,0,-,,232,1,2,0,-,,232
+history-economy,5,谢谢,0,0,0,-,,0,0,0,0,-,,0
+history-economy,6,Do you have Jiyan?,1,3,2,-,Jiyan,338,1,3,2,-,Jiyan,338
+history-economy,7,yes,1,2,2,yes,Jiyan,349,1,2,2,yes,Jiyan,349
+history-economy,8,ok,1,1,0,-,,211,1,1,0,-,,211
+history-economy,9,Let's try the new boss.,1,2,0,-,,225,1,2,0,-,,225
+history-economy,10,The maintenance starts tomorrow.,1,2,0,-,,228,1,2,0,-,,228
+history-economy,11,收到,0,0,0,-,,0,0,0,0,-,,0
+history-economy,12,!!!,0,0,0,-,,0,0,0,0,-,,0
+history-economy,13,I'm free now.,1,0,0,-,,171,1,0,0,-,,171
+history-economy,14,Can you join?,1,1,2,yes,,264,1,1,2,yes,,264
+history-economy,15,Let's meet in ten minutes.,1,2,0,-,,231,1,2,0,-,,231
+history-economy,16,Which server?,1,3,2,-,,259,1,3,2,-,,259
+history-economy,17,Asia,1,3,2,-,,259,1,3,2,-,,259
+history-economy,18,好的,0,0,0,-,,0,0,0,0,-,,0
+history-economy,19,Jiyan is ready.,1,3,2,-,Jiyan,336,1,3,2,-,Jiyan,336
+history-economy,20,Nice!,1,3,2,-,,257,1,3,2,-,,257
+history-economy,21,What about Cantarella?,1,3,2,-,Cantarella,344,1,3,2,-,Cantarella,344
+history-economy,22,I came home late.,1,2,0,-,?Camellya,338,1,2,0,-,,227
+history-economy,23,I can play now.,1,2,0,-,,230,1,2,0,-,,230
+history-economy,24,Good night,1,1,0,-,,215,1,1,0,-,,215

@@ -72,7 +72,7 @@
   "outgoingFailed": "發送前翻譯失敗。您的草稿已保留：{error}",
   "singleLanguage": "僅將此訊息翻譯為 {language}",
   "permanentLanguage": "永久將自動翻譯切換為 {language}",
-  "permanentLanguageHint": "永久將預設譯文語言改為{language}，開啟此版面自動翻譯並清除單則覆蓋。其它版面保持各自開關。",
+  "permanentLanguageHint": "將預設接收語言設為{language}並開啟此版面自動翻譯。再次選擇目前的預設語言會保留個別訊息設定。",
   "customAreaEnabled": "已為 {name} 啟用自訂翻譯。請在插件設定中設定詞彙表路徑。",
   "customAreaDisabled": "已為 {name} 停用自訂翻譯。",
   "关闭自定义翻译": "停用自訂翻譯",
@@ -219,5 +219,13 @@
   "settingsRecovered": "已在記憶體中修復無效的非敏感設定。請檢查後儲存；服務位址、金鑰及原設定檔未被自動覆寫。",
   "messageToggleTranslation": "切換原文/譯文",
   "autoTranslateShowOriginal": "自動翻譯時顯示原文",
-  "autoTranslateShowOriginalHelp": "預設關閉，僅顯示譯文。開啟後保留原文，並在下方顯示譯文；儲存後生效，無需重新翻譯。"
+  "autoTranslateShowOriginalHelp": "預設關閉，僅顯示譯文。開啟後保留原文，並在下方顯示譯文；儲存後生效，無需重新翻譯。",
+  "areaManagement": "版面管理與術語表",
+  "areaManagementHelp": "開啟自動翻譯後，版面會列在這裡。關閉自動翻譯會保留術語表，移除版面設定會同時關閉自動翻譯並清除綁定。修改後請按「儲存並關閉」。",
+  "areaAwaitingParent": "目前沒有可繼承的術語表。上級版面啟用後會自動繼承。",
+  "glossaryUnavailable": "無法讀取建議的術語表，已繼續一般翻譯。請檢查檔案 {path}。",
+  "areaInherited": "正在使用上層版面 {name} 的術語表。",
+  "areaInherit": "恢復繼承",
+  "areaGlossaryOn": "啟用此版面術語表",
+  "areaGlossaryOff": "停用此版面術語表"
 }

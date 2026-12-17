@@ -72,7 +72,7 @@
   "outgoingFailed": "送信前翻訳に失敗しました。下書きは保持されています: {error}",
   "singleLanguage": "このメッセージのみを {language} に翻訳する",
   "permanentLanguage": "自動翻訳を {language} に恒久的に切り替える",
-  "permanentLanguageHint": "既定を永続的に{language}に変更し、このチャンネルの自動翻訳を有効化して個別指定を解除します。他のチャンネルのオン／オフは変わりません。",
+  "permanentLanguageHint": "受信時の既定の言語を{language}に設定し、このエリアの自動翻訳を有効にします。同じ言語を選び直してもメッセージごとの設定は維持されます。",
   "customAreaEnabled": "{name} のカスタム翻訳が有効になりました。プラグイン設定で用語集パスを設定してください。",
   "customAreaDisabled": "{name} のカスタム翻訳が無効になりました。",
   "关闭自定义翻译": "カスタム翻訳を無効にする",
@@ -219,5 +219,13 @@
   "settingsRecovered": "無効な非機密設定をメモリ上で修復しました。確認して保存してください。接続先、キー、保存済み設定は自動上書きしていません。",
   "messageToggleTranslation": "原文/訳文を切り替え",
   "autoTranslateShowOriginal": "自動翻訳時に原文を表示",
-  "autoTranslateShowOriginalHelp": "初期設定では訳文のみ表示します。有効にすると原文の下に訳文を表示します。保存後に適用され、再翻訳は不要です。"
+  "autoTranslateShowOriginalHelp": "初期設定では訳文のみ表示します。有効にすると原文の下に訳文を表示します。保存後に適用され、再翻訳は不要です。",
+  "areaManagement": "エリアと用語集",
+  "areaManagementHelp": "自動翻訳を有効にするとここに追加されます。オフにしても用語集は残ります。設定を削除すると自動翻訳がオフになり、用語集の関連付けも解除されます。変更後に保存して閉じてください。",
+  "areaAwaitingParent": "現在、継承できる用語集はありません。親チャンネルで有効にすると自動的に継承されます。",
+  "glossaryUnavailable": "推奨用語集を読み込めないため、通常の翻訳を続行します。ファイル {path} を確認してください。",
+  "areaInherited": "{name} の用語集を使用中です。",
+  "areaInherit": "継承に戻す",
+  "areaGlossaryOn": "このエリアの用語集を有効にする",
+  "areaGlossaryOff": "このエリアの用語集を無効にする"
 }

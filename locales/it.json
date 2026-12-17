@@ -72,7 +72,7 @@
   "outgoingFailed": "La traduzione prima dell'invio non è riuscita. La tua bozza è stata mantenuta: {error}",
   "singleLanguage": "Traduci solo questo messaggio in {language}",
   "permanentLanguage": "Passa permanentemente la traduzione automatica a {language}",
-  "permanentLanguageHint": "Usa {language} permanentemente come predefinita, attiva la traduzione qui e cancella le scelte individuali. Le altre sezioni mantengono il loro stato.",
+  "permanentLanguageHint": "Imposta {language} come lingua predefinita in entrata e attiva la traduzione automatica qui. Selezionare di nuovo la lingua predefinita mantiene le impostazioni dei singoli messaggi.",
   "customAreaEnabled": "Traduzione personalizzata abilitata per {name}. Imposta un percorso del glossario nelle impostazioni del plugin.",
   "customAreaDisabled": "Traduzione personalizzata disabilitata per {name}.",
   "关闭自定义翻译": "Disabilita traduzione personalizzata",
@@ -219,5 +219,13 @@
   "settingsRecovered": "Le impostazioni non sensibili non valide sono state corrette in memoria. Controlla e salva. Indirizzo, chiave e configurazione salvata non sono stati sovrascritti automaticamente.",
   "messageToggleTranslation": "Alterna originale/traduzione",
   "autoTranslateShowOriginal": "Mostra l’originale durante la traduzione automatica",
-  "autoTranslateShowOriginalHelp": "Per impostazione predefinita viene mostrata solo la traduzione. Attiva per mantenere l’originale sopra. Si applica dopo il salvataggio senza tradurre di nuovo."
+  "autoTranslateShowOriginalHelp": "Per impostazione predefinita viene mostrata solo la traduzione. Attiva per mantenere l’originale sopra. Si applica dopo il salvataggio senza tradurre di nuovo.",
+  "areaManagement": "Aree e glossari",
+  "areaManagementHelp": "Attivando la traduzione automatica si aggiunge qui l’area. Disattivandola si conserva il glossario. Rimuovere l’area disattiva la traduzione automatica e scollega il glossario. Salva e chiudi per applicare le modifiche.",
+  "areaAwaitingParent": "Nessun glossario da ereditare. Verrà usato quello del canale principale quando sarà attivo.",
+  "glossaryUnavailable": "La traduzione proseguirà senza il glossario suggerito. Controlla il file {path}.",
+  "areaInherited": "Glossario ereditato da {name}.",
+  "areaInherit": "Ripristina ereditarietà",
+  "areaGlossaryOn": "Attiva il glossario qui",
+  "areaGlossaryOff": "Disattiva il glossario qui"
 }

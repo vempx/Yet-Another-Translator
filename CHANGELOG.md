@@ -2,6 +2,38 @@
 
 ## Unreleased
 
+## 0.11.3 — 2026-12-17
+
+- Recover lowercase and mixed-script character abbreviations in gameplay discussions. Recheck nearby names against the final context before discarding tentative matches.
+- Reduce false hits from common phrases, embedded single Chinese characters, link destinations and code. Merge redundant character and item pairs, and quarantine a conflicting Wuthering Waves item mapping.
+- Process consecutive visible skips within bounded batches. Keep scroll pauses and request limits. Compact short answers without losing genuine quotes and questions.
+- Reject conflicting nested reply metadata. Preserve waiting thread inheritance across repeated clicks and reloads. Keep warnings for unrelated missing glossaries deduplicated.
+- Stage the plugin ZIP, three optional glossary ZIPs and the standalone glossary generation prompt for GitHub Releases. Verify each file against its source.
+
+## 0.11.2 — 2026-12-17
+
+- Verify channel and message identity across reply metadata, embedded originals and pending replies. Unavailable quotes keep their marker without expanding the context window for short acknowledgements.
+- Check recommended glossary files on activation. If one cannot be read, warn and continue translating without it. Retry automatically on the next translation.
+- Restore thread inheritance even if the parent glossary is temporarily disabled.
+- Require stronger evidence for ambiguous character abbreviations. Tentative matches alone no longer trigger automatic translation of confidently identified target-language messages.
+- Keep valid outgoing translations cached when the incoming language changes or per-message language overrides are reset.
+
+## 0.11.1 — 2026-12-17
+
+- Restore game glossary suggestions on first activation of migrated areas. Remember inherited thread bindings across off/on toggles and invalidate stale file checks when the effective path changes.
+- Allow automatic translation to be disabled while provider settings need repair, preserving the original configuration.
+- Exclude foreign-channel quotes before lookup and request construction. Limit timestamped neighbors to 30 minutes around the target while retaining older explicit same-channel replies.
+- Keep outgoing translations active when changing the incoming language. Reselecting the same language preserves caches and per-message overrides.
+- Suppress common-word character guesses, keep tentative names from expanding the context window and skip native messages when only nearby text matches the glossary.
+
+## 0.11.0 — 2026-12-17
+
+- Split the plugin into CommonJS modules under `src/` and added a reproducible single-file build for BetterDiscord.
+- Unified sidebar, message menu and settings actions by area ID. Saving the current area refreshes its badge and translation queue. Enabling automatic translation adds an editable glossary row.
+- Read existing auto and glossary maps together and preserve disabled paths, service profiles and independent thread overrides. Normal upgrades write the new format on the next save.
+- Preserve live chat while reading history, reduce redundant context and glossary tokens, and refresh the Endfield, Wuthering Waves and Silver Palace glossaries.
+- Added React integration checks for the settings footer, sidebar, menu, translation queue and configuration reload.
+
 ## 0.10.5 — 2026-10-28
 
 - Add a setting to keep original messages above automatic translations; update existing results after saving without new model requests.

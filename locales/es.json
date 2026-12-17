@@ -72,7 +72,7 @@
   "outgoingFailed": "La traducción antes de enviar falló. Tu borrador se mantuvo: {error}",
   "singleLanguage": "Traducir solo este mensaje a {language}",
   "permanentLanguage": "Cambiar permanentemente la traducción automática a {language}",
-  "permanentLanguageHint": "Usar {language} permanentemente por defecto, activar traducción aquí y borrar preferencias individuales. Las otras secciones mantienen su estado.",
+  "permanentLanguageHint": "Usar {language} por defecto al recibir mensajes y activar aquí la traducción automática. Volver a elegir el idioma predeterminado conserva los ajustes de cada mensaje.",
   "customAreaEnabled": "Traducción personalizada habilitada para {name}. Establece una ruta de glosario en la configuración del plugin.",
   "customAreaDisabled": "Traducción personalizada deshabilitada para {name}.",
   "关闭自定义翻译": "Deshabilitar traducción personalizada",
@@ -219,5 +219,13 @@
   "settingsRecovered": "Se corrigieron en memoria ajustes no sensibles inválidos. Revísalos y guarda. No se sobrescribieron automáticamente la dirección, la clave ni la configuración guardada.",
   "messageToggleTranslation": "Alternar original/traducción",
   "autoTranslateShowOriginal": "Mostrar el original en la traducción automática",
-  "autoTranslateShowOriginalHelp": "Desactivado por defecto: solo se muestra la traducción. Actívalo para conservar el original encima. Se aplica al guardar sin volver a traducir."
+  "autoTranslateShowOriginalHelp": "Desactivado por defecto: solo se muestra la traducción. Actívalo para conservar el original encima. Se aplica al guardar sin volver a traducir.",
+  "areaManagement": "Áreas y glosarios",
+  "areaManagementHelp": "La traducción automática añade el área aquí. Al desactivarla se conserva el glosario. Eliminar el área desactiva la traducción automática y desvincula el glosario. Guarda y cierra para aplicar los cambios.",
+  "areaAwaitingParent": "No hay ningún glosario que heredar. Se usará el del canal superior cuando se active.",
+  "glossaryUnavailable": "La traducción continuará sin el glosario sugerido. Comprueba el archivo {path}.",
+  "areaInherited": "Se usa el glosario de {name}.",
+  "areaInherit": "Restaurar herencia",
+  "areaGlossaryOn": "Activar el glosario aquí",
+  "areaGlossaryOff": "Desactivar el glosario aquí"
 }

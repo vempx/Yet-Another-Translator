@@ -72,7 +72,7 @@
   "outgoingFailed": "Translation before sending failed. Your draft was kept: {error}",
   "singleLanguage": "Translate only this message into {language}",
   "permanentLanguage": "Permanently switch automatic translation to {language}",
-  "permanentLanguageHint": "Permanently use {language} as the default, enable automatic translation for this area and clear per-message overrides. Other areas keep their own on/off state.",
+  "permanentLanguageHint": "Permanently set the default language for incoming messages to {language} and enable automatic translation here. Reselecting the default keeps per-message overrides.",
   "customAreaEnabled": "Custom translation enabled for {name}. Set a glossary path in plugin settings.",
   "customAreaDisabled": "Custom translation disabled for {name}.",
   "关闭自定义翻译": "Disable custom translation",
@@ -219,5 +219,13 @@
   "settingsRecovered": "Invalid non-sensitive settings were repaired in memory. Review and save them; the endpoint, key and saved configuration were not automatically overwritten.",
   "messageToggleTranslation": "Switch original/translation",
   "autoTranslateShowOriginal": "Show original during automatic translation",
-  "autoTranslateShowOriginalHelp": "Off by default: only the translation is shown. Enable to keep the original above the translation. Applies after saving without translating again."
+  "autoTranslateShowOriginalHelp": "Off by default: only the translation is shown. Enable to keep the original above the translation. Applies after saving without translating again.",
+  "areaManagement": "Areas and glossaries",
+  "areaManagementHelp": "Enabling automatic translation adds the area here. Turning it off keeps the glossary. Removing the area disables automatic translation and clears the binding. Select Save and close to apply edits.",
+  "areaAwaitingParent": "No glossary is available to inherit. This area will inherit one when its parent enables it.",
+  "glossaryUnavailable": "Translation will continue without the suggested glossary. Check the file at {path}.",
+  "areaInherited": "Using the glossary from {name}.",
+  "areaInherit": "Restore inheritance",
+  "areaGlossaryOn": "Enable glossary here",
+  "areaGlossaryOff": "Disable glossary here"
 }

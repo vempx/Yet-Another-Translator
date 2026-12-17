@@ -72,7 +72,7 @@
   "outgoingFailed": "Falha na tradução antes de enviar. Seu rascunho foi mantido: {error}",
   "singleLanguage": "Traduzir apenas esta mensagem para {language}",
   "permanentLanguage": "Alternar permanentemente a tradução automática para {language}",
-  "permanentLanguageHint": "Usar {language} permanentemente como padrão, ativar tradução aqui e limpar escolhas individuais. As outras áreas mantêm seu estado.",
+  "permanentLanguageHint": "Defina {language} como idioma padrão de entrada e ative a tradução automática aqui. Selecionar o idioma padrão novamente mantém as configurações de cada mensagem.",
   "customAreaEnabled": "Tradução personalizada ativada para {name}. Defina um caminho de glossário nas configurações do plugin.",
   "customAreaDisabled": "Tradução personalizada desativada para {name}.",
   "关闭自定义翻译": "Desativar tradução personalizada",
@@ -219,5 +219,13 @@
   "settingsRecovered": "Configurações não confidenciais inválidas foram corrigidas na memória. Confira e salve. O endereço, a chave e a configuração salva não foram sobrescritos automaticamente.",
   "messageToggleTranslation": "Alternar original/tradução",
   "autoTranslateShowOriginal": "Mostrar o original na tradução automática",
-  "autoTranslateShowOriginalHelp": "Por padrão, apenas a tradução é exibida. Ative para manter o original acima. Aplicado após salvar, sem traduzir novamente."
+  "autoTranslateShowOriginalHelp": "Por padrão, apenas a tradução é exibida. Ative para manter o original acima. Aplicado após salvar, sem traduzir novamente.",
+  "areaManagement": "Áreas e glossários",
+  "areaManagementHelp": "Ativar a tradução automática adiciona a área aqui. Desativá-la mantém o glossário. Remover a área desativa a tradução automática e desvincula o glossário. Salve e feche para aplicar.",
+  "areaAwaitingParent": "Não há glossário para herdar. O glossário do canal principal será usado quando for ativado.",
+  "glossaryUnavailable": "A tradução continuará sem o glossário sugerido. Verifique o arquivo {path}.",
+  "areaInherited": "Usando o glossário de {name}.",
+  "areaInherit": "Restaurar herança",
+  "areaGlossaryOn": "Ativar glossário aqui",
+  "areaGlossaryOff": "Desativar glossário aqui"
 }

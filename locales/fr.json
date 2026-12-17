@@ -72,7 +72,7 @@
   "outgoingFailed": "Échec de la traduction avant l'envoi. Votre brouillon a été conservé : {error}",
   "singleLanguage": "Traduire uniquement ce message en {language}",
   "permanentLanguage": "Basculer définitivement la traduction automatique vers {language}",
-  "permanentLanguageHint": "Utiliser définitivement {language} par défaut, activer la traduction ici et effacer les choix individuels. Les autres salons gardent leur état.",
+  "permanentLanguageHint": "Définir {language} par défaut à la réception et activer la traduction automatique ici. Choisir à nouveau la langue par défaut conserve les réglages de chaque message.",
   "customAreaEnabled": "Traduction personnalisée activée pour {name}. Définissez un chemin de glossaire dans les paramètres du plugin.",
   "customAreaDisabled": "Traduction personnalisée désactivée pour {name}.",
   "关闭自定义翻译": "Désactiver la traduction personnalisée",
@@ -219,5 +219,13 @@
   "settingsRecovered": "Les paramètres non sensibles invalides ont été corrigés en mémoire. Vérifiez puis enregistrez. L’adresse, la clé et la configuration enregistrée n’ont pas été écrasées automatiquement.",
   "messageToggleTranslation": "Basculer original/traduction",
   "autoTranslateShowOriginal": "Afficher l’original lors de la traduction automatique",
-  "autoTranslateShowOriginalHelp": "Par défaut, seule la traduction est affichée. Activez pour conserver l’original au-dessus. S’applique après enregistrement sans retraduire."
+  "autoTranslateShowOriginalHelp": "Par défaut, seule la traduction est affichée. Activez pour conserver l’original au-dessus. S’applique après enregistrement sans retraduire.",
+  "areaManagement": "Espaces et glossaires",
+  "areaManagementHelp": "Activer la traduction automatique ajoute cet espace ici. La désactiver conserve le glossaire. Supprimer la configuration désactive la traduction automatique et dissocie le glossaire. Enregistrez et fermez pour appliquer.",
+  "areaAwaitingParent": "Aucun glossaire à hériter pour le moment. Celui du salon parent sera utilisé dès son activation.",
+  "glossaryUnavailable": "La traduction continue sans le glossaire suggéré. Vérifiez le fichier {path}.",
+  "areaInherited": "Glossaire hérité de {name}.",
+  "areaInherit": "Rétablir l’héritage",
+  "areaGlossaryOn": "Activer le glossaire ici",
+  "areaGlossaryOff": "Désactiver le glossaire ici"
 }

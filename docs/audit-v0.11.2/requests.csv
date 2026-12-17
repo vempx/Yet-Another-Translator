@@ -1,0 +1,83 @@
+﻿场景,正文,术语节省,请求内容一致,0.11.1 生成次数,0.11.1 前文,0.11.1 后文,0.11.1 引用,0.11.1 术语（? 表示候选）,0.11.1 首包 messages 字节,0.11.1 累计估算（图片含预留）,0.11.1 累计离线文本 Token（不含图片像素）,0.11.2 生成次数,0.11.2 前文,0.11.2 后文,0.11.2 引用,0.11.2 术语（? 表示候选）,0.11.2 首包 messages 字节,0.11.2 累计估算（图片含预留）,0.11.2 累计离线文本 Token（不含图片像素）
+ok,ok,False,True,1,1,0,-,,959,792,220,1,1,0,-,,959,792,220
+statement,The maintenance starts tomorrow.,False,True,1,2,0,-,,1026,836,236,1,2,0,-,,1026,836,236
+pronoun,Is she good?,False,True,1,3,2,-,,1144,921,278,1,3,2,-,,1144,921,278
+reply,yes,False,True,1,2,2,yes,,1178,940,284,1,2,2,yes,,1178,940,284
+long,Is she good?,False,True,1,2,2,-,,3396,2391,936,1,2,2,-,,3396,2391,936
+out,你觉得她怎么样？,False,True,1,6,0,-,,1027,847,224,1,6,0,-,,1027,847,224
+out-simple,好的,False,True,1,1,0,-,,789,675,155,1,1,0,-,,789,675,155
+forum,How is her healing?,False,True,1,3,2,-,,1177,942,285,1,3,2,-,,1177,942,285
+terms,Can Verina and Jiyan work in the same team?,False,True,1,3,2,-,Verina | Jiyan,1625,1238,391,1,3,2,-,Verina | Jiyan,1625,1238,391
+weak,Pog looks strong today.,False,True,1,2,0,-,?Pogranichnik,1577,1199,361,1,2,0,-,?Pogranichnik,1577,1199,361
+can,I can help tomorrow.,False,True,1,2,0,-,Verina | Jiyan,1464,1127,340,1,2,0,-,Verina | Jiyan,1464,1127,340
+and,Free pulls and more rewards.,False,True,1,2,0,-,,1025,836,238,1,2,0,-,,1025,836,238
+thanks,谢谢,False,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+thanks-direct,谢谢维里奈,False,True,1,3,2,-,Verina | Jiyan,1597,1225,382,1,3,2,-,Verina | Jiyan,1597,1225,382
+thanks-manual,谢谢,False,True,1,1,0,-,Verina | Jiyan,1413,1094,324,1,1,0,-,Verina | Jiyan,1413,1094,324
+thanks-plain,谢谢,False,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+symbols,!!!,False,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+box,Good morning,False,True,1,0,0,-,,580,524,103,1,0,0,-,,580,524,103
+old,Is she good?,False,True,1,0,0,-,,754,647,170,1,0,0,-,,754,647,170
+oldReply,yes,False,True,1,0,0,yes,,994,814,226,1,0,0,yes,,994,814,226
+foreign,yes,False,False,1,3,2,missing,,1189,946,285,1,1,0,missing,,1014,824,230
+missing,yes,False,False,1,3,2,missing,,1189,946,285,1,1,0,missing,,1014,824,230
+no-reply,yes,False,True,1,1,0,-,,951,786,214,1,1,0,-,,951,786,214
+out-stale,你觉得她怎么样？,False,True,1,0,0,-,,592,541,105,1,0,0,-,,592,541,105
+image,caption_A,False,True,1,2,2,yes,,2252,2498,445,1,2,2,yes,,2252,2498,445
+image-stale,caption_A,False,True,1,0,0,-,,1972,2309,360,1,0,0,-,,1972,2309,360
+occasional,I came home late.,False,False,1,2,0,-,?Camellya,1526,1159,341,1,2,0,-,,1002,821,230
+home,I came home late.,False,False,1,2,0,-,?Homebound,1550,1181,347,1,2,0,-,,1005,822,231
+night,Good night,False,False,1,1,0,-,?Nightingale | ?Nightmare,1688,1258,369,1,1,0,-,,961,791,216
+english,This is the way home.,False,False,1,3,2,-,?Homebound,1687,1272,389,0,0,0,-,,0,0,0
+english-control,This is the way home.,False,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+guess-zh,我真的很喜欢她。,False,True,1,3,2,-,Verina | Jiyan,1606,1234,383,1,3,2,-,Verina | Jiyan,1606,1234,383
+ask,Can I join?,False,True,1,3,2,-,,1134,914,272,1,3,2,-,,1134,914,272
+3words,Got a new car.,False,False,1,2,0,-,?Carlotta | ?Cartethyia,1718,1280,382,1,2,0,-,,999,821,230
+sp,I bent a cord.,False,False,1,2,0,-,?Bentham | ?Cordelia,1709,1270,373,1,2,0,-,,997,818,228
+name,Can you use Cantarella?,False,True,1,3,2,-,Cantarella | Verina | Jiyan,1709,1290,409,1,3,2,-,Cantarella | Verina | Jiyan,1709,1290,409
+repair,The maintenance starts tomorrow.,False,True,2,2,0,-,,1026,1707,483,2,2,0,-,,1026,1707,483
+out-can,I can help tomorrow.,False,True,1,2,0,-,Verina | Jiyan,1290,1005,275,1,2,0,-,Verina | Jiyan,1290,1005,275
+recent-history,Is she good?,False,True,1,3,2,-,,1144,921,278,1,3,2,-,,1144,921,278
+old-terms,Is she good?,False,True,1,0,0,-,,754,647,170,1,0,0,-,,754,647,170
+thread,Is she good?,False,True,1,3,2,-,Verina | Jiyan,1620,1234,388,1,3,2,-,Verina | Jiyan,1620,1234,388
+ok-eco,ok,True,True,1,1,0,-,,959,792,220,1,1,0,-,,959,792,220
+statement-eco,The maintenance starts tomorrow.,True,True,1,2,0,-,,1026,836,236,1,2,0,-,,1026,836,236
+pronoun-eco,Is she good?,True,True,1,3,2,-,,1144,921,278,1,3,2,-,,1144,921,278
+reply-eco,yes,True,True,1,2,2,yes,,1178,940,284,1,2,2,yes,,1178,940,284
+long-eco,Is she good?,True,True,1,2,2,-,,3396,2391,936,1,2,2,-,,3396,2391,936
+out-eco,你觉得她怎么样？,True,True,1,6,0,-,,1027,847,224,1,6,0,-,,1027,847,224
+out-simple-eco,好的,True,True,1,1,0,-,,789,675,155,1,1,0,-,,789,675,155
+forum-eco,How is her healing?,True,True,1,3,2,-,,1177,942,285,1,3,2,-,,1177,942,285
+terms-eco,Can Verina and Jiyan work in the same team?,True,True,1,3,2,-,Verina | Jiyan,1625,1238,391,1,3,2,-,Verina | Jiyan,1625,1238,391
+weak-eco,Pog looks strong today.,True,True,1,2,0,-,?Pogranichnik,1577,1199,361,1,2,0,-,?Pogranichnik,1577,1199,361
+can-eco,I can help tomorrow.,True,True,1,2,0,-,,1014,830,236,1,2,0,-,,1014,830,236
+and-eco,Free pulls and more rewards.,True,True,1,2,0,-,,1025,836,238,1,2,0,-,,1025,836,238
+thanks-eco,谢谢,True,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+thanks-direct-eco,谢谢维里奈,True,True,1,3,2,-,Verina,1504,1168,359,1,3,2,-,Verina,1504,1168,359
+thanks-manual-eco,谢谢,True,True,1,1,0,-,,963,797,220,1,1,0,-,,963,797,220
+thanks-plain-eco,谢谢,True,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+symbols-eco,!!!,True,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+box-eco,Good morning,True,True,1,0,0,-,,580,524,103,1,0,0,-,,580,524,103
+old-eco,Is she good?,True,True,1,0,0,-,,754,647,170,1,0,0,-,,754,647,170
+oldReply-eco,yes,True,True,1,0,0,yes,,994,814,226,1,0,0,yes,,994,814,226
+foreign-eco,yes,True,False,1,3,2,missing,,1189,946,285,1,1,0,missing,,1014,824,230
+missing-eco,yes,True,False,1,3,2,missing,,1189,946,285,1,1,0,missing,,1014,824,230
+no-reply-eco,yes,True,True,1,1,0,-,,951,786,214,1,1,0,-,,951,786,214
+out-stale-eco,你觉得她怎么样？,True,True,1,0,0,-,,592,541,105,1,0,0,-,,592,541,105
+image-eco,caption_A,True,True,1,2,2,yes,,2252,2498,445,1,2,2,yes,,2252,2498,445
+image-stale-eco,caption_A,True,True,1,0,0,-,,1972,2309,360,1,0,0,-,,1972,2309,360
+occasional-eco,I came home late.,True,False,1,2,0,-,?Camellya,1526,1159,341,1,2,0,-,,1002,821,230
+home-eco,I came home late.,True,False,1,2,0,-,?Homebound,1550,1181,347,1,2,0,-,,1005,822,231
+night-eco,Good night,True,False,1,1,0,-,?Nightingale | ?Nightmare,1688,1258,369,1,1,0,-,,961,791,216
+english-eco,This is the way home.,True,False,1,3,2,-,?Homebound,1687,1272,389,0,0,0,-,,0,0,0
+english-control-eco,This is the way home.,True,True,0,0,0,-,,0,0,0,0,0,0,-,,0,0,0
+guess-zh-eco,我真的很喜欢她。,True,True,1,3,2,-,Verina | Jiyan,1606,1234,383,1,3,2,-,Verina | Jiyan,1606,1234,383
+ask-eco,Can I join?,True,True,1,3,2,-,,1134,914,272,1,3,2,-,,1134,914,272
+3words-eco,Got a new car.,True,False,1,2,0,-,?Carlotta | ?Cartethyia,1718,1280,382,1,2,0,-,,999,821,230
+sp-eco,I bent a cord.,True,False,1,2,0,-,?Bentham | ?Cordelia,1709,1270,373,1,2,0,-,,997,818,228
+name-eco,Can you use Cantarella?,True,True,1,3,2,-,Cantarella | Verina | Jiyan,1709,1290,409,1,3,2,-,Cantarella | Verina | Jiyan,1709,1290,409
+repair-eco,The maintenance starts tomorrow.,True,True,2,2,0,-,,1026,1707,483,2,2,0,-,,1026,1707,483
+out-can-eco,I can help tomorrow.,True,True,1,2,0,-,,840,708,171,1,2,0,-,,840,708,171
+recent-history-eco,Is she good?,True,True,1,3,2,-,,1144,921,278,1,3,2,-,,1144,921,278
+old-terms-eco,Is she good?,True,True,1,0,0,-,,754,647,170,1,0,0,-,,754,647,170
+thread-eco,Is she good?,True,True,1,3,2,-,Verina | Jiyan,1620,1234,388,1,3,2,-,Verina | Jiyan,1620,1234,388

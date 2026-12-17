@@ -1,0 +1,59 @@
+﻿词表,正文,场景,无表输入 Token,0.11.1 输入 Token,0.11.2 输入 Token,0.11.2 节省模式输入 Token,0.11.1 入选,0.11.2 入选,0.11.2 节省模式入选,前,后,引用
+ww,我现在很开心。,plain,0,327,327,327,Hsin,Hsin,Hsin,3,2,-
+ww,小心点，我们走吧。,plain,0,330,330,330,Hsin,Hsin,Hsin,3,2,-
+ww,好心人，谢谢你！,plain,0,329,329,329,Hsin,Hsin,Hsin,3,2,-
+ak,我现在有空了。,plain,0,334,334,334,Sora,Sora,Sora,3,2,-
+ak,我们今年去爬山吧。,plain,0,356,356,356,Mountain|Nian,Mountain|Nian,Mountain|Nian,3,2,-
+ak,我已经收到信息了。,plain,0,337,337,337,Letter,Letter,Letter,3,2,-
+sp,我已经收到宝石了。,plain,0,324,324,324,Stone,Stone,Stone,3,2,-
+sp,这个是石头吗？,plain,0,323,323,323,Stone,Stone,Stone,3,2,-
+ak,May I ask a question?,plain,251,335,335,335,May,May,May,3,2,-
+ak,Could you send the key?,plain,251,343,343,343,Key,Key,Key,3,2,-
+ak,I think I have a spot for you.,plain,254,338,338,338,Spot,Spot,Spot,3,2,-
+ak,Our home team won.,plain,250,366,366,366,?Homebound,?Homebound,?Homebound,3,2,-
+ak,Good night team!,plain,219,372,372,372,?Nightingale|?Nightmare,?Nightingale|?Nightmare,?Nightingale|?Nightmare,2,0,-
+ww,Your signature looks nice.,plain,250,353,353,353,signature weapon,signature weapon,signature weapon,3,2,-
+ww,Milk and rice for breakfast.,plain,222,351,351,351,Milk|Rice,Milk|Rice,Milk|Rice,3,2,-
+sp,I paid by card.,plain,220,324,324,324,Card,Card,Card,3,2,-
+ww,I came home late.,plain,220,331,220,220,?Camellya,-,-,2,0,-
+ak,This is the way home.,en,0,365,0,0,?Homebound,-,-,0,0,-
+ak,This is the key to your room.,en,0,343,343,343,Key,Key,Key,3,2,-
+ak,any tips for pog?,plain,250,373,250,250,?Pogranichnik,-,-,3,2,-
+ak,any tips for Pog?,plain,250,373,373,373,?Pogranichnik,?Pogranichnik,?Pogranichnik,3,2,-
+ak,who pairs well with pog?,plain,251,374,374,374,?Pogranichnik,?Pogranichnik,?Pogranichnik,3,2,-
+ak,does pog scale with attack?,plain,251,374,251,251,?Pogranichnik,-,-,3,2,-
+ak,just unlocked pog today!,plain,220,343,220,220,?Pogranichnik,-,-,2,0,-
+ak,POG!,plain,248,371,371,371,?Pogranichnik,?Pogranichnik,?Pogranichnik,3,2,-
+ak,pog is my main,plain,220,343,343,343,?Pogranichnik,?Pogranichnik,?Pogranichnik,2,0,-
+ak,should I pull pog?,plain,250,373,373,373,?Pogranichnik,?Pogranichnik,?Pogranichnik,3,2,-
+ak,Pogranichnik,plain,220,369,369,369,Pogranichnik|Pogranichnik,Pogranichnik|Pogranichnik,Pogranichnik|Pogranichnik,3,2,-
+ww,any tips for camell?,plain,251,362,251,251,?Camellya,-,-,3,2,-
+ww,any tips for Camell?,plain,251,362,362,362,?Camellya,?Camellya,?Camellya,3,2,-
+ww,how do i play ver?,plain,251,362,251,251,?Verina,-,-,3,2,-
+ww,is ver good?,plain,249,360,360,360,?Verina,?Verina,?Verina,3,2,-
+ww,Verina and Jiyan are ready.,plain,224,358,358,358,Verina|Jiyan,Verina|Jiyan,Verina|Jiyan,3,2,-
+ww,I want her sig.,plain,250,352,352,352,signature weapon,signature weapon,signature weapon,3,2,-
+ww,ＷｕＷａ is fun.,plain,225,356,356,356,Wuthering Waves,Wuthering Waves,Wuthering Waves,3,2,-
+ww,想抽Verina，值得吗？,plain,253,334,334,334,Verina,Verina,Verina,3,2,-
+ww,先抽ver还是jiyan？,plain,252,333,333,333,Jiyan,Jiyan,Jiyan,3,2,-
+ak,谁能教教我pog怎么玩？,plain,253,253,253,253,-,-,-,3,2,-
+sp,Hilbert Hotel or Hilbert's Hotel?,plain,254,343,343,343,Hilbert's Hotel,Hilbert's Hotel,Hilbert's Hotel,3,2,-
+ww,她的專武呢？,plain,250,345,345,345,signature weapon,signature weapon,signature weapon,3,2,-
+ww,Is Verina good?,url,250,331,331,331,Verina,Verina,Verina,3,2,-
+ww,Check https://example.org/Verina now.,plain,225,336,336,336,Verina,Verina,Verina,3,2,-
+ww,Use `Verina` as a test identifier.,plain,225,336,336,336,Verina,Verina,Verina,3,2,-
+ww,yes,missing,221,262,221,221,-,-,-,1,0,missing
+ww,yeah,missing,263,263,263,263,-,-,-,3,2,missing
+ww,yeah,plain,247,247,247,247,-,-,-,3,2,-
+ww,sure,missing,263,263,263,263,-,-,-,3,2,missing
+ww,sure,plain,247,247,247,247,-,-,-,3,2,-
+ww,lol,missing,263,263,263,263,-,-,-,3,2,missing
+ww,Is she good?,missing,265,265,265,265,-,-,-,3,2,missing
+ww,yes,real,268,349,349,349,Verina,Verina,Verina,3,2,yes
+ww,yes,plain,205,205,205,205,-,-,-,1,0,-
+ww,How good is ver?,prev,250,331,331,250,Verina,Verina,-,3,2,-
+ww,ver is my main,prev,219,300,300,219,Verina,Verina,-,2,0,-
+ww,ver is my main,far,219,219,219,219,-,-,-,2,0,-
+ww,ver is my main,plain,219,330,330,330,?Verina,?Verina,?Verina,2,0,-
+ww,Thanks!,prev,206,287,287,206,Verina,Verina,-,1,0,-
+ww,I want to play tonight.,prev,221,302,302,221,Verina,Verina,-,2,0,-

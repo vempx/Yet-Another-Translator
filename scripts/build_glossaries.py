@@ -20,6 +20,7 @@ CACHE = pathlib.Path(tempfile.gettempdir()) / "YetAnotherTranslator-glossary-sou
 CACHE.mkdir(exist_ok=True)
 REFRESH = "--refresh" in sys.argv
 GENERATED_AT = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+WW_RELEASE = "3.8"
 
 
 def download(url):
@@ -66,7 +67,7 @@ def add(entries, game, category, en, zh, **extra):
 
 def ww_glossary():
     repo = "Arikatsu/WutheringWaves_Data"
-    sha, paths = snapshot(repo, "3.7")
+    sha, paths = snapshot(repo, WW_RELEASE)
     maps = {}
     for locale in ["en", "zh-Hans"]:
         maps[locale] = {}
@@ -91,7 +92,12 @@ def ww_glossary():
                 characters[row["Id"]] = clean(maps["en"].get(key, ""))
             if category == "skill" and characters.get(row.get("SkillGroupId")):
                 extra["character"] = characters[row["SkillGroupId"]]
-            add(entries, "Wuthering Waves", category, maps["en"].get(key), maps["zh-Hans"].get(key), **extra)
+            en, zh = maps["en"].get(key), maps["zh-Hans"].get(key)
+            # The snapshot reuses a redemption-code label for an unrelated
+            # placeholder. Accept the item again when its translation changes.
+            if (clean(en), clean(zh)) == ("The Second Coming of Solaris in-game redemption code.", "折枝画的扇子（名称）"):
+                continue
+            add(entries, "Wuthering Waves", category, en, zh, **extra)
     wanted = {"Resonator", "Echo", "Forte Circuit", "Resonance Skill", "Resonance Liberation", "Intro Skill", "Outro Skill",
               "Resonance Chain", "Waveband", "Union Level", "SOL3 Phase", "Tacet Discord", "Tacet Field", "Convene",
               "Huanglong", "Jinzhou", "Rinascita", "Septimont", "Black Shores", "Lahai-Roi", "Spectro", "Havoc", "Glacio", "Fusion", "Electro", "Aero"}
@@ -106,7 +112,8 @@ def ww_glossary():
     add(entries, "Wuthering Waves", "chat", "signature weapon", "专武", aliases=["sig", "signature"], note="聊天简称，仅在角色配装或武器语境中使用。")
     for en, zh, aliases in [("Wuthering Waves", "鸣潮", ["WuWa", "WW"]), ("damage per second", "每秒伤害", ["DPS"]), ("critical rate", "暴击率", ["crit rate", "CR"]), ("critical damage", "暴击伤害", ["crit dmg", "CDMG"]), ("Tower of Adversity", "逆境深塔", ["ToA"])]:
         add(entries, "Wuthering Waves", "chat", en, zh, aliases=aliases, note="通用聊天简称；请结合上下文判断。")
-    return entries, [{"url": f"https://github.com/{repo}/tree/{sha}", "snapshot": "Global release 3.7 / resource 3.7.8", "commit": sha}]
+    entries = [entry for entry in entries if not re.search(r"存在异常，如有疑问请联系官方客服|[ぁ-んァ-ン]", entry["zh"])]
+    return entries, [{"url": f"https://github.com/{repo}/tree/{sha}", "snapshot": f"Global release {WW_RELEASE}", "commit": sha}]
 
 
 def ak_glossary():
@@ -216,7 +223,7 @@ def build():
 
 def inspect():
     repo = "Arikatsu/WutheringWaves_Data"
-    sha, paths = snapshot(repo, "3.7")
+    sha, paths = snapshot(repo, WW_RELEASE)
     names = {"roleinfo.json", "iteminfo.json", "skill.json", "skilldescription.json", "weaponconf.json", "elementinfo.json", "roleskilltreedesc.json", "phantominfo.json"}
     selected = [path for path in paths if path.startswith("Textmaps/en/") and pathlib.Path(path).name.lower() in names]
     print("WW", sha, selected)

@@ -12,8 +12,13 @@ const Plugin=sandbox.module.exports,{DEFAULTS,ImageTranslator,CSS}=Plugin.testin
 const style=document.createElement("style");style.textContent=CSS;document.head.append(style);
 const plugin=new Plugin();plugin.active=true;plugin.settings={...DEFAULTS,targetLanguage:"English"};
 plugin.api={ContextMenu:{buildItem:config=>({props:{...config,children:config.items.map(item=>({props:item}))}}),buildMenu:items=>items,open:(event,items)=>{menu=items;},close(){}},Data:{save(){throw Error("image language must not change saved settings");}}};
-plugin.readMessage=(channel,id)=>({id,channel_id:channel,content:"image caption",author:{id:"author"}});
-plugin.loadedMessages=()=>[];plugin.readReply=()=>({id:"reply",text:"original reply"});plugin.getAreaTopic=()=>({threadTitle:"Wuthering Waves"});
+let caption="image caption", quote="original reply", quoteChannel;
+// Exercise the same reply adapter as Discord, including the channel on the original.
+plugin.readMessage=(channel,id)=>id==="reply"
+    ? {id,channel_id:channel,content:quote,author:{id:"speaker"}}
+    : {id,channel_id:channel,content:caption,author:{id:"author"},
+        messageReference:{messageId:"reply",channelId:quoteChannel??channel}};
+plugin.loadedMessages=()=>[];plugin.getAreaTopic=()=>({threadTitle:"Wuthering Waves"});
 const tinyPng="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=";
 const calls={download:[],vision:[],glossary:[]};let visionImpl=null;
 plugin.getGlossary=async(channel,text,context)=>{calls.glossary.push({channel,text,context});return {entries:[{en:"Iuno",zh:"尤诺"}]};};
@@ -80,7 +85,7 @@ async function main(){
     assert.equal(control.props.children.filter(child=>child&&child.type==="button").length,1);
     control.props.children[0].props.onClick(event());await flush();
     assert.equal(calls.download.length,1);assert.equal(calls.vision.length,2);assert.equal(calls.vision[1].settings.targetLanguage,"日本語");
-    assert.equal(plugin.settings.targetLanguage,"English");assert.equal(plugin.settings.autoTranslateAreas["101"],undefined);
+    assert.equal(plugin.settings.targetLanguage,"English");assert.equal(plugin.settings.areas["101"],undefined);
     assert.ok(message.querySelector(".lt-image-result").textContent.includes("日本語"));
     await translator.translate(translator.location(images[0]),"English");assert.equal(calls.vision.length,2);
     await translator.translate(translator.location(images[1]));assert.equal(calls.download.length,2);assert.equal(message.querySelectorAll(".lt-image-result").length,2);
@@ -88,8 +93,7 @@ async function main(){
     console.log("PASS: image context menu deduplication, exact image placement, muted small text, safe output, default language and image payload reuse across language changes.");
 
     const beforeRefresh=calls.vision.length, downloads=calls.download.length;
-    plugin.readMessage=(channel,id)=>({id,channel_id:channel,content:"updated caption Iuno",author:{id:"author"}});
-    plugin.readReply=()=>({id:"reply",text:"updated reply"});
+    caption="updated caption Iuno";quote="updated reply";
     plugin.getGlossary=async(channel,text,context)=>{calls.glossary.push({channel,text,context});return {entries:[{en:"Iuno",zh:"新术语"}]};};
     item.props.action();item.props.action();await flush();
     assert.equal(calls.vision.length,beforeRefresh+1);assert.equal(calls.download.length,downloads);
@@ -98,6 +102,16 @@ async function main(){
     assert.equal(translator.entries.get(translator.location(images[0]).key).results.size,1,"refresh discards stale language results");
     await translator.translate(translator.location(images[0]),"English");assert.equal(calls.vision.length,beforeRefresh+1);
     console.log("PASS: explicit menu refresh rereads caption, reply and glossary, reuses image bytes, deduplicates clicks and invalidates stale language caches.");
+
+    quoteChannel="909";quote="foreign image quote";
+    item.props.action();await flush();
+    assert.equal(calls.vision.length,beforeRefresh+2);
+    assert.equal(calls.vision.at(-1).context.reply.missing,true);
+    assert.equal(calls.vision.at(-1).context.reply.text,undefined);
+    assert.equal(calls.glossary.at(-1).context.reply.text,undefined);
+    assert.equal(calls.download.length,downloads);
+    quoteChannel=undefined;quote="updated reply";
+    console.log("PASS: foreign quotes cannot reach image prompts or glossary matching.");
 
     let completeOld,oldStarted;const started=new Promise(resolve=>oldStarted=resolve);
     visionImpl=(image,settings)=>settings.targetLanguage==="Deutsch"?new Promise(resolve=>{completeOld=resolve;oldStarted();}):Promise.resolve({translation:settings.targetLanguage,summary:"summary",sourceLanguage:"ENG",hasText:true});

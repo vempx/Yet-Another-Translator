@@ -72,7 +72,7 @@
   "outgoingFailed": "보내기 전 번역에 실패했습니다. 초안이 유지되었습니다: {error}",
   "singleLanguage": "이 메시지만 {language}(으)로 번역",
   "permanentLanguage": "자동 번역을 {language}(으)로 영구 전환",
-  "permanentLanguageHint": "기본 언어를 {language}(으)로 영구 변경하고 이 채널의 자동 번역을 켜며 개별 언어 지정을 지웁니다. 다른 채널의 켜짐 상태는 유지됩니다.",
+  "permanentLanguageHint": "수신 기본 언어를 {language}(으)로 설정하고 여기에서 자동 번역을 켭니다. 현재 기본 언어를 다시 선택하면 메시지별 설정이 유지됩니다.",
   "customAreaEnabled": "{name}에 대한 사용자 지정 번역이 활성화되었습니다. 플러그인 설정에서 용어 사전 경로를 설정하세요.",
   "customAreaDisabled": "{name}에 대한 사용자 지정 번역이 비활성화되었습니다.",
   "关闭自定义翻译": "사용자 지정 번역 비활성화",
@@ -219,5 +219,13 @@
   "settingsRecovered": "잘못된 비민감 설정을 메모리에서 복구했습니다. 확인 후 저장하세요. 주소, 키 및 저장된 설정은 자동으로 덮어쓰지 않았습니다.",
   "messageToggleTranslation": "원문/번역문 전환",
   "autoTranslateShowOriginal": "자동 번역 시 원문 표시",
-  "autoTranslateShowOriginalHelp": "기본적으로 번역문만 표시합니다. 켜면 원문 아래에 번역문을 표시합니다. 저장 후 적용되며 다시 번역하지 않습니다."
+  "autoTranslateShowOriginalHelp": "기본적으로 번역문만 표시합니다. 켜면 원문 아래에 번역문을 표시합니다. 저장 후 적용되며 다시 번역하지 않습니다.",
+  "areaManagement": "영역 및 용어집",
+  "areaManagementHelp": "자동 번역을 켜면 여기에 영역이 추가됩니다. 꺼도 용어집은 유지됩니다. 영역 설정을 삭제하면 자동 번역이 꺼지고 용어집 연결도 해제됩니다. 변경 후 저장하고 닫으세요.",
+  "areaAwaitingParent": "현재 상속할 용어집이 없습니다. 상위 채널에서 활성화하면 자동으로 상속됩니다.",
+  "glossaryUnavailable": "추천 용어집을 읽을 수 없어 일반 번역을 계속합니다. {path} 파일을 확인하세요.",
+  "areaInherited": "{name}의 용어집을 사용합니다.",
+  "areaInherit": "상속 복원",
+  "areaGlossaryOn": "이 영역의 용어집 켜기",
+  "areaGlossaryOff": "이 영역의 용어집 끄기"
 }

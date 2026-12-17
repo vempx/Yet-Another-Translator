@@ -11,7 +11,7 @@ for ($i = 0; $i -lt $original.Length; $i++) {
         [void]$from.Append($original[$i]); [void]$to.Append($converted[$i])
     }
 }
-$target = Join-Path $PSScriptRoot '../YetAnotherTranslator.plugin.js'
+$target = Join-Path $PSScriptRoot '../src/glossary/han.cjs'
 $source = [IO.File]::ReadAllText($target)
 $next = [regex]::Replace($source, '(?m)^const HAN_LOOKUP_FROM = .*;$', 'const HAN_LOOKUP_FROM = ' + (ConvertTo-Json -InputObject $from.ToString() -Compress) + ';')
 $next = [regex]::Replace($next, '(?m)^const HAN_LOOKUP_TO = .*;$', 'const HAN_LOOKUP_TO = ' + (ConvertTo-Json -InputObject $to.ToString() -Compress) + ';')
