@@ -2,13 +2,13 @@
 
 ## 选择附件
 
-v0.11.3 提供三份可独立使用的词表，快照日期均为 2026-12-17。只下载需要的 ZIP，也可以点击表中的 JSON 单独保存。插件主包只含插件文件。
+v0.11.5 提供三份可独立使用的词表，快照日期均为 2026-12-17。只下载需要的 ZIP，也可以点击表中的 JSON 单独保存。插件主包只含插件文件。
 
 | 适用范围 | 独立附件 | 可编辑文件 | 词条数 |
 | --- | --- | --- | ---: |
-| 明日方舟与终末地 | `Yet-Another-Translator-v0.11.3-glossary-arknights-endfield.zip` | [arknights-endfield.json](arknights-endfield.json) | 5,551 |
-| 鸣潮 | `Yet-Another-Translator-v0.11.3-glossary-wuthering-waves.zip` | [wuthering-waves.json](wuthering-waves.json) | 2,810 |
-| 白银之城 | `Yet-Another-Translator-v0.11.3-glossary-silver-palace.zip` | [silver-palace.json](silver-palace.json) | 1,723 |
+| 明日方舟与终末地 | `Yet-Another-Translator-v0.11.5-glossary-arknights-endfield.zip` | [arknights-endfield.json](arknights-endfield.json) | 5,551 |
+| 鸣潮 | `Yet-Another-Translator-v0.11.5-glossary-wuthering-waves.zip` | [wuthering-waves.json](wuthering-waves.json) | 2,810 |
+| 白银之城 | `Yet-Another-Translator-v0.11.5-glossary-silver-palace.zip` | [silver-palace.json](silver-palace.json) | 1,723 |
 
 明日方舟和终末地共用一个文件，词条用 `game` 区分作品。鸣潮包含角色、技能、武器、资源与部分聊天简称。白银之城还收录本性、动机、行装、旅馆和玩法名称，动机使用 `weapon` 分类。
 
@@ -44,7 +44,7 @@ v0.11.3 提供三份可独立使用的词表，快照日期均为 2026-12-17。�
 }
 ```
 
-| 字段 | v0.11.3 的处理方式 |
+| 字段 | v0.11.5 的处理方式 |
 | --- | --- |
 | `version`、`entries` | 数字 `1` 和数组，最多 20,000 条，整个文件不得超过 4 MiB（4,194,304 字节） |
 | `name` | 建议填写简短公开名称，最多保留 120 个长度单位。缺省时使用文件名 |

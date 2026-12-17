@@ -2292,6 +2292,226 @@ test("source language metadata is returned by the same generation, budgeted and 
     await assert.rejects(invalid.client.translate("hello", invalid.settings, undefined, {detectLanguage: true}), /未返回有效/);
 });
 
+test("raw Windows paths copied into source-language JSON survive without a second generation", async () => {
+    const paths = ["`%LocalAppData%\\D3DSCache`", "`%LocalAppData%\\NVIDIA\\DXCache`"];
+    const text = ["About 5.6 GB for me", ...paths].join("\n");
+    const expected = ["我这边大概 5.6 GB", ...paths].join("\n");
+    const raw = '{"translation":"我这边大概 5.6 GB\\n' + paths.join("\\n") + '","sourceLanguage":"ENG"}';
+    assert.throws(() => JSON.parse(raw), SyntaxError);
+    for (const content of [raw, "```json\n" + raw + "\n```", JSON.stringify({translation: expected, sourceLanguage: "ENG"})]) {
+        const f = recordingClient([content]);
+        const options = {detectLanguage: true};
+        assert.equal(await f.client.translate(text, f.settings, undefined, options), expected);
+        assert.equal(f.requests[0].messages.at(-1).content, text);
+        assert.equal(f.client.sourceLanguageFor(text), "ENG");
+        assert.equal(await f.client.translate(text, f.settings, undefined, options), expected);
+        assert.equal(f.requests.length, 1);
+        assert.equal(f.client.stats.repairs, 0);
+        assert.equal(f.client.stats.cacheHits, 1);
+    }
+});
+
+test("literal path segments that resemble JSON escapes never become control characters", async () => {
+    for (const file of ["`C:\\temp\\new\\backup\\file`", "`C:\\Program Files\\tools\\runtime`",
+        "`C:\\u0041\\test`", "`\\\\server\\share\\new`", "%APPDATA%\\NVIDIA\\DXCache", "C:\\Users\\test\\new",
+        "C:\\Program Files\\tools\\runtime"]) {
+        const text = "Look here " + file;
+        const expected = "看这里 " + file;
+        for (const response of ['{"sourceLanguage":"ENG","translation":"看这里 ' + file + '"}',
+            JSON.stringify({sourceLanguage: "ENG", translation: expected})]) {
+            const f = recordingClient([response]);
+            assert.equal(await f.client.translate(text, f.settings, undefined, {detectLanguage:true}), expected, file);
+            assert.equal(f.requests.length, 1);
+        }
+    }
+});
+
+test("path recovery does not accept unrelated escapes, missing metadata, broken syntax or changed paths", async () => {
+    const text = "Look here `C:\\Users\\user`";
+    for (const response of [
+        '{"translation":"看这里 `C:\\Users\\user`"}',
+        '{"translation":"`C:\\Other\\dir`","sourceLanguage":"ENG"}',
+        '{"translation":"`C:\\Users\\user\\new`","sourceLanguage":"ENG"}',
+        '{"translation":"C:\\Users\\user\\new","sourceLanguage":"ENG"}',
+        '{"translation":"`C:\\Users\\userX`","sourceLanguage":"ENG"}',
+        '{"translation":"`C:\\Users\\user`","sourceLanguage":"EN\\G"}',
+        '{"translation":"`C:\\Users\\user`\\Q","sourceLanguage":"ENG"}',
+        '{"translation":"`C:\\Users\\user`","sourceLanguage":"ENG"',
+        '{"translation":"`C:\\Users\\user`","sourceLanguage":"ENG"} trailing'
+    ]) {
+        const f = recordingClient([response]);
+        await assert.rejects(f.client.translate(text, f.settings, undefined, {detectLanguage:true}), /未返回有效/);
+        assert.equal(f.requests.length, 1);
+        assert.equal(f.client.cache.size, 0);
+    }
+});
+
+test("mixed path escapes preserve JSON newlines, quotes, UNC roots and matching prefixes", async () => {
+    const paths = ["`C:\\Users`", "`C:\\Users\\new`", "`\\\\nas\\share\\temp`", "`..\\Logs\\`"];
+    const text = ["Check these", ...paths].join("\n");
+    const expected = ['查看 "这些"', ...paths].join("\n");
+    const raw = '{"translation":"查看 \\"这些\\"\\n' +
+        [paths[0], "`C:\\\\Users\\new`", "`\\\\\\\\nas\\share\\\\temp`", paths[3]].join("\\n") + '","sourceLanguage":"ENG"}';
+    const f = recordingClient([raw]);
+    assert.equal(await f.client.translate(text, f.settings, undefined, {detectLanguage: true}), expected);
+    assert.equal(f.requests.length, 1);
+});
+
+test("bare paths on separate lines stay distinct from escaped line breaks and punctuation", async () => {
+    const text = "Check C:\\Users\\public\nD:\\temp\\new.";
+    const raw = '{"translation":"查看 C:\\Users\\public\\nD:\\temp\\new。","sourceLanguage":"ENG"}';
+    const f = recordingClient([raw]);
+    assert.equal(await f.client.translate(text, f.settings, undefined, {detectLanguage: true}),
+        "查看 C:\\Users\\public\nD:\\temp\\new。");
+    assert.equal(f.requests.length, 1);
+});
+
+test("JSON path instructions apply only to the target, are budgeted and leave plain text untouched", async () => {
+    const text = "Open `C:\\temp\\new`";
+    const plain = "打开 `C:\\temp\\new`";
+    const f = recordingClient([plain]);
+    const prompt = (target, detect, context = null, repair = false) =>
+        f.client.messages(target, f.settings, context, null, null, repair, detect)[0].content;
+    const normal = prompt("Good luck", true);
+    for (const other of ["Nice one", "use \\* to escape Markdown", "Line one\\nLine two", "/etc/hosts",
+        "escaped:\\nline break", "literally \\\\n"]) {
+        assert.equal(prompt(other, true, {before: [{text}]}), normal);
+    }
+    for (const repair of [false, true]) {
+        assert.ok(prompt(text, true, null, repair).includes("Encode each backslash as \\\\ in JSON."));
+    }
+    const estimate = f.client.estimate(f.client.messages(text, f.settings, null, null, null, true, true));
+    const settings = {...f.settings, contextTokens: estimate + f.settings.maxTokens};
+    assert.doesNotThrow(() => f.client.budget(text, settings, null, null, null, true));
+    const tight = {...settings, contextTokens: settings.contextTokens - 1};
+    assert.doesNotThrow(() => f.client.budget(text, tight, null, null, null, true));
+    const minimal = f.client.messages(text, tight, null, null, null, true, true);
+    assert.ok(!minimal[0].content.includes("Encode each backslash"));
+    assert.throws(() => f.client.budget(text, {...settings, contextTokens: settings.maxTokens + f.client.estimate(minimal) - 1}, null, null, null, true), /超过输入预算/);
+    assert.equal(await f.client.translate(text, f.settings, undefined, null, null, {kind: "outgoing"}), plain);
+    assert.equal(f.requests[0].messages[0].content, prompt("Good luck", false));
+});
+
+test("v0.11.5 preserves legitimate escapes and UNC suffixes at their original occurrences", async () => {
+    for (const value of [
+        "D:\\apps\\nvim\nD:\\apps\nvim", "C:\\cache\\temp\nC:\\cache\temp", "C:\\temp\\u4E2D\nC:\\temp中",
+        "\\\\nas\\share\n\\nas\\share", "\\\\nas\\share and folder\\nas\\share", "\\\\nas\\share and $HOME\\nas\\share",
+        "\\\\nas\\share and `\\nas\\share`", "`C:\\temp`\nquote: \"one\"\t\\n / \\ \\u0041"
+    ]) {
+        const text = "Check " + value, expected = "查看 " + value;
+        const response = JSON.stringify({translation: expected, sourceLanguage: "ENG"}).replace("中", "\\u4E2D");
+        const f = recordingClient([response]);
+        for (let i = 0; i < 2; i++) assert.equal(await f.client.translate(text, f.settings, null, {detectLanguage: true}), expected);
+        assert.equal(f.requests.length, 1);
+        assert.equal(f.client.stats.cacheHits, 1);
+    }
+});
+
+test("v0.11.5 repairs only whole copied paths across spaces, repeated roots, newlines and field order", async () => {
+    for (const path of ["C:\\Program Files (x86)\\Common Files\\tools\\new", "C:\\Users\\bob", "C:\\temp",
+        "%APPDATA%\\NVIDIA", "\\\\nas\\share\\new", "C:\\Users\\joe\\", "`C:\\tools\\new`"]) {
+        for (const tail of ["", "\nNext line"]) {
+            const source = "Open " + path + tail;
+            const raw = '"translation":"查看 ' + path + tail.replace("\n", "\\n") + '"';
+            for (const response of ['{' + raw + ',"sourceLanguage":"ENG"}', '{"sourceLanguage":"ENG",' + raw + '}']) {
+                const f = recordingClient([response]);
+                assert.equal(await f.client.translate(source, f.settings, null, {detectLanguage: true}), "查看 " + path + tail);
+                assert.equal(f.requests.length, 1);
+                assert.equal(f.client.stats.repairs, 0);
+            }
+        }
+    }
+    const f = recordingClient(['{"translation":"查看 C:\\temp里面的日志","sourceLanguage":"ENG"}']);
+    assert.equal(await f.client.translate("See C:\\temp for logs", f.settings, null, {detectLanguage: true}), "查看 C:\\temp里面的日志");
+});
+
+test("v0.11.5 mixed valid and malformed path copies keep genuine separators and escaped text", async () => {
+    const text = "Check D:\\apps\\nvim\nD:\\apps\nvim\n`C:\\Users\\Bob`\n`C:\\Users\\Bob`";
+    const expected = text.replace("Check", "查看");
+    const json = JSON.stringify({translation: expected, sourceLanguage: "ENG"}).replace("C:\\\\Users\\\\Bob", "C:\\Users\\Bob");
+    const f = recordingClient([json]);
+    assert.equal(await f.client.translate(text, f.settings, null, {detectLanguage: true}), expected);
+    assert.equal(f.requests.length, 1);
+    for (const pair of ["\\nas\\share or \\\\nas\\share", "\\\\nas\\share or \\nas\\share", "folder\\nas\\share or \\\\nas\\share"]) {
+        const target = pair + " and C:\\Users\\Bob";
+        const mixed = JSON.stringify({translation: "查看 " + target, sourceLanguage: "ENG"}).replace("C:\\\\Users", "C:\\Users");
+        const network = recordingClient([mixed]);
+        assert.equal(await network.client.translate("Check " + target, network.settings, null, {detectLanguage: true}), "查看 " + target);
+    }
+});
+
+test("v0.11.5 partial path corruption is never shown or cached as successful JSON", async () => {
+    for (const path of ["C:\\temp\\removed", "C:\\\\temp\\newX"]) {
+        const raw = '{"translation":"查看 ' + path + '","sourceLanguage":"ENG"}';
+        assert.match(JSON.parse(raw).translation, /[\t\n\r]/);
+        const f = recordingClient([raw]);
+        await assert.rejects(f.client.translate("Check C:\\temp\\new", f.settings, null, {detectLanguage: true}), /未返回有效/);
+        assert.equal(f.client.cache.size, 0);
+        assert.equal(f.requests.length, 1);
+    }
+});
+
+test("v0.11.5 rejects incomplete envelopes with or without a fence and keeps real code", async () => {
+    const text = "Check `C:\\Users\\Bob`";
+    for (const malformed of ['{"translation":"`C:\\\\Users\\\\Bob`"}',
+        '{"translation":"`C:\\Users\\Bob`\\Q","sourceLanguage":"ENG"}',
+        '{"translation":"`C:\\Users\\Bob`","sourceLanguage":"E\\Q"}']) {
+        for (const fence of ["", "```", "```json"]) {
+            const f = recordingClient([fence ? fence + "\n" + malformed + "\n```" : malformed]);
+            await assert.rejects(f.client.translate(text, f.settings, null, {detectLanguage: true}), /未返回有效/);
+            assert.equal(f.client.cache.size, 0);
+            assert.equal(f.requests.length, 1);
+        }
+    }
+    for (const code of ["```\nconsole.log('ok')\n```", "```\n{ run(); }\n```", "```js\n{ run(); }\n```"]) {
+        const f = recordingClient([code]);
+        assert.equal(await f.client.translate(text, f.settings, null, {detectLanguage: true}), code);
+    }
+});
+
+test("v0.11.5 drive letters cannot hide injected labels or extra dialogue", async () => {
+    for (const text of ["C:\\temp is my folder", "Try `C:\\Users\\Bob`", "Try d:\\folder"]) {
+        const f = recordingClient(["Translation: wrong", "自然译文"]);
+        assert.equal(await f.client.translate(text, f.settings, null, {detectLanguage: true}), "自然译文");
+        assert.equal(f.requests.length, 2);
+        assert.equal(f.client.abnormal("User: hi\nAssistant: hello", text), true);
+    }
+    const pathOnly = recordingClient();
+    assert.equal(await pathOnly.client.translate("C:\\temp", pathOnly.settings, null, {detectLanguage: true}), "C:\\temp");
+    assert.equal(pathOnly.requests.length, 0);
+    assert.equal(recordingClient().client.abnormal("Translation: OK", "翻訳：C:\\temp"), false);
+});
+
+test("v0.11.5 path reminder preserves references, reply and terms at the input limit", () => {
+    const {client, settings} = recordingClient();
+    const text = "Can Verina install it in C:\\temp?";
+    const ctx = {target: {speaker: "1"}, before: [{speaker: "2", text: "Check the game launcher."}],
+        after: [{speaker: "3", text: "Try this."}], reply: {speaker: "4", text: "Which version?"}};
+    const terms = {name: "game", entries: [{en: "Verina", zh: "维里奈"}], priorities: ["direct"]};
+    const full = client.budget(text, settings, ctx, null, terms, true);
+    const messages = (s, selection, repair) => client.messages(text, s, selection.context, null, selection.glossary, repair, true);
+    const limit = client.estimate(messages(settings, full, true)) - 1;
+    const tight = {...settings, contextTokens: settings.maxTokens + limit};
+    const selected = client.budget(text, tight, ctx, null, terms, true);
+    assert.deepEqual(selected.context, full.context);
+    assert.deepEqual(selected.glossary, full.glossary);
+    for (const repair of [false, true]) {
+        const sent = messages(tight, selected, repair);
+        assert.ok(!sent[0].content.includes("Encode each backslash"));
+        assert.ok(client.estimate(sent) <= limit);
+    }
+});
+
+test("v0.11.5 punctuation stress and regex examples leave ordinary JSON unchanged", async () => {
+    const {client, settings} = recordingClient();
+    for (const text of ["Use `.\\d+`", "Regex `\\w+\\.\\w+`", "Escape `\\\\n\\\\t`", "Try `.\\s*`"]) {
+        assert.ok(!client.messages(text, settings, null, null, null, false, true)[0].content.includes("Encode each backslash"));
+    }
+    const path = "C:\\logs\\" + ".".repeat(3900) + "x";
+    const f = recordingClient([JSON.stringify({translation: "查看 " + path, sourceLanguage: "ENG"})]);
+    assert.equal(await f.client.translate("Open " + path, f.settings, null, {detectLanguage: true}), "查看 " + path);
+});
+
 test("language badges precede message content even with a sender header, avoid duplicates and disappear with translation", async () => {
     const chat = chatEnvironment();
     const node = chat.message("1", "This is the original message");

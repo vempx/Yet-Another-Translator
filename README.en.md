@@ -22,7 +22,7 @@ An LLM-powered BetterDiscord plugin for automatic message translation, individua
 
 ### Install and configure an LLM
 
-1. Download the main plugin ZIP (for example `Yet-Another-Translator-v0.11.3.zip`) from [Releases](https://github.com/vempx/Yet-Another-Translator/releases) and extract `YetAnotherTranslator.plugin.js`. Files with `-glossary-` in their names are optional. See the [v0.11.3 release notes](docs/releases/v0.11.3.md).
+1. Download the main plugin ZIP (for example `Yet-Another-Translator-v0.11.5.zip`) from [Releases](https://github.com/vempx/Yet-Another-Translator/releases) and extract `YetAnotherTranslator.plugin.js`. Files with `-glossary-` in their names are optional. See the [v0.11.5 release notes](docs/releases/v0.11.5.md).
 2. Open the plugins folder from BetterDiscord settings, place the file there, and enable it. When upgrading, retain your settings and glossaries, replace the old plugin, and keep only one copy.
 3. Select Local, Online or the dedicated DeepSeek service type, then enter the API base URL, model ID and required API key. Local uses a loopback address and supports the service root or `/v1`. Online preserves provider paths such as `https://openrouter.ai/api/v1`; full `/chat/completions` URLs are also accepted. Online endpoints must support Chat Completions over HTTPS.
 4. Test the connection using the current form without saving. Then choose Save and close in the modal footer to apply changes. Cancel or dismissing the window discards edits. Use context and output limits supported by your service.

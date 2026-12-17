@@ -22,7 +22,7 @@
 
 ### 安装与配置 LLM
 
-1. 从[发布页面](https://github.com/vempx/Yet-Another-Translator/releases)选择插件主包（如 `Yet-Another-Translator-v0.11.3.zip`），解压得到 `YetAnotherTranslator.plugin.js`。文件名含 `-glossary-` 的附件可按需安装，见[v0.11.3 版本说明](docs/releases/v0.11.3.md)。
+1. 从[发布页面](https://github.com/vempx/Yet-Another-Translator/releases)选择插件主包（如 `Yet-Another-Translator-v0.11.5.zip`），解压得到 `YetAnotherTranslator.plugin.js`。文件名含 `-glossary-` 的附件可按需安装，见[v0.11.5 版本说明](docs/releases/v0.11.5.md)。
 2. 在 BetterDiscord 设置中打开插件文件夹，放入文件并启用。升级时保留配置和术语表，替换旧插件，只保留一份插件文件。
 3. 在“模型服务类型”中选择本地、在线或独立的 DeepSeek，填写 API 基础地址、模型 ID 和所需的 API Key。本地使用本机地址，支持服务根地址或 `/v1`；在线保留服务商给出的路径，如 `https://openrouter.ai/api/v1`，也可填写完整 `/chat/completions` 地址。在线接口须兼容 Chat Completions 并使用 HTTPS。
 4. 可先点击“测试连接”，使用当前填写的配置测试而不保存。确认后点击弹窗底部“保存并关闭”；“取消”或直接关闭会丢弃本次编辑。上下文容量与最大输出长度按服务支持的范围设置。

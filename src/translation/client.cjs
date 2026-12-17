@@ -5,6 +5,7 @@ const {TranslationCache} = require("./cache.cjs");
 const {abortError} = require("./http.cjs");
 const {DEEPSEEK_IMAGE_TOKENS, IMAGE_MAX_BYTES, discordImageUrl, imageMime, inspectImage, validateImageProvider} = require("./images.cjs");
 const {hasOutgoingText} = require("../discord/format.cjs");
+const {parseTranslationJSON} = require("./paths.cjs");
 const {PromptBuilder} = require("./prompt.cjs");
 const {RequestScheduler} = require("./scheduler.cjs");
 const {t, uiError} = require("../ui/i18n.cjs");
@@ -98,7 +99,7 @@ class TranslationClient extends RequestScheduler {
         // A source-authored heading/role can be translated from any language.
         // Structure is stronger evidence than an incomplete language whitelist.
         const sourceHasLabel = source.split(/\r?\n/).some(line => {
-            const match = /^\s*([^:：\r\n]{1,80})[:：]\s*\S/.exec(line);
+            const match = /^\s*([^:：\r\n]{1,80})[:：]\s*\S/.exec(line.replace(/(?<!\w)[a-z]:\\/gi, ""));
             return match && !/^(?:https?|ftp)$/i.test(match[1]);
         });
         const labels = /^(?:translation|explanation|译文|翻译|翻译结果|解释)\s*[:：]/i;
@@ -290,12 +291,15 @@ class TranslationClient extends RequestScheduler {
                         if (typeof content !== "string" || !content.trim()) throw uiError("模型返回空译文或不兼容的响应，请检查模型的聊天模板。");
                         if (detectLanguage && content.trim() !== text.trim()) {
                             let data;
-                            try {data = JSON.parse(content.trim().replace(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/i, "$1"));} catch {}
+                            const json = content.trim().replace(/^```(?:json)?\s*\n?([\s\S]*?)\n?```$/i, "$1").trim();
+                            try {data = parseTranslationJSON(json, text);} catch {}
                             if (data && typeof data.translation === "string" && data.translation.trim() && typeof data.sourceLanguage === "string") {
                                 sourceLanguage = normalizeSourceLanguage(data.sourceLanguage);
                                 return data.translation.trim();
                             }
-                            if (/^\s*(?:\{|```json)/i.test(content)) throw uiError("模型未返回有效的译文和原文语言信息，请重试或检查模型模板。");
+                            if (/^\s*(?:\{|```json)/i.test(content) || /^\{\s*"/.test(json)) {
+                                throw uiError("模型未返回有效的译文和原文语言信息，请重试或检查模型模板。");
+                            }
                         }
                         return content.trim();
                     };

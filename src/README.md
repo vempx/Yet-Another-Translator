@@ -1,4 +1,4 @@
-# v0.11.3 源码与构建
+# v0.11.5 源码与构建
 
 BetterDiscord 加载根目录的 `YetAnotherTranslator.plugin.js`。开发时修改 `src/` 和资源文件，再用 Node.js 24 构建。安装时只需复制生成的插件文件。词表仍为独立的本地 JSON 文件。
 
@@ -16,6 +16,10 @@ BetterDiscord 加载根目录的 `YetAnotherTranslator.plugin.js`。开发时修
 | `data.cjs` | 构建时读取界面语言与离线域名资源 |
 
 构建脚本从入口递归解析相对路径的具名导入，例如 `const {normalizeAreas} = require("./areas.cjs");`。每个模块末尾使用单行具名导出。导出名在插件内唯一，循环依赖、缺失导出和重复导出都会使构建失败。插件运行时由 BetterDiscord 提供 Node 内置模块。
+
+## 路径与翻译响应
+
+`translation/paths.cjs` 先按 JSON 规则解析响应，再按原文中的顺序核对完整路径。只有可以核对的路径才会在译文字段内尝试局部恢复。残缺的译文和语言信息不能进入缓存。`translation/prompt.cjs` 先选择正文、引用、术语和相邻消息，输入预算有余量时再给含 Windows 路径的消息附加转义提醒。
 
 ## 配置兼容
 
@@ -45,4 +49,4 @@ node scripts/verify_markdown.cjs
 ./scripts/package_release.ps1
 ```
 
-`verify_area_sync.cjs` 会对源码入口和构建产物各运行一次。使用 PowerShell 7 运行 `./scripts/package_release.ps1`。脚本检查构建一致性，用插件的 `GlossaryStore` 校验三份维护中的 JSON，在 `dist/` 生成独立的插件 ZIP 和三个可选词表 ZIP。它逐包核对唯一条目的路径与 SHA-256，将四个 ZIP 和独立的 `GLOSSARY_GENERATION_PROMPT.md` 复制至 `dist/v0.11.3/`（目录随版本更新），并把这五份附件的校验值写入 `dist/SHA256SUMS.txt`。词表附件保留安装子目录，详见[词表说明](../glossaries/README.md)。打包只写入本地目录。
+`verify_area_sync.cjs` 会对源码入口和构建产物各运行一次。使用 PowerShell 7 运行 `./scripts/package_release.ps1`。脚本检查构建一致性，用插件的 `GlossaryStore` 校验三份维护中的 JSON，在 `dist/` 生成独立的插件 ZIP 和三个可选词表 ZIP。它逐包核对唯一条目的路径与 SHA-256，将四个 ZIP 和独立的 `GLOSSARY_GENERATION_PROMPT.md` 复制至 `dist/v0.11.5/`（目录随版本更新），并把这五份附件的校验值写入 `dist/SHA256SUMS.txt`。词表附件保留安装子目录，详见[词表说明](../glossaries/README.md)。打包只写入本地目录。

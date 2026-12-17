@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.11.5 — 2026-12-17
+
+- Preserve valid JSON escapes and distinguish UNC paths from similar local paths. Check complete path occurrences in order before recovering mixed escapes, including folders with spaces and trailing separators.
+- Give chat context, replies and glossary terms priority over the optional escaping reminder. Avoid triggering it on common regular expressions and reduce work on long punctuation runs.
+- Reject malformed translation envelopes inside unlabelled code fences. Keep drive letters from suppressing the existing checks for added labels and dialogue.
+
+## 0.11.4 — 2026-12-17
+
+- Keep Windows paths intact when the model forgets to escape backslashes in translation JSON, including sequences such as `\t` and `\n`. Verify copied paths against the original message locally without another request.
+- Add a short escaping reminder only to JSON translation requests with Windows paths in the target message.
+
 ## 0.11.3 — 2026-12-17
 
 - Recover lowercase and mixed-script character abbreviations in gameplay discussions. Recheck nearby names against the final context before discarding tentative matches.
